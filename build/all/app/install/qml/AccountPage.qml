@@ -1,0 +1,170 @@
+/*
+ * Página de perfil de una cuenta ajena (abierta desde búsqueda).
+ * Muestra cabecera (avatar, nombre, bio, stats) y sus toots.
+ */
+import QtQuick 2.7
+import Ubuntu.Components 1.3
+
+Page {
+    id: accountPage
+
+    property string accountId: ""
+    property var account: null
+
+    header: PageHeader {
+        id: pageHeader
+        title: accountPage.account
+               ? (accountPage.account.display_name || accountPage.account.username)
+               : i18n.tr("Perfil")
+    }
+
+    Component.onCompleted: {
+        root.callPython("load_account_profile", [accountId]);
+        // Los toots los pide el AccountTimeline cuando esté listo
+    }
+
+    Column {
+        anchors {
+            top: pageHeader.bottom
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+
+        // Cabecera del perfil
+        Rectangle {
+            id: profileHeader
+            width: parent.width
+            height: headerLayout.height + units.gu(3)
+            color: theme.palette.normal.background
+            visible: accountPage.account !== null
+
+            Column {
+                id: headerLayout
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    top: parent.top
+                    margins: units.gu(2)
+                }
+                spacing: units.gu(1)
+
+                Row {
+                    width: parent.width
+                    spacing: units.gu(2)
+
+                    UbuntuShape {
+                        id: avatarShape
+                        width: units.gu(8)
+                        height: units.gu(8)
+                        radius: "large"
+                        backgroundColor: theme.palette.normal.base
+                        sourceFillMode: UbuntuShape.PreserveAspectCrop
+                        source: Image {
+                            source: accountPage.account
+                                    ? (accountPage.account.avatar_static
+                                       || accountPage.account.avatar || "")
+                                    : ""
+                            fillMode: Image.PreserveAspectCrop
+                            asynchronous: true
+                        }
+                    }
+
+                    Column {
+                        width: parent.width - avatarShape.width - units.gu(2)
+                        anchors.verticalCenter: avatarShape.verticalCenter
+                        spacing: units.gu(0.5)
+
+                        Label {
+                            width: parent.width
+                            text: accountPage.account
+                                  ? (accountPage.account.display_name
+                                     || accountPage.account.username)
+                                  : ""
+                            textSize: Label.Large
+                            font.weight: Font.DemiBold
+                            elide: Text.ElideRight
+                        }
+                        Label {
+                            width: parent.width
+                            text: accountPage.account
+                                  ? ("@" + accountPage.account.acct) : ""
+                            textSize: Label.Small
+                            color: theme.palette.normal.backgroundSecondaryText
+                            elide: Text.ElideRight
+                        }
+                    }
+                }
+
+                Label {
+                    width: parent.width
+                    text: accountPage.account
+                          ? stripHtml(accountPage.account.note || "") : ""
+                    wrapMode: Text.WordWrap
+                    textSize: Label.Small
+                    visible: text.length > 0
+                }
+
+                Row {
+                    spacing: units.gu(3)
+                    topPadding: units.gu(0.5)
+                    Label {
+                        text: "<b>" + (accountPage.account
+                              ? accountPage.account.statuses_count : 0)
+                              + "</b> " + i18n.tr("toots")
+                        textSize: Label.Small
+                    }
+                    Label {
+                        text: "<b>" + (accountPage.account
+                              ? accountPage.account.following_count : 0)
+                              + "</b> " + i18n.tr("siguiendo")
+                        textSize: Label.Small
+                    }
+                    Label {
+                        text: "<b>" + (accountPage.account
+                              ? accountPage.account.followers_count : 0)
+                              + "</b> " + i18n.tr("seguidores")
+                        textSize: Label.Small
+                    }
+                }
+            }
+
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: units.dp(1)
+                color: theme.palette.normal.base
+            }
+        }
+
+        // Toots de la cuenta (usa TimelineView en modo "account")
+        TimelineView {
+            id: accountTimeline
+            mode: "account"
+            accountId: accountPage.accountId
+            width: parent.width
+            height: parent.height - (profileHeader.visible ? profileHeader.height : 0)
+        }
+    }
+
+    Connections {
+        target: root
+        onAccountProfileReady: {
+            accountPage.account = account;
+        }
+    }
+
+    function stripHtml(html) {
+        if (!html) return "";
+        var text = html;
+        text = text.replace(/<\/p>/gi, "\n");
+        text = text.replace(/<br\s*\/?>/gi, "\n");
+        text = text.replace(/<[^>]+>/g, "");
+        text = text.replace(/&amp;/g, "&");
+        text = text.replace(/&lt;/g, "<");
+        text = text.replace(/&gt;/g, ">");
+        text = text.replace(/&quot;/g, '"');
+        text = text.replace(/&#39;/g, "'");
+        return text.trim();
+    }
+}
