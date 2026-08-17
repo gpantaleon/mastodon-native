@@ -1,9 +1,0 @@
-{
-    "policy_groups": [
-        "networking",
-        "webview",
-        "audio",
-        "push-notification-client"
-    ],
-    "policy_version": 20.04
-}
