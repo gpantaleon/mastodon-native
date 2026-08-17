@@ -1,9 +1,0 @@
-[Desktop Entry]
-Name=Mastodon
-Comment=Cliente nativo de Mastodon
-Exec=qmlscene %u qml/Main.qml
-Icon=assets/logo.svg
-Terminal=false
-Type=Application
-X-Ubuntu-Touch=true
-X-Ubuntu-XMir-Enable=true
