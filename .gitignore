@@ -1,0 +1,12 @@
+# Catálogos gettext compilados (generados por scripts/compile-translations.sh)
+share/locale/
+
+# Restos del builder/clickable
+build/
+.clickable/
+
+# Editor
+src/.ipynb_checkpoints/
+
+# Guías para agentes de IA
+AGENTS.md

@@ -1,0 +1,166 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the mastodon-native package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: mastodon-native 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-21 12:47+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: qml/AccountPage.qml:18 qml/MainPage.qml:156
+msgid "Perfil"
+msgstr ""
+
+#: qml/AccountPage.qml:114 qml/ProfileView.qml:95
+msgid "toots"
+msgstr ""
+
+#: qml/AccountPage.qml:120 qml/ProfileView.qml:99
+msgid "siguiendo"
+msgstr ""
+
+#: qml/AccountPage.qml:126 qml/ProfileView.qml:103
+msgid "seguidores"
+msgstr ""
+
+#: qml/ComposePage.qml:20
+msgid "Responder"
+msgstr ""
+
+#: qml/ComposePage.qml:21
+msgid "Nuevo toot"
+msgstr ""
+
+#: qml/ComposePage.qml:25
+msgid "Publicar"
+msgstr ""
+
+#: qml/ComposePage.qml:69
+msgid "¿Qué estás pensando?"
+msgstr ""
+
+#: qml/ComposePage.qml:79
+msgid "caracteres restantes"
+msgstr ""
+
+#: qml/ImageViewer.qml:15
+msgid "Imagen"
+msgstr ""
+
+#: qml/LoadingPage.qml:25
+msgid "Cargando…"
+msgstr ""
+
+#: qml/LoginPage.qml:21
+msgid "Iniciar sesión"
+msgstr ""
+
+#: qml/LoginPage.qml:51
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr ""
+
+#: qml/LoginPage.qml:67
+msgid "Continuar"
+msgstr ""
+
+#: qml/LoginPage.qml:145
+msgid "No se pudo leer el código de autorización. Intenta de nuevo."
+msgstr ""
+
+#: qml/MainPage.qml:106
+msgid "Inicio"
+msgstr ""
+
+#: qml/MainPage.qml:122
+msgid "Explorar"
+msgstr ""
+
+#: qml/MainPage.qml:139
+msgid "Notificaciones"
+msgstr ""
+
+#: qml/NotificationsView.qml:136
+msgid "No tienes notificaciones."
+msgstr ""
+
+#: qml/NotificationsView.qml:186
+msgid "%1 marcó tu toot como favorito"
+msgstr ""
+
+#: qml/NotificationsView.qml:190
+msgid "%1 impulsó tu toot"
+msgstr ""
+
+#: qml/NotificationsView.qml:194
+msgid "%1 te empezó a seguir"
+msgstr ""
+
+#: qml/NotificationsView.qml:198
+msgid "%1 te mencionó"
+msgstr ""
+
+#: qml/NotificationsView.qml:202
+msgid "Una encuesta terminó"
+msgstr ""
+
+#: qml/NotificationsView.qml:206
+msgid "%1 interactuó contigo"
+msgstr ""
+
+#: qml/ProfileView.qml:110
+msgid "Cerrar sesión"
+msgstr ""
+
+#: qml/SearchView.qml:39
+msgid "Buscar personas, hashtags, toots…"
+msgstr ""
+
+#: qml/SearchView.qml:101
+msgid "Personas"
+msgstr ""
+
+#: qml/SearchView.qml:173
+msgid "Hashtags"
+msgstr ""
+
+#: qml/SearchView.qml:224
+msgid "Toots"
+msgstr ""
+
+#: qml/SearchView.qml:277
+msgid "Sin resultados."
+msgstr ""
+
+#: qml/TimelineView.qml:173
+msgid "No hay toots que mostrar."
+msgstr ""
+
+#: qml/TimelineView.qml:360
+msgid "ahora"
+msgstr ""
+
+#: qml/TimelineView.qml:361
+msgid "hace %1 min"
+msgstr ""
+
+#: qml/TimelineView.qml:363
+msgid "hace %1 h"
+msgstr ""
+
+#: qml/TimelineView.qml:365
+msgid "hace %1 d"
+msgstr ""
+
+#: qml/VideoViewer.qml:17
+msgid "Video"
+msgstr ""

@@ -10,4 +10,9 @@ clickable_minimum_required: "8.0.0"
 builder: pure
 framework: ubuntu-sdk-20.04
 
+# Compila los .po a .mo antes de empaquetar (ver scripts/compile-translations.sh).
+# El builder pure no compila nada por sí mismo; este hook genera los catálogos
+# gettext bajo share/locale/ para que i18n.tr los encuentre en tiempo de ejecución.
+prebuild: bash ${ROOT}/scripts/compile-translations.sh
+
 kill: mastodon
