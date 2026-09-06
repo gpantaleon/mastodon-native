@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "%1 impulsó tu toot"
+msgstr ""
+
+msgid "%1 interactuó contigo"
+msgstr ""
+
+msgid "%1 marcó tu toot como favorito"
+msgstr ""
+
+msgid "%1 te empezó a seguir"
+msgstr ""
+
+msgid "%1 te mencionó"
+msgstr ""
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr ""
+
+msgid "Cargando…"
+msgstr ""
+
+msgid "Cerrar sesión"
+msgstr ""
+
+msgid "Continuar"
+msgstr ""
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr ""
+
+msgid "Explorar"
+msgstr ""
+
+msgid "Hashtags"
+msgstr ""
+
+msgid "Imagen"
+msgstr ""
+
+msgid "Iniciar sesión"
+msgstr ""
+
+msgid "Inicio"
+msgstr ""
+
+msgid "No hay toots que mostrar."
+msgstr ""
+
+msgid "No tienes notificaciones."
+msgstr ""
+
+msgid "Notificaciones"
+msgstr ""
+
+msgid "Nuevo toot"
+msgstr ""
+
+msgid "Perfil"
+msgstr ""
+
+msgid "Personas"
+msgstr ""
+
+msgid "Publicar"
+msgstr ""
+
+msgid "Responder"
+msgstr ""
+
+msgid "Sin resultados."
+msgstr ""
+
+msgid "Toots"
+msgstr ""
+
+msgid "Una encuesta terminó"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "ahora"
+msgstr ""
+
+msgid "caracteres restantes"
+msgstr ""
+
+msgid "hace %1 d"
+msgstr ""
+
+msgid "hace %1 h"
+msgstr ""
+
+msgid "hace %1 min"
+msgstr ""
+
+msgid "seguidores"
+msgstr ""
+
+msgid "siguiendo"
+msgstr ""
+
+msgid "toots"
+msgstr ""
+
+msgid "¿Qué estás pensando?"
+msgstr ""
+
+msgid "Seguir"
+msgstr ""
+
+msgid "Dejar de seguir"
+msgstr ""
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr ""
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr ""
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr ""

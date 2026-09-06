@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 ha rilanciato il tuo toot"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 ha interagito con te"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 ha aggiunto il tuo toot ai preferiti"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 ha iniziato a seguirti"
+
+msgid "%1 te mencionó"
+msgstr "%1 ti ha menzionato"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Cerca persone, hashtag, toot…"
+
+msgid "Cargando…"
+msgstr "Caricamento…"
+
+msgid "Cerrar sesión"
+msgstr "Disconnetti"
+
+msgid "Continuar"
+msgstr "Continua"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Inserisci il tuo server Mastodon per accedere."
+
+msgid "Explorar"
+msgstr "Esplora"
+
+msgid "Hashtags"
+msgstr "Hashtag"
+
+msgid "Imagen"
+msgstr "Immagine"
+
+msgid "Iniciar sesión"
+msgstr "Accedi"
+
+msgid "Inicio"
+msgstr "Home"
+
+msgid "No hay toots que mostrar."
+msgstr "Nessun toot da mostrare."
+
+msgid "No tienes notificaciones."
+msgstr "Non hai notifiche."
+
+msgid "Notificaciones"
+msgstr "Notifiche"
+
+msgid "Nuevo toot"
+msgstr "Nuovo toot"
+
+msgid "Perfil"
+msgstr "Profilo"
+
+msgid "Personas"
+msgstr "Persone"
+
+msgid "Publicar"
+msgstr "Pubblica"
+
+msgid "Responder"
+msgstr "Rispondi"
+
+msgid "Sin resultados."
+msgstr "Nessun risultato."
+
+msgid "Toots"
+msgstr "Toot"
+
+msgid "Una encuesta terminó"
+msgstr "Un sondaggio è terminato"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "ora"
+
+msgid "caracteres restantes"
+msgstr "caratteri rimanenti"
+
+msgid "hace %1 d"
+msgstr "%1 g fa"
+
+msgid "hace %1 h"
+msgstr "%1 h fa"
+
+msgid "hace %1 min"
+msgstr "%1 min fa"
+
+msgid "seguidores"
+msgstr "follower"
+
+msgid "siguiendo"
+msgstr "seguiti"
+
+msgid "toots"
+msgstr "toot"
+
+msgid "¿Qué estás pensando?"
+msgstr "A cosa stai pensando?"
+
+msgid "Seguir"
+msgstr "Segui"
+
+msgid "Dejar de seguir"
+msgstr "Smetti di seguire"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — %1 azione/i in sospeso"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — visualizzazione contenuti salvati"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sincronizzazione di %1 azione/i…"

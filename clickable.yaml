@@ -1,0 +1,19 @@
+# Configuración de Clickable — app Mastodon nativa (Python + QML puro).
+#
+# builder: pure  -> Clickable NO compila nada nativo. Copia el árbol del
+# proyecto tal cual al .click. El intérprete de Python y PyOtherSide ya vienen
+# en Ubuntu Touch. Como la lógica usa SOLO la stdlib (urllib, json, ssl), no
+# hay pip install ni extensiones C: el build es limpio y de segundos.
+
+clickable_minimum_required: "8.0.0"
+
+builder: pure
+framework: ubuntu-sdk-20.04
+
+kill: mastodon
+
+# --- Internacionalización (i18n) ---
+# Los .mo compilados están en share/locale/<lang>/LC_MESSAGES/. Como el builder
+# "pure" copia todo el árbol tal cual, acaban en el .click en la ruta que
+# Lomiri espera y las traducciones cargan según el idioma del sistema.
+# Para regenerar los .mo tras editar los .po: bash scripts/compile-translations.sh

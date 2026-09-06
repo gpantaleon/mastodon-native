@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 boosted your toot"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 interacted with you"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 favourited your toot"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 followed you"
+
+msgid "%1 te mencionó"
+msgstr "%1 mentioned you"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Search people, hashtags, toots…"
+
+msgid "Cargando…"
+msgstr "Loading…"
+
+msgid "Cerrar sesión"
+msgstr "Log out"
+
+msgid "Continuar"
+msgstr "Continue"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Enter your Mastodon server to log in."
+
+msgid "Explorar"
+msgstr "Explore"
+
+msgid "Hashtags"
+msgstr "Hashtags"
+
+msgid "Imagen"
+msgstr "Image"
+
+msgid "Iniciar sesión"
+msgstr "Log in"
+
+msgid "Inicio"
+msgstr "Home"
+
+msgid "No hay toots que mostrar."
+msgstr "No toots to show."
+
+msgid "No tienes notificaciones."
+msgstr "You have no notifications."
+
+msgid "Notificaciones"
+msgstr "Notifications"
+
+msgid "Nuevo toot"
+msgstr "New toot"
+
+msgid "Perfil"
+msgstr "Profile"
+
+msgid "Personas"
+msgstr "People"
+
+msgid "Publicar"
+msgstr "Publish"
+
+msgid "Responder"
+msgstr "Reply"
+
+msgid "Sin resultados."
+msgstr "No results."
+
+msgid "Toots"
+msgstr "Toots"
+
+msgid "Una encuesta terminó"
+msgstr "A poll has ended"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "now"
+
+msgid "caracteres restantes"
+msgstr "characters remaining"
+
+msgid "hace %1 d"
+msgstr "%1 d ago"
+
+msgid "hace %1 h"
+msgstr "%1 h ago"
+
+msgid "hace %1 min"
+msgstr "%1 min ago"
+
+msgid "seguidores"
+msgstr "followers"
+
+msgid "siguiendo"
+msgstr "following"
+
+msgid "toots"
+msgstr "toots"
+
+msgid "¿Qué estás pensando?"
+msgstr "What's on your mind?"
+
+msgid "Seguir"
+msgstr "Follow"
+
+msgid "Dejar de seguir"
+msgstr "Unfollow"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — %1 action(s) pending"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — showing saved content"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Syncing %1 action(s)…"

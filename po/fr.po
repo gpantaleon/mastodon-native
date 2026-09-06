@@ -1,0 +1,130 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: fr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 a partagé votre pouet"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 a interagi avec vous"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 a mis votre pouet en favori"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 vous suit"
+
+msgid "%1 te mencionó"
+msgstr "%1 vous a mentionné"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Rechercher des personnes, hashtags, pouets…"
+
+msgid "Cargando…"
+msgstr "Chargement…"
+
+msgid "Cerrar sesión"
+msgstr "Se déconnecter"
+
+msgid "Continuar"
+msgstr "Continuer"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Saisissez votre serveur Mastodon pour vous connecter."
+
+msgid "Explorar"
+msgstr "Explorer"
+
+msgid "Hashtags"
+msgstr "Hashtags"
+
+msgid "Imagen"
+msgstr "Image"
+
+msgid "Iniciar sesión"
+msgstr "Se connecter"
+
+msgid "Inicio"
+msgstr "Accueil"
+
+msgid "No hay toots que mostrar."
+msgstr "Aucun pouet à afficher."
+
+msgid "No tienes notificaciones."
+msgstr "Vous n'avez aucune notification."
+
+msgid "Notificaciones"
+msgstr "Notifications"
+
+msgid "Nuevo toot"
+msgstr "Nouveau pouet"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Personnes"
+
+msgid "Publicar"
+msgstr "Publier"
+
+msgid "Responder"
+msgstr "Répondre"
+
+msgid "Sin resultados."
+msgstr "Aucun résultat."
+
+msgid "Toots"
+msgstr "Pouets"
+
+msgid "Una encuesta terminó"
+msgstr "Un sondage est terminé"
+
+msgid "Video"
+msgstr "Vidéo"
+
+msgid "ahora"
+msgstr "maintenant"
+
+msgid "caracteres restantes"
+msgstr "caractères restants"
+
+msgid "hace %1 d"
+msgstr "il y a %1 j"
+
+msgid "hace %1 h"
+msgstr "il y a %1 h"
+
+msgid "hace %1 min"
+msgstr "il y a %1 min"
+
+msgid "seguidores"
+msgstr "abonnés"
+
+msgid "siguiendo"
+msgstr "abonnements"
+
+msgid "toots"
+msgstr "pouets"
+
+msgid "¿Qué estás pensando?"
+msgstr "Qu'avez-vous en tête ?"
+
+msgid "Seguir"
+msgstr "Suivre"
+
+msgid "Dejar de seguir"
+msgstr "Ne plus suivre"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Hors ligne — %1 action(s) en attente"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Hors ligne — contenu enregistré affiché"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synchronisation de %1 action(s)…"
