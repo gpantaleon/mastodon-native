@@ -128,3 +128,192 @@ msgstr "离线 — 显示已保存的内容"
 
 msgid "Sincronizando %1 acción(es)…"
 msgstr "正在同步 %1 个操作…"
+
+msgid "Añadir imagen"
+msgstr "添加图片"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "再添加一张图片（%1/%2）"
+
+msgid "Elegir imagen"
+msgstr "选择图片"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "每条嘟文最多 %1 张图片"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "无法打开图片选择器。"
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "正在上传第 %1 张图片，共 %2 张…"
+
+msgid "Traducir"
+msgstr "翻译"
+
+msgid "Traduciendo…"
+msgstr "正在翻译…"
+
+msgid "Ver original"
+msgstr "查看原文"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "由 %1 翻译（原文：%2）"
+
+msgid "Traducido (original: %1)"
+msgstr "已翻译（原文：%1）"
+
+msgid "Alguien"
+msgstr "某人"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "发生意外错误，请重试。"
+
+msgid "Abrir en el navegador"
+msgstr "在浏览器中打开"
+
+msgid "Anclado"
+msgstr "已置顶"
+
+msgid "Anclar en el perfil"
+msgstr "置顶到个人资料"
+
+msgid "Cambiar quién puede citarte"
+msgstr "更改谁可以引用你"
+
+msgid "Cancelar"
+msgstr "取消"
+
+msgid "Compartir"
+msgstr "分享"
+
+msgid "Copiar vínculo"
+msgstr "复制链接"
+
+msgid "Cualquiera"
+msgstr "任何人"
+
+msgid "Dejar de silenciar conversación"
+msgstr "取消静音对话"
+
+msgid "Desanclar del perfil"
+msgstr "从个人资料取消置顶"
+
+msgid "Editar"
+msgstr "编辑"
+
+msgid "Editar toot"
+msgstr "编辑嘟文"
+
+msgid "Eliminar"
+msgstr "删除"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "此操作无法撤销。"
+
+msgid "Guardar"
+msgstr "保存"
+
+msgid "Guardar marcador"
+msgstr "添加书签"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "嘟文中的图片将保留。"
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "无法打开分享菜单。"
+
+msgid "Quitar marcador"
+msgstr "移除书签"
+
+msgid "Silenciar conversación"
+msgstr "静音对话"
+
+msgid "Solo seguidores"
+msgstr "仅关注者"
+
+msgid "Solo yo"
+msgstr "仅自己"
+
+msgid "Toot eliminado"
+msgstr "嘟文已删除"
+
+msgid "Vínculo copiado"
+msgstr "链接已复制"
+
+msgid "¿Eliminar este toot?"
+msgstr "删除这条嘟文？"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "谁可以引用这条嘟文？"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "需要网络连接才能执行此操作。"
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "这条嘟文已不存在或不属于你。"
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "你的服务器不支持更改谁可以引用这条嘟文。"
+
+msgid "Visibilidad"
+msgstr "可见性"
+
+msgid "Pública"
+msgstr "公开"
+
+msgid "No listada"
+msgstr "不公开"
+
+msgid "Mención privada"
+msgstr "私下提及"
+
+msgid "Quién puede citar"
+msgstr "谁可以引用"
+
+msgid "Citas: %1"
+msgstr "引用：%1"
+
+msgid "Advertencia de contenido"
+msgstr "内容警告"
+
+msgid "Escribe la advertencia aquí"
+msgstr "在此输入警告"
+
+msgid "Descripción de la imagen"
+msgstr "图片描述"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "为看不到图片的人描述这张图片。"
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "服务器的翻译服务不可用。"
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "服务器处理图片的时间过长。"
+
+msgid "El toot no puede estar vacío."
+msgstr "嘟文不能为空。"
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "这条嘟文无法翻译（仅限公开嘟文）。"
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "图片超过 16 MB，服务器不接受。"
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "需要网络连接才能登录。"
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "需要网络连接才能上传图片。"
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "需要网络连接才能翻译。"
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "未知的账户。"
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "找不到与该账户的关系。"
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "无法读取所选图片。"

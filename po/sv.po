@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 boostade ditt inlägg"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 interagerade med dig"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 favoritmarkerade ditt inlägg"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 började följa dig"
+
+msgid "%1 te mencionó"
+msgstr "%1 nämnde dig"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Sök personer, hashtaggar, inlägg…"
+
+msgid "Cargando…"
+msgstr "Laddar…"
+
+msgid "Cerrar sesión"
+msgstr "Logga ut"
+
+msgid "Continuar"
+msgstr "Fortsätt"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Ange din Mastodon-server för att logga in."
+
+msgid "Explorar"
+msgstr "Utforska"
+
+msgid "Hashtags"
+msgstr "Hashtaggar"
+
+msgid "Imagen"
+msgstr "Bild"
+
+msgid "Iniciar sesión"
+msgstr "Logga in"
+
+msgid "Inicio"
+msgstr "Hem"
+
+msgid "No hay toots que mostrar."
+msgstr "Inga inlägg att visa."
+
+msgid "No tienes notificaciones."
+msgstr "Du har inga aviseringar."
+
+msgid "Notificaciones"
+msgstr "Aviseringar"
+
+msgid "Nuevo toot"
+msgstr "Nytt inlägg"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Personer"
+
+msgid "Publicar"
+msgstr "Publicera"
+
+msgid "Responder"
+msgstr "Svara"
+
+msgid "Sin resultados."
+msgstr "Inga resultat."
+
+msgid "Toots"
+msgstr "Inlägg"
+
+msgid "Una encuesta terminó"
+msgstr "En omröstning har avslutats"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "nu"
+
+msgid "caracteres restantes"
+msgstr "tecken kvar"
+
+msgid "hace %1 d"
+msgstr "för %1 d sedan"
+
+msgid "hace %1 h"
+msgstr "för %1 h sedan"
+
+msgid "hace %1 min"
+msgstr "för %1 min sedan"
+
+msgid "seguidores"
+msgstr "följare"
+
+msgid "siguiendo"
+msgstr "följer"
+
+msgid "toots"
+msgstr "inlägg"
+
+msgid "¿Qué estás pensando?"
+msgstr "Vad tänker du på?"
+
+msgid "Seguir"
+msgstr "Följ"
+
+msgid "Dejar de seguir"
+msgstr "Sluta följa"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — %1 åtgärd(er) väntar"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — visar sparat innehåll"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synkroniserar %1 åtgärd(er)…"
+
+msgid "Añadir imagen"
+msgstr "Lägg till bild"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Lägg till en bild till (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Välj bild"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Högst %1 bilder per inlägg"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Kunde inte öppna bildväljaren."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Laddar upp bild %1 av %2…"
+
+msgid "Traducir"
+msgstr "Översätt"
+
+msgid "Traduciendo…"
+msgstr "Översätter…"
+
+msgid "Ver original"
+msgstr "Visa original"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Översatt med %1 (original: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Översatt (original: %1)"
+
+msgid "Alguien"
+msgstr "Någon"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Ett oväntat fel inträffade. Försök igen."
+
+msgid "Abrir en el navegador"
+msgstr "Öppna i webbläsaren"
+
+msgid "Anclado"
+msgstr "Fäst"
+
+msgid "Anclar en el perfil"
+msgstr "Fäst på profilen"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Ändra vem som får citera dig"
+
+msgid "Cancelar"
+msgstr "Avbryt"
+
+msgid "Compartir"
+msgstr "Dela"
+
+msgid "Copiar vínculo"
+msgstr "Kopiera länk"
+
+msgid "Cualquiera"
+msgstr "Alla"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Sluta tysta konversationen"
+
+msgid "Desanclar del perfil"
+msgstr "Lossa från profilen"
+
+msgid "Editar"
+msgstr "Redigera"
+
+msgid "Editar toot"
+msgstr "Redigera inlägg"
+
+msgid "Eliminar"
+msgstr "Radera"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Det här kan inte ångras."
+
+msgid "Guardar"
+msgstr "Spara"
+
+msgid "Guardar marcador"
+msgstr "Bokmärk"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Inläggets bilder behålls."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Kunde inte öppna delningsmenyn."
+
+msgid "Quitar marcador"
+msgstr "Ta bort bokmärke"
+
+msgid "Silenciar conversación"
+msgstr "Tysta konversationen"
+
+msgid "Solo seguidores"
+msgstr "Endast följare"
+
+msgid "Solo yo"
+msgstr "Bara jag"
+
+msgid "Toot eliminado"
+msgstr "Inlägget raderades"
+
+msgid "Vínculo copiado"
+msgstr "Länken kopierades"
+
+msgid "¿Eliminar este toot?"
+msgstr "Radera det här inlägget?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Vem får citera det här inlägget?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Du behöver en internetanslutning för att göra detta."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Inlägget finns inte längre eller är inte ditt."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Din server tillåter inte att du ändrar vem som får citera det här inlägget."
+
+msgid "Visibilidad"
+msgstr "Synlighet"
+
+msgid "Pública"
+msgstr "Offentlig"
+
+msgid "No listada"
+msgstr "Olistad"
+
+msgid "Mención privada"
+msgstr "Privat omnämnande"
+
+msgid "Quién puede citar"
+msgstr "Vem får citera"
+
+msgid "Citas: %1"
+msgstr "Citat: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Innehållsvarning"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Skriv din varning här"
+
+msgid "Descripción de la imagen"
+msgstr "Bildbeskrivning"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Beskriv bilden för den som inte kan se den."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Serverns översättningstjänst är inte tillgänglig."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Servern tog för lång tid att bearbeta bilden."
+
+msgid "El toot no puede estar vacío."
+msgstr "Inlägget får inte vara tomt."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Det här inlägget kan inte översättas (endast offentliga inlägg)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Bilden är större än 16 MB och servern accepterar den inte."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Du behöver en internetanslutning för att logga in."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Du behöver en internetanslutning för att ladda upp bilder."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Du behöver en internetanslutning för att översätta."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Ditt konto är okänt."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Relationen till det kontot hittades inte."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Den valda bilden kunde inte läsas."

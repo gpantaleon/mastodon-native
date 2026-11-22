@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: sk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 zdieľal(a) váš príspevok"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 s vami interagoval(a)"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 si obľúbil(a) váš príspevok"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 vás začal(a) sledovať"
+
+msgid "%1 te mencionó"
+msgstr "%1 vás spomenul(a)"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Hľadať ľudí, hashtagy, príspevky…"
+
+msgid "Cargando…"
+msgstr "Načítava sa…"
+
+msgid "Cerrar sesión"
+msgstr "Odhlásiť sa"
+
+msgid "Continuar"
+msgstr "Pokračovať"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Zadajte svoj server Mastodonu na prihlásenie."
+
+msgid "Explorar"
+msgstr "Preskúmať"
+
+msgid "Hashtags"
+msgstr "Hashtagy"
+
+msgid "Imagen"
+msgstr "Obrázok"
+
+msgid "Iniciar sesión"
+msgstr "Prihlásiť sa"
+
+msgid "Inicio"
+msgstr "Domov"
+
+msgid "No hay toots que mostrar."
+msgstr "Žiadne príspevky na zobrazenie."
+
+msgid "No tienes notificaciones."
+msgstr "Nemáte žiadne upozornenia."
+
+msgid "Notificaciones"
+msgstr "Upozornenia"
+
+msgid "Nuevo toot"
+msgstr "Nový príspevok"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Ľudia"
+
+msgid "Publicar"
+msgstr "Uverejniť"
+
+msgid "Responder"
+msgstr "Odpovedať"
+
+msgid "Sin resultados."
+msgstr "Žiadne výsledky."
+
+msgid "Toots"
+msgstr "Príspevky"
+
+msgid "Una encuesta terminó"
+msgstr "Anketa sa skončila"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "teraz"
+
+msgid "caracteres restantes"
+msgstr "zostávajúcich znakov"
+
+msgid "hace %1 d"
+msgstr "pred %1 d"
+
+msgid "hace %1 h"
+msgstr "pred %1 h"
+
+msgid "hace %1 min"
+msgstr "pred %1 min"
+
+msgid "seguidores"
+msgstr "sledujúcich"
+
+msgid "siguiendo"
+msgstr "sledovaných"
+
+msgid "toots"
+msgstr "príspevkov"
+
+msgid "¿Qué estás pensando?"
+msgstr "Čo máte na mysli?"
+
+msgid "Seguir"
+msgstr "Sledovať"
+
+msgid "Dejar de seguir"
+msgstr "Prestať sledovať"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — čakajúce akcie: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — zobrazuje sa uložený obsah"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synchronizujú sa akcie: %1…"
+
+msgid "Añadir imagen"
+msgstr "Pridať obrázok"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Pridať ďalší obrázok (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Vybrať obrázok"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Najviac %1 obrázky na príspevok"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Výber obrázkov sa nepodarilo otvoriť."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Nahráva sa obrázok %1 z %2…"
+
+msgid "Traducir"
+msgstr "Preložiť"
+
+msgid "Traduciendo…"
+msgstr "Prekladá sa…"
+
+msgid "Ver original"
+msgstr "Zobraziť originál"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Preložené pomocou %1 (originál: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Preložené (originál: %1)"
+
+msgid "Alguien"
+msgstr "Niekto"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Vyskytla sa neočakávaná chyba. Skúste to znova."
+
+msgid "Abrir en el navegador"
+msgstr "Otvoriť v prehliadači"
+
+msgid "Anclado"
+msgstr "Pripnuté"
+
+msgid "Anclar en el perfil"
+msgstr "Pripnúť na profil"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Zmeniť, kto vás môže citovať"
+
+msgid "Cancelar"
+msgstr "Zrušiť"
+
+msgid "Compartir"
+msgstr "Zdieľať"
+
+msgid "Copiar vínculo"
+msgstr "Kopírovať odkaz"
+
+msgid "Cualquiera"
+msgstr "Ktokoľvek"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Zrušiť stlmenie konverzácie"
+
+msgid "Desanclar del perfil"
+msgstr "Odopnúť z profilu"
+
+msgid "Editar"
+msgstr "Upraviť"
+
+msgid "Editar toot"
+msgstr "Upraviť príspevok"
+
+msgid "Eliminar"
+msgstr "Vymazať"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Túto akciu nie je možné vrátiť späť."
+
+msgid "Guardar"
+msgstr "Uložiť"
+
+msgid "Guardar marcador"
+msgstr "Pridať do záložiek"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Obrázky príspevku zostanú zachované."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Ponuku zdieľania sa nepodarilo otvoriť."
+
+msgid "Quitar marcador"
+msgstr "Odstrániť zo záložiek"
+
+msgid "Silenciar conversación"
+msgstr "Stlmiť konverzáciu"
+
+msgid "Solo seguidores"
+msgstr "Len sledujúci"
+
+msgid "Solo yo"
+msgstr "Len ja"
+
+msgid "Toot eliminado"
+msgstr "Príspevok vymazaný"
+
+msgid "Vínculo copiado"
+msgstr "Odkaz skopírovaný"
+
+msgid "¿Eliminar este toot?"
+msgstr "Vymazať tento príspevok?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kto môže citovať tento príspevok?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Na toto potrebujete pripojenie k internetu."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Tento príspevok už neexistuje alebo nie je váš."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Váš server neumožňuje zmeniť, kto môže citovať tento príspevok."
+
+msgid "Visibilidad"
+msgstr "Viditeľnosť"
+
+msgid "Pública"
+msgstr "Verejné"
+
+msgid "No listada"
+msgstr "Nezaradené"
+
+msgid "Mención privada"
+msgstr "Súkromná zmienka"
+
+msgid "Quién puede citar"
+msgstr "Kto môže citovať"
+
+msgid "Citas: %1"
+msgstr "Citácie: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Varovanie o obsahu"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Sem napíšte varovanie"
+
+msgid "Descripción de la imagen"
+msgstr "Popis obrázka"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Opíšte obrázok pre tých, ktorí ho nevidia."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Prekladová služba servera nie je dostupná."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Serveru trvalo spracovanie obrázka príliš dlho."
+
+msgid "El toot no puede estar vacío."
+msgstr "Príspevok nemôže byť prázdny."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Tento príspevok nie je možné preložiť (len verejné príspevky)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Obrázok má viac ako 16 MB a server ho neprijme."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Na prihlásenie potrebujete pripojenie k internetu."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Na nahrávanie obrázkov potrebujete pripojenie k internetu."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Na preklad potrebujete pripojenie k internetu."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Účet používateľa nie je známy."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Vzťah s týmto účtom sa nenašiel."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Vybraný obrázok sa nepodarilo načítať."

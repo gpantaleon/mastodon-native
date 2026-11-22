@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1さんがあなたの投稿をブーストしました"
+
+msgid "%1 interactuó contigo"
+msgstr "%1さんがあなたとやり取りしました"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1さんがあなたの投稿をお気に入りに登録しました"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1さんにフォローされました"
+
+msgid "%1 te mencionó"
+msgstr "%1さんがあなたをメンションしました"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "ユーザー、ハッシュタグ、投稿を検索…"
+
+msgid "Cargando…"
+msgstr "読み込み中…"
+
+msgid "Cerrar sesión"
+msgstr "ログアウト"
+
+msgid "Continuar"
+msgstr "続ける"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "ログインするMastodonサーバーを入力してください。"
+
+msgid "Explorar"
+msgstr "探索"
+
+msgid "Hashtags"
+msgstr "ハッシュタグ"
+
+msgid "Imagen"
+msgstr "画像"
+
+msgid "Iniciar sesión"
+msgstr "ログイン"
+
+msgid "Inicio"
+msgstr "ホーム"
+
+msgid "No hay toots que mostrar."
+msgstr "表示する投稿がありません。"
+
+msgid "No tienes notificaciones."
+msgstr "通知はありません。"
+
+msgid "Notificaciones"
+msgstr "通知"
+
+msgid "Nuevo toot"
+msgstr "新規投稿"
+
+msgid "Perfil"
+msgstr "プロフィール"
+
+msgid "Personas"
+msgstr "ユーザー"
+
+msgid "Publicar"
+msgstr "投稿する"
+
+msgid "Responder"
+msgstr "返信"
+
+msgid "Sin resultados."
+msgstr "結果がありません。"
+
+msgid "Toots"
+msgstr "投稿"
+
+msgid "Una encuesta terminó"
+msgstr "アンケートが終了しました"
+
+msgid "Video"
+msgstr "動画"
+
+msgid "ahora"
+msgstr "たった今"
+
+msgid "caracteres restantes"
+msgstr "残り文字数"
+
+msgid "hace %1 d"
+msgstr "%1日前"
+
+msgid "hace %1 h"
+msgstr "%1時間前"
+
+msgid "hace %1 min"
+msgstr "%1分前"
+
+msgid "seguidores"
+msgstr "フォロワー"
+
+msgid "siguiendo"
+msgstr "フォロー"
+
+msgid "toots"
+msgstr "投稿"
+
+msgid "¿Qué estás pensando?"
+msgstr "今なにしてる？"
+
+msgid "Seguir"
+msgstr "フォロー"
+
+msgid "Dejar de seguir"
+msgstr "フォロー解除"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "オフライン — 保留中の操作: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "オフライン — 保存済みのコンテンツを表示中"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "%1件の操作を同期中…"
+
+msgid "Añadir imagen"
+msgstr "画像を追加"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "別の画像を追加 (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "画像を選択"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "1投稿あたり最大%1枚"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "画像の選択画面を開けませんでした。"
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "画像をアップロード中 (%1/%2)…"
+
+msgid "Traducir"
+msgstr "翻訳"
+
+msgid "Traduciendo…"
+msgstr "翻訳中…"
+
+msgid "Ver original"
+msgstr "原文を表示"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "%1で翻訳 (原文: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "翻訳済み (原文: %1)"
+
+msgid "Alguien"
+msgstr "誰か"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "予期しないエラーが発生しました。もう一度お試しください。"
+
+msgid "Abrir en el navegador"
+msgstr "ブラウザで開く"
+
+msgid "Anclado"
+msgstr "固定済み"
+
+msgid "Anclar en el perfil"
+msgstr "プロフィールに固定"
+
+msgid "Cambiar quién puede citarte"
+msgstr "引用できるユーザーを変更"
+
+msgid "Cancelar"
+msgstr "キャンセル"
+
+msgid "Compartir"
+msgstr "共有"
+
+msgid "Copiar vínculo"
+msgstr "リンクをコピー"
+
+msgid "Cualquiera"
+msgstr "全員"
+
+msgid "Dejar de silenciar conversación"
+msgstr "会話のミュートを解除"
+
+msgid "Desanclar del perfil"
+msgstr "プロフィールから固定解除"
+
+msgid "Editar"
+msgstr "編集"
+
+msgid "Editar toot"
+msgstr "投稿を編集"
+
+msgid "Eliminar"
+msgstr "削除"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "この操作は取り消せません。"
+
+msgid "Guardar"
+msgstr "保存"
+
+msgid "Guardar marcador"
+msgstr "ブックマーク"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "投稿の画像はそのまま残ります。"
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "共有メニューを開けませんでした。"
+
+msgid "Quitar marcador"
+msgstr "ブックマークを解除"
+
+msgid "Silenciar conversación"
+msgstr "会話をミュート"
+
+msgid "Solo seguidores"
+msgstr "フォロワーのみ"
+
+msgid "Solo yo"
+msgstr "自分のみ"
+
+msgid "Toot eliminado"
+msgstr "投稿を削除しました"
+
+msgid "Vínculo copiado"
+msgstr "リンクをコピーしました"
+
+msgid "¿Eliminar este toot?"
+msgstr "この投稿を削除しますか？"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "この投稿を引用できるのは？"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "この操作にはインターネット接続が必要です。"
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "この投稿は存在しないか、あなたの投稿ではありません。"
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "このサーバーでは、この投稿を引用できるユーザーを変更できません。"
+
+msgid "Visibilidad"
+msgstr "公開範囲"
+
+msgid "Pública"
+msgstr "公開"
+
+msgid "No listada"
+msgstr "未収載"
+
+msgid "Mención privada"
+msgstr "非公開の返信"
+
+msgid "Quién puede citar"
+msgstr "引用できるユーザー"
+
+msgid "Citas: %1"
+msgstr "引用: %1"
+
+msgid "Advertencia de contenido"
+msgstr "閲覧注意"
+
+msgid "Escribe la advertencia aquí"
+msgstr "ここに注意書きを入力"
+
+msgid "Descripción de la imagen"
+msgstr "画像の説明"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "画像が見えない人のために内容を説明してください。"
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "サーバーの翻訳サービスを利用できません。"
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "サーバーで画像の処理に時間がかかりすぎました。"
+
+msgid "El toot no puede estar vacío."
+msgstr "投稿を空にすることはできません。"
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "この投稿は翻訳できません（公開投稿のみ）。"
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "画像が16 MBを超えているため、サーバーが受け付けません。"
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "ログインにはインターネット接続が必要です。"
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "画像のアップロードにはインターネット接続が必要です。"
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "翻訳にはインターネット接続が必要です。"
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "ユーザーのアカウントが不明です。"
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "そのアカウントとの関係が見つかりません。"
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "選択した画像を読み込めませんでした。"

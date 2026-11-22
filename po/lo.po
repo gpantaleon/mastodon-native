@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: lo\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 ໄດ້ບູສໂພສຂອງທ່ານ"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 ໄດ້ໂຕ້ຕອບກັບທ່ານ"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 ໄດ້ມັກໂພສຂອງທ່ານ"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 ໄດ້ເລີ່ມຕິດຕາມທ່ານ"
+
+msgid "%1 te mencionó"
+msgstr "%1 ໄດ້ກ່າວເຖິງທ່ານ"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "ຊອກຫາຄົນ, ແຮຊແທັກ, ໂພສ…"
+
+msgid "Cargando…"
+msgstr "ກຳລັງໂຫຼດ…"
+
+msgid "Cerrar sesión"
+msgstr "ອອກຈາກລະບົບ"
+
+msgid "Continuar"
+msgstr "ສືບຕໍ່"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "ໃສ່ເຊີບເວີ Mastodon ຂອງທ່ານເພື່ອເຂົ້າສູ່ລະບົບ."
+
+msgid "Explorar"
+msgstr "ສຳຫຼວດ"
+
+msgid "Hashtags"
+msgstr "ແຮຊແທັກ"
+
+msgid "Imagen"
+msgstr "ຮູບພາບ"
+
+msgid "Iniciar sesión"
+msgstr "ເຂົ້າສູ່ລະບົບ"
+
+msgid "Inicio"
+msgstr "ໜ້າຫຼັກ"
+
+msgid "No hay toots que mostrar."
+msgstr "ບໍ່ມີໂພສທີ່ຈະສະແດງ."
+
+msgid "No tienes notificaciones."
+msgstr "ທ່ານບໍ່ມີການແຈ້ງເຕືອນ."
+
+msgid "Notificaciones"
+msgstr "ການແຈ້ງເຕືອນ"
+
+msgid "Nuevo toot"
+msgstr "ໂພສໃໝ່"
+
+msgid "Perfil"
+msgstr "ໂປຣໄຟລ໌"
+
+msgid "Personas"
+msgstr "ຄົນ"
+
+msgid "Publicar"
+msgstr "ເຜີຍແຜ່"
+
+msgid "Responder"
+msgstr "ຕອບກັບ"
+
+msgid "Sin resultados."
+msgstr "ບໍ່ມີຜົນລັບ."
+
+msgid "Toots"
+msgstr "ໂພສ"
+
+msgid "Una encuesta terminó"
+msgstr "ແບບສຳຫຼວດໄດ້ສິ້ນສຸດແລ້ວ"
+
+msgid "Video"
+msgstr "ວິດີໂອ"
+
+msgid "ahora"
+msgstr "ຕອນນີ້"
+
+msgid "caracteres restantes"
+msgstr "ຕົວອັກສອນທີ່ເຫຼືອ"
+
+msgid "hace %1 d"
+msgstr "%1 ມື້ກ່ອນ"
+
+msgid "hace %1 h"
+msgstr "%1 ຊມ ກ່ອນ"
+
+msgid "hace %1 min"
+msgstr "%1 ນທ ກ່ອນ"
+
+msgid "seguidores"
+msgstr "ຜູ້ຕິດຕາມ"
+
+msgid "siguiendo"
+msgstr "ກຳລັງຕິດຕາມ"
+
+msgid "toots"
+msgstr "ໂພສ"
+
+msgid "¿Qué estás pensando?"
+msgstr "ທ່ານກຳລັງຄິດຫຍັງຢູ່?"
+
+msgid "Seguir"
+msgstr "ຕິດຕາມ"
+
+msgid "Dejar de seguir"
+msgstr "ເລີກຕິດຕາມ"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "ອອບລາຍ — ການກະທຳທີ່ລໍຖ້າ: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "ອອບລາຍ — ກຳລັງສະແດງເນື້ອຫາທີ່ບັນທຶກໄວ້"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "ກຳລັງຊິງຄ໌ການກະທຳ: %1…"
+
+msgid "Añadir imagen"
+msgstr "ເພີ່ມຮູບພາບ"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "ເພີ່ມຮູບພາບອີກ (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "ເລືອກຮູບພາບ"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "ສູງສຸດ %1 ຮູບຕໍ່ໂພສ"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "ບໍ່ສາມາດເປີດຕົວເລືອກຮູບພາບໄດ້."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "ກຳລັງອັບໂຫຼດຮູບ %1 ຈາກ %2…"
+
+msgid "Traducir"
+msgstr "ແປ"
+
+msgid "Traduciendo…"
+msgstr "ກຳລັງແປ…"
+
+msgid "Ver original"
+msgstr "ເບິ່ງຕົ້ນສະບັບ"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "ແປດ້ວຍ %1 (ຕົ້ນສະບັບ: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "ແປແລ້ວ (ຕົ້ນສະບັບ: %1)"
+
+msgid "Alguien"
+msgstr "ບາງຄົນ"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ. ກະລຸນາລອງໃໝ່."
+
+msgid "Abrir en el navegador"
+msgstr "ເປີດໃນໂປຣແກຣມທ່ອງເວັບ"
+
+msgid "Anclado"
+msgstr "ປັກໝຸດແລ້ວ"
+
+msgid "Anclar en el perfil"
+msgstr "ປັກໝຸດໃນໂປຣໄຟລ໌"
+
+msgid "Cambiar quién puede citarte"
+msgstr "ປ່ຽນຜູ້ທີ່ສາມາດອ້າງອີງທ່ານ"
+
+msgid "Cancelar"
+msgstr "ຍົກເລີກ"
+
+msgid "Compartir"
+msgstr "ແບ່ງປັນ"
+
+msgid "Copiar vínculo"
+msgstr "ສຳເນົາລິ້ງ"
+
+msgid "Cualquiera"
+msgstr "ທຸກຄົນ"
+
+msgid "Dejar de silenciar conversación"
+msgstr "ເຊົາປິດສຽງການສົນທະນາ"
+
+msgid "Desanclar del perfil"
+msgstr "ຖອນປັກໝຸດຈາກໂປຣໄຟລ໌"
+
+msgid "Editar"
+msgstr "ແກ້ໄຂ"
+
+msgid "Editar toot"
+msgstr "ແກ້ໄຂໂພສ"
+
+msgid "Eliminar"
+msgstr "ລຶບ"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
+
+msgid "Guardar"
+msgstr "ບັນທຶກ"
+
+msgid "Guardar marcador"
+msgstr "ເພີ່ມບຸກມາກ"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "ຮູບພາບຂອງໂພສຈະຖືກເກັບໄວ້."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "ບໍ່ສາມາດເປີດເມນູແບ່ງປັນໄດ້."
+
+msgid "Quitar marcador"
+msgstr "ລຶບບຸກມາກ"
+
+msgid "Silenciar conversación"
+msgstr "ປິດສຽງການສົນທະນາ"
+
+msgid "Solo seguidores"
+msgstr "ສະເພາະຜູ້ຕິດຕາມ"
+
+msgid "Solo yo"
+msgstr "ສະເພາະຂ້ອຍ"
+
+msgid "Toot eliminado"
+msgstr "ລຶບໂພສແລ້ວ"
+
+msgid "Vínculo copiado"
+msgstr "ສຳເນົາລິ້ງແລ້ວ"
+
+msgid "¿Eliminar este toot?"
+msgstr "ລຶບໂພສນີ້ບໍ?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "ໃຜສາມາດອ້າງອີງໂພສນີ້ໄດ້?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "ທ່ານຕ້ອງມີການເຊື່ອມຕໍ່ອິນເຕີເນັດເພື່ອເຮັດສິ່ງນີ້."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "ໂພສນີ້ບໍ່ມີແລ້ວ ຫຼື ບໍ່ແມ່ນຂອງທ່ານ."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "ເຊີບເວີຂອງທ່ານບໍ່ອະນຸຍາດໃຫ້ປ່ຽນຜູ້ທີ່ສາມາດອ້າງອີງໂພສນີ້."
+
+msgid "Visibilidad"
+msgstr "ການເບິ່ງເຫັນ"
+
+msgid "Pública"
+msgstr "ສາທາລະນະ"
+
+msgid "No listada"
+msgstr "ບໍ່ສະແດງໃນລາຍການ"
+
+msgid "Mención privada"
+msgstr "ການກ່າວເຖິງແບບສ່ວນຕົວ"
+
+msgid "Quién puede citar"
+msgstr "ໃຜສາມາດອ້າງອີງໄດ້"
+
+msgid "Citas: %1"
+msgstr "ການອ້າງອີງ: %1"
+
+msgid "Advertencia de contenido"
+msgstr "ຄຳເຕືອນເນື້ອຫາ"
+
+msgid "Escribe la advertencia aquí"
+msgstr "ຂຽນຄຳເຕືອນບ່ອນນີ້"
+
+msgid "Descripción de la imagen"
+msgstr "ຄຳອະທິບາຍຮູບພາບ"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "ອະທິບາຍຮູບພາບສຳລັບຜູ້ທີ່ບໍ່ສາມາດເບິ່ງເຫັນໄດ້."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "ບໍລິການແປພາສາຂອງເຊີບເວີບໍ່ພ້ອມໃຊ້ງານ."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "ເຊີບເວີໃຊ້ເວລາດົນເກີນໄປໃນການປະມວນຜົນຮູບພາບ."
+
+msgid "El toot no puede estar vacío."
+msgstr "ໂພສບໍ່ສາມາດຫວ່າງເປົ່າໄດ້."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "ໂພສນີ້ບໍ່ສາມາດແປໄດ້ (ສະເພາະໂພສສາທາລະນະ)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "ຮູບພາບໃຫຍ່ກວ່າ 16 MB ແລະ ເຊີບເວີບໍ່ຮັບ."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອເຂົ້າສູ່ລະບົບ."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອອັບໂຫຼດຮູບພາບ."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອແປ."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "ບໍ່ຮູ້ຈັກບັນຊີຜູ້ໃຊ້."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "ບໍ່ພົບຄວາມສຳພັນກັບບັນຊີນັ້ນ."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "ບໍ່ສາມາດອ່ານຮູບພາບທີ່ເລືອກໄດ້."

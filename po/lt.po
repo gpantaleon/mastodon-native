@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: lt\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 pasidalino jūsų įrašu"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 sąveikavo su jumis"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 pamėgo jūsų įrašą"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 pradėjo jus sekti"
+
+msgid "%1 te mencionó"
+msgstr "%1 paminėjo jus"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Ieškoti žmonių, saitažodžių, įrašų…"
+
+msgid "Cargando…"
+msgstr "Įkeliama…"
+
+msgid "Cerrar sesión"
+msgstr "Atsijungti"
+
+msgid "Continuar"
+msgstr "Tęsti"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Įveskite savo Mastodon serverį, kad prisijungtumėte."
+
+msgid "Explorar"
+msgstr "Naršyti"
+
+msgid "Hashtags"
+msgstr "Saitažodžiai"
+
+msgid "Imagen"
+msgstr "Vaizdas"
+
+msgid "Iniciar sesión"
+msgstr "Prisijungti"
+
+msgid "Inicio"
+msgstr "Pradžia"
+
+msgid "No hay toots que mostrar."
+msgstr "Nėra rodomų įrašų."
+
+msgid "No tienes notificaciones."
+msgstr "Neturite pranešimų."
+
+msgid "Notificaciones"
+msgstr "Pranešimai"
+
+msgid "Nuevo toot"
+msgstr "Naujas įrašas"
+
+msgid "Perfil"
+msgstr "Profilis"
+
+msgid "Personas"
+msgstr "Žmonės"
+
+msgid "Publicar"
+msgstr "Skelbti"
+
+msgid "Responder"
+msgstr "Atsakyti"
+
+msgid "Sin resultados."
+msgstr "Rezultatų nėra."
+
+msgid "Toots"
+msgstr "Įrašai"
+
+msgid "Una encuesta terminó"
+msgstr "Apklausa baigėsi"
+
+msgid "Video"
+msgstr "Vaizdo įrašas"
+
+msgid "ahora"
+msgstr "dabar"
+
+msgid "caracteres restantes"
+msgstr "liko simbolių"
+
+msgid "hace %1 d"
+msgstr "prieš %1 d."
+
+msgid "hace %1 h"
+msgstr "prieš %1 val."
+
+msgid "hace %1 min"
+msgstr "prieš %1 min."
+
+msgid "seguidores"
+msgstr "sekėjai"
+
+msgid "siguiendo"
+msgstr "sekama"
+
+msgid "toots"
+msgstr "įrašai"
+
+msgid "¿Qué estás pensando?"
+msgstr "Ką galvojate?"
+
+msgid "Seguir"
+msgstr "Sekti"
+
+msgid "Dejar de seguir"
+msgstr "Nebesekti"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Neprisijungta — laukiantys veiksmai: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Neprisijungta — rodomas išsaugotas turinys"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sinchronizuojami veiksmai: %1…"
+
+msgid "Añadir imagen"
+msgstr "Pridėti vaizdą"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Pridėti dar vieną vaizdą (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Pasirinkti vaizdą"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Daugiausia %1 vaizdai įraše"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Nepavyko atidaryti vaizdų parinkiklio."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Įkeliamas vaizdas %1 iš %2…"
+
+msgid "Traducir"
+msgstr "Versti"
+
+msgid "Traduciendo…"
+msgstr "Verčiama…"
+
+msgid "Ver original"
+msgstr "Rodyti originalą"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Išversta naudojant %1 (originalas: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Išversta (originalas: %1)"
+
+msgid "Alguien"
+msgstr "Kažkas"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Įvyko netikėta klaida. Bandykite dar kartą."
+
+msgid "Abrir en el navegador"
+msgstr "Atidaryti naršyklėje"
+
+msgid "Anclado"
+msgstr "Prisegta"
+
+msgid "Anclar en el perfil"
+msgstr "Prisegti prie profilio"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Keisti, kas gali jus cituoti"
+
+msgid "Cancelar"
+msgstr "Atšaukti"
+
+msgid "Compartir"
+msgstr "Bendrinti"
+
+msgid "Copiar vínculo"
+msgstr "Kopijuoti nuorodą"
+
+msgid "Cualquiera"
+msgstr "Bet kas"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Atšaukti pokalbio nutildymą"
+
+msgid "Desanclar del perfil"
+msgstr "Atsegti nuo profilio"
+
+msgid "Editar"
+msgstr "Redaguoti"
+
+msgid "Editar toot"
+msgstr "Redaguoti įrašą"
+
+msgid "Eliminar"
+msgstr "Ištrinti"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Šio veiksmo negalima atšaukti."
+
+msgid "Guardar"
+msgstr "Išsaugoti"
+
+msgid "Guardar marcador"
+msgstr "Pridėti į žymes"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Įrašo vaizdai išsaugomi."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Nepavyko atidaryti bendrinimo meniu."
+
+msgid "Quitar marcador"
+msgstr "Pašalinti iš žymių"
+
+msgid "Silenciar conversación"
+msgstr "Nutildyti pokalbį"
+
+msgid "Solo seguidores"
+msgstr "Tik sekėjai"
+
+msgid "Solo yo"
+msgstr "Tik aš"
+
+msgid "Toot eliminado"
+msgstr "Įrašas ištrintas"
+
+msgid "Vínculo copiado"
+msgstr "Nuoroda nukopijuota"
+
+msgid "¿Eliminar este toot?"
+msgstr "Ištrinti šį įrašą?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kas gali cituoti šį įrašą?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Tam reikia interneto ryšio."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Šis įrašas nebeegzistuoja arba nėra jūsų."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Jūsų serveris neleidžia keisti, kas gali cituoti šį įrašą."
+
+msgid "Visibilidad"
+msgstr "Matomumas"
+
+msgid "Pública"
+msgstr "Viešas"
+
+msgid "No listada"
+msgstr "Neįtrauktas į sąrašus"
+
+msgid "Mención privada"
+msgstr "Privatus paminėjimas"
+
+msgid "Quién puede citar"
+msgstr "Kas gali cituoti"
+
+msgid "Citas: %1"
+msgstr "Citatos: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Įspėjimas dėl turinio"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Čia įrašykite įspėjimą"
+
+msgid "Descripción de la imagen"
+msgstr "Vaizdo aprašymas"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Aprašykite vaizdą tiems, kurie jo nemato."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Serverio vertimo paslauga nepasiekiama."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Serveris per ilgai apdorojo vaizdą."
+
+msgid "El toot no puede estar vacío."
+msgstr "Įrašas negali būti tuščias."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Šio įrašo negalima išversti (tik vieši įrašai)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Vaizdas didesnis nei 16 MB ir serveris jo nepriima."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Norint prisijungti, reikia interneto ryšio."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Norint įkelti vaizdus, reikia interneto ryšio."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Norint versti, reikia interneto ryšio."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Naudotojo paskyra nežinoma."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Ryšys su šia paskyra nerastas."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Nepavyko nuskaityti pasirinkto vaizdo."

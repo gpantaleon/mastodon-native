@@ -4,6 +4,7 @@
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
+import "TootFormat.js" as Fmt
 
 Page {
     id: accountPage
@@ -18,8 +19,10 @@ Page {
 
     header: PageHeader {
         id: pageHeader
+        // El título no admite imágenes: se quitan los :emojis: del nombre
         title: accountPage.account
-               ? (accountPage.account.display_name || accountPage.account.username)
+               ? Fmt.plainName(accountPage.account.display_name || accountPage.account.username,
+                               accountPage.account.emojis)
                : i18n.tr("Perfil")
     }
 
@@ -84,9 +87,12 @@ Page {
                         Label {
                             width: parent.width
                             text: accountPage.account
-                                  ? (accountPage.account.display_name
-                                     || accountPage.account.username)
+                                  ? Fmt.richName(accountPage.account.display_name
+                                                 || accountPage.account.username,
+                                                 accountPage.account.emojis,
+                                                 Math.round(units.gu(3)))
                                   : ""
+                            textFormat: Text.StyledText
                             textSize: Label.Large
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
@@ -105,7 +111,10 @@ Page {
                 Label {
                     width: parent.width
                     text: accountPage.account
-                          ? stripHtml(accountPage.account.note || "") : ""
+                          ? Fmt.richName(stripHtml(accountPage.account.note || ""),
+                                         accountPage.account.emojis,
+                                         Math.round(units.gu(2))) : ""
+                    textFormat: Text.StyledText
                     wrapMode: Text.WordWrap
                     textSize: Label.Small
                     visible: text.length > 0

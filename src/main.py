@@ -17,7 +17,10 @@ mantiene la sesión").
 
 import json
 import os
+import shutil
 import traceback
+import urllib.parse
+import uuid
 
 import pyotherside
 
@@ -89,6 +92,11 @@ def _load_session():
 
 # --- Helper para correr en hilo y reportar excepciones -----------------------
 
+# Toots por página. 40 es el máximo que acepta la API de Mastodon para los
+# timelines; con menos, el scroll pide páginas nuevas el doble de seguido.
+PAGE_SIZE = 40
+
+
 def _run_async(fn):
     """
     Ejecuta fn() capturando cualquier excepción.
@@ -105,7 +113,11 @@ def _run_async(fn):
     try:
         fn()
     except Exception:  # noqa: BLE001
-        pyotherside.send("error", "Error interno:\n%s" % traceback.format_exc())
+        # La traza completa va al log (clickable logs); al usuario solo le
+        # mostramos un mensaje entendible.
+        traceback.print_exc()
+        pyotherside.send("log", "Error interno:\n%s" % traceback.format_exc())
+        pyotherside.send("error", "Ocurrió un error inesperado. Inténtalo de nuevo.")
 
 
 # --- Funciones expuestas a QML -----------------------------------------------
@@ -139,6 +151,8 @@ def check_saved_session():
                      "followers_count": 0}
         pyotherside.send("log", "check_saved_session: sesión restaurada (sin red)")
         pyotherside.send("session_restored", saved)
+        if _state.get("translation_enabled") is not None:
+            pyotherside.send("translation_support", _state["translation_enabled"])
     _run_async(task)
 
 
@@ -236,7 +250,7 @@ def load_timeline(max_id=None):
         result = api.get_home_timeline(
             _state["instance"],
             _state["access_token"],
-            limit=20,
+            limit=PAGE_SIZE,
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
@@ -273,6 +287,11 @@ def load_timeline(max_id=None):
             # Ya sabemos que hay red: aprovechamos para refrescar la cuenta
             if not _state.get("account_data"):
                 refresh_account()
+            if _state.get("translation_enabled") is None:
+                check_translation_support()
+        # Lo que ya está en el caché se muestra desde el disco: carga al
+        # instante y no gasta datos volviendo a bajar lo mismo.
+        result = _localize_media(result)
         pyotherside.send("timeline_loaded", result, bool(max_id))
     _run_async(task)
 
@@ -289,21 +308,126 @@ def _is_network_error(message):
             or "unreachable" in msg)
 
 
-def post_toot(text, visibility="public", in_reply_to_id=None):
+# --- Imágenes adjuntas al publicar --------------------------------------
+
+_IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp")
+
+
+def _compose_dir():
     """
-    Publica un toot. Emite 'toot_posted' con el estado creado, o 'error'.
-    Si no hay red, lo guarda en la cola de pendientes y avisa con 'queued'.
+    Carpeta donde copiamos las imágenes elegidas para un toot.
+    Content Hub las deja en una carpeta temporal (HubIncoming) que el sistema
+    puede limpiar; las copiamos a nuestra caché para que sigan ahí al subir.
+    """
+    base = os.environ.get(
+        "XDG_CACHE_HOME",
+        os.path.join(os.path.expanduser("~"), ".cache"),
+    )
+    app_pkg = os.environ.get("APP_ID", "io.github.gpantaleon.mastodon").split("_")[0]
+    path = os.path.join(base, app_pkg, "compose")
+    try:
+        os.makedirs(path, exist_ok=True)
+    except OSError:
+        pass
+    return path
+
+
+def _url_to_path(url):
+    """Convierte 'file:///ruta/con%20espacios.jpg' en una ruta del sistema."""
+    url = str(url)
+    if url.startswith("file://"):
+        url = url[len("file://"):]
+    return urllib.parse.unquote(url)
+
+
+def stage_images(urls):
+    """
+    Copia las imágenes elegidas en el selector a la caché de la app.
+    Emite 'images_staged' con la lista de rutas listas para subir.
+    """
+    staged = []
+    rechazadas = 0
+    for u in urls or []:
+        src = _url_to_path(u)
+        ext = os.path.splitext(src)[1].lower()
+        if ext not in _IMAGE_EXTS or not os.path.isfile(src):
+            rechazadas += 1
+            continue
+        dst = os.path.join(_compose_dir(), uuid.uuid4().hex + ext)
+        try:
+            shutil.copyfile(src, dst)
+            staged.append(dst)
+        except OSError:
+            rechazadas += 1
+    if rechazadas:
+        pyotherside.send("error",
+                         "Algunos archivos no son imágenes compatibles "
+                         "(JPG, PNG, GIF o WebP) y se omitieron.")
+    pyotherside.send("images_staged", staged)
+
+
+def discard_images(paths):
+    """Borra de la caché imágenes que el usuario quitó o ya se publicaron."""
+    for p in paths or []:
+        if str(p).startswith(_compose_dir()):
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+
+
+def post_toot(text, visibility="public", in_reply_to_id=None, image_paths=None,
+              options=None):
+    """
+    Publica un toot, opcionalmente con hasta 4 imágenes.
+
+    options (diccionario, todo opcional):
+      spoiler_text  advertencia de contenido (CW)
+      quote_policy  public | followers | nobody — quién puede citarlo
+      descriptions  lista de textos alternativos, uno por imagen
+    Emite 'toot_posted' con el estado creado, o 'error'.
+
+    Primero sube las imágenes (emitiendo 'upload_progress'); si no hay red
+    para subirlas, avisa con un error: las imágenes no se guardan en la cola
+    offline. Si las imágenes suben bien pero el toot falla por red, el toot se
+    encola con los ids de las imágenes ya subidas.
     """
     def task():
-        if not text or not text.strip():
+        opts = options if isinstance(options, dict) else {}
+        spoiler = (opts.get("spoiler_text") or "").strip()
+        quote_policy = opts.get("quote_policy") or ""
+        descriptions = list(opts.get("descriptions") or [])
+        image_paths_ok = [p for p in (image_paths or []) if p][:4]
+        if (not text or not text.strip()) and not image_paths_ok:
             pyotherside.send("error", "El toot no puede estar vacío.")
             return
+
+        media_ids = []
+        total = len(image_paths_ok)
+        for i, path in enumerate(image_paths_ok):
+            pyotherside.send("upload_progress", i + 1, total)
+            desc = descriptions[i] if i < len(descriptions) else ""
+            up = api.upload_media(_state["instance"], _state["access_token"],
+                                  path, description=(desc or "").strip())
+            if "error" in up:
+                if _is_network_error(up["error"]):
+                    pyotherside.send(
+                        "error",
+                        "Necesitas conexión a internet para subir imágenes.")
+                else:
+                    pyotherside.send("error", up["error"])
+                return
+            media_ids.append(up["id"])
+
         result = api.post_status(
             _state["instance"],
             _state["access_token"],
             text,
             visibility=visibility,
             in_reply_to_id=in_reply_to_id,
+            media_ids=media_ids,
+            spoiler_text=spoiler,
+            quote_policy=quote_policy,
         )
         if "error" in result:
             if _is_network_error(result["error"]):
@@ -311,11 +435,16 @@ def post_toot(text, visibility="public", in_reply_to_id=None):
                     "text": text,
                     "visibility": visibility,
                     "in_reply_to_id": in_reply_to_id,
+                    "media_ids": media_ids,
+                    "spoiler_text": spoiler,
+                    "quote_policy": quote_policy,
                 })
+                discard_images(image_paths_ok)
                 pyotherside.send("queued", "post", store.queue_size())
                 return
             pyotherside.send("error", result["error"])
             return
+        discard_images(image_paths_ok)
         pyotherside.send("toot_posted", result)
     _run_async(task)
 
@@ -372,6 +501,86 @@ def toggle_reblog(status_id, currently_reblogged):
     _run_async(task)
 
 
+# --- Menú de opciones de un toot ------------------------------------------
+# Estas acciones no se guardan en la cola sin conexión: borrar o editar un
+# toot horas después, al volver la red, sorprendería más que ayudaría.
+
+_SIN_RED_MENU = "Necesitas conexión a internet para hacer esto."
+
+
+def _menu_error(result):
+    msg = result["error"]
+    pyotherside.send("error", _SIN_RED_MENU if _is_network_error(msg) else msg)
+
+
+def status_menu_action(status_id, action):
+    """
+    bookmark/unbookmark, pin/unpin, mute/unmute.
+    Emite 'status_updated' con el toot actualizado, o 'error'.
+    """
+    def task():
+        result = api.status_menu_action(
+            _state["instance"], _state["access_token"], status_id, action)
+        if "error" in result:
+            _menu_error(result)
+            return
+        pyotherside.send("status_updated", result)
+    _run_async(task)
+
+
+def delete_toot(status_id):
+    """Elimina un toot propio. Emite 'toot_deleted' con su id, o 'error'."""
+    def task():
+        result = api.delete_status(
+            _state["instance"], _state["access_token"], status_id)
+        if "error" in result:
+            _menu_error(result)
+            return
+        pyotherside.send("toot_deleted", str(status_id))
+    _run_async(task)
+
+
+def load_toot_source(status_id):
+    """Pide el texto original para editar. Emite 'toot_source' (id, texto)."""
+    def task():
+        result = api.get_status_source(
+            _state["instance"], _state["access_token"], status_id)
+        if "error" in result:
+            _menu_error(result)
+            return
+        pyotherside.send("toot_source", str(status_id), result.get("text") or "",
+                         result.get("spoiler_text") or "")
+    _run_async(task)
+
+
+def edit_toot(status_id, text, media_ids=None, spoiler_text=""):
+    """Guarda la edición de un toot. Emite 'toot_edited' con el toot nuevo."""
+    def task():
+        if not (text or "").strip() and not media_ids:
+            pyotherside.send("error", "El toot no puede estar vacío.")
+            return
+        result = api.edit_status(
+            _state["instance"], _state["access_token"], status_id, text,
+            media_ids=list(media_ids or []), spoiler_text=spoiler_text or "")
+        if "error" in result:
+            _menu_error(result)
+            return
+        pyotherside.send("toot_edited", result)
+    _run_async(task)
+
+
+def set_quote_policy(status_id, policy):
+    """Cambia quién puede citar el toot. Emite 'status_updated'."""
+    def task():
+        result = api.set_quote_policy(
+            _state["instance"], _state["access_token"], status_id, policy)
+        if "error" in result:
+            _menu_error(result)
+            return
+        pyotherside.send("status_updated", result)
+    _run_async(task)
+
+
 def load_notifications(max_id=None):
     """
     Carga las notificaciones. Emite 'notifications_loaded' con la lista,
@@ -381,7 +590,7 @@ def load_notifications(max_id=None):
         result = api.get_notifications(
             _state["instance"],
             _state["access_token"],
-            limit=20,
+            limit=PAGE_SIZE,
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
@@ -404,7 +613,7 @@ def load_profile_statuses(max_id=None):
             _state["instance"],
             _state["access_token"],
             _state["account_id"],
-            limit=20,
+            limit=PAGE_SIZE,
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
@@ -414,22 +623,39 @@ def load_profile_statuses(max_id=None):
     _run_async(task)
 
 
-def do_search(query):
+def autocomplete(query, kind):
     """
-    Busca cuentas, hashtags y toots. Emite 'search_results' con un dict
-    {accounts, hashtags, statuses}, o 'error'.
+    Sugerencias mientras se escribe una mención (@) o un hashtag (#).
+    kind: "accounts" | "hashtags". Emite 'autocomplete_results' con
+    (consulta, tipo, lista). Si falla, devuelve una lista vacía en silencio:
+    una sugerencia que no llega no merece un aviso de error.
     """
     def task():
-        result = api.search(
-            _state["instance"],
-            _state["access_token"],
-            query,
-            limit=20,
-        )
-        if "error" in result:
-            pyotherside.send("error", result["error"])
+        q = (query or "").lstrip("@#")
+        if len(q) < 1 or kind not in ("accounts", "hashtags"):
+            pyotherside.send("autocomplete_results", query, kind, [])
             return
-        pyotherside.send("search_results", result)
+        result = api.search(_state["instance"], _state["access_token"], q,
+                            search_type=kind, limit=5, resolve=False)
+        items = []
+        if "error" not in result:
+            if kind == "accounts":
+                for a in result.get("accounts") or []:
+                    items.append({
+                        "value": "@" + (a.get("acct") or ""),
+                        "title": a.get("display_name") or a.get("username") or "",
+                        "subtitle": "@" + (a.get("acct") or ""),
+                        "avatar": a.get("avatar_static") or a.get("avatar") or "",
+                    })
+            else:
+                for h in result.get("hashtags") or []:
+                    items.append({
+                        "value": "#" + (h.get("name") or ""),
+                        "title": "#" + (h.get("name") or ""),
+                        "subtitle": "",
+                        "avatar": "",
+                    })
+        pyotherside.send("autocomplete_results", query, kind, items)
     _run_async(task)
 
 
@@ -480,7 +706,7 @@ def load_account_statuses(account_id, max_id=None):
             _state["instance"],
             _state["access_token"],
             account_id,
-            limit=20,
+            limit=PAGE_SIZE,
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
@@ -500,7 +726,7 @@ def load_hashtag(hashtag, max_id=None):
             _state["instance"],
             _state["access_token"],
             hashtag,
-            limit=20,
+            limit=PAGE_SIZE,
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
@@ -655,8 +881,11 @@ def _replay_action(action, p):
     tok = _state["access_token"]
     if action == "post":
         return api.post_status(inst, tok, p.get("text", ""),
+                               media_ids=p.get("media_ids") or [],
                                visibility=p.get("visibility", "public"),
-                               in_reply_to_id=p.get("in_reply_to_id"))
+                               in_reply_to_id=p.get("in_reply_to_id"),
+                               spoiler_text=p.get("spoiler_text", ""),
+                               quote_policy=p.get("quote_policy", ""))
     if action == "favourite":
         return api.favourite_status(inst, tok, p.get("status_id"))
     if action == "unfavourite":
@@ -684,13 +913,15 @@ def _collect_media_urls(toots):
     avatares, imágenes y (si son pequeños) videos/GIFs.
     Devuelve lista de tuplas (url, es_video).
     """
-    urls = []
+    # Tres niveles de prioridad: avatares y miniaturas (pequeños, se ven
+    # primero), luego imágenes completas, y al final los videos (grandes).
+    small, large, videos = [], [], []
     seen = set()
 
-    def add(u, is_video):
+    def add(u, is_video, tier=None):
         if u and u not in seen and not u.startswith("file://"):
             seen.add(u)
-            urls.append((u, is_video))
+            (tier if tier is not None else small).append((u, is_video))
 
     for t in toots:
         status = t.get("reblog") or t
@@ -702,10 +933,10 @@ def _collect_media_urls(toots):
             add(m.get("preview_url") or m.get("preview_remote_url"), False)
             mtype = m.get("type")
             if mtype in ("video", "gifv"):
-                add(m.get("url") or m.get("remote_url"), True)
+                add(m.get("url") or m.get("remote_url"), True, videos)
             elif mtype == "image":
-                add(m.get("url") or m.get("remote_url"), False)
-    return urls
+                add(m.get("url") or m.get("remote_url"), False, large)
+    return small + large + videos
 
 
 def _localize_media(toots):
@@ -730,6 +961,10 @@ def _localize_media(toots):
     return toots
 
 
+# Fallos seguidos de descarga (lista para poder modificarlo dentro de task)
+_media_fails = [0]
+
+
 def cache_next_media():
     """
     Descarga el siguiente lote de medios pendientes (pocos a la vez, para no
@@ -742,9 +977,9 @@ def cache_next_media():
     a abrirse).
     """
     def task():
-        lote = 2
-        fallos = 0
-        while _media_queue and lote > 0:
+        # Un solo archivo descargado por llamada: así una traducción, un
+        # favorito o una publicación nunca esperan detrás de varias descargas.
+        while _media_queue:
             url, es_video = _media_queue.pop(0)
             if store.has_media(url):
                 continue
@@ -752,16 +987,17 @@ def cache_next_media():
             datos = api.download_media(url, limite)
             if datos:
                 store.save_media(url, datos)
-                fallos = 0
+                _media_fails[0] = 0
             else:
-                fallos += 1
-                # Dos fallos seguidos: damos por hecho que no hay red
-                if fallos >= 2:
+                _media_fails[0] += 1
+                # Dos fallos seguidos (aunque sea en llamadas distintas):
+                # damos por hecho que no hay red y paramos.
+                if _media_fails[0] >= 2:
                     del _media_queue[:]
+                    _media_fails[0] = 0
                     pyotherside.send("log",
                                      "caché de medios: sin red, se detiene")
-                    break
-            lote -= 1
+            break
         pyotherside.send("media_cache_progress", len(_media_queue))
     _run_async(task)
 
@@ -779,6 +1015,47 @@ def get_media_cache_size():
     pyotherside.send("media_cache_size", round(mb, 1))
 
 
+# --- Traducción de toots -------------------------------------------------
+
+def check_translation_support():
+    """
+    Consulta si el servidor traduce toots. Se llama cuando ya hay red (tras
+    cargar el timeline), nunca en el arranque. Emite 'translation_support'.
+    """
+    def task():
+        if _state.get("translation_enabled") is not None:
+            pyotherside.send("translation_support", _state["translation_enabled"])
+            return
+        ok = api.get_translation_support(_state["instance"], _state["access_token"])
+        if ok is None:
+            return  # sin red: lo intentamos en la próxima carga
+        _state["translation_enabled"] = ok
+        pyotherside.send("translation_support", ok)
+    _run_async(task)
+
+
+def translate_toot(status_id, lang):
+    """
+    Traduce un toot al idioma del dispositivo. Emite 'toot_translated' con
+    (status_id, contenido_html, idioma_origen, proveedor), o
+    'translation_failed' con (status_id, mensaje).
+    """
+    def task():
+        result = api.translate_status(
+            _state["instance"], _state["access_token"], status_id, lang)
+        if "error" in result:
+            msg = result["error"]
+            if _is_network_error(msg):
+                msg = "Necesitas conexión a internet para traducir."
+            pyotherside.send("translation_failed", str(status_id), msg)
+            return
+        pyotherside.send("toot_translated", str(status_id),
+                         result.get("content") or "",
+                         result.get("detected_source_language") or "",
+                         result.get("provider") or "")
+    _run_async(task)
+
+
 def logout():
     """Borra la sesión guardada, el estado en memoria y el caché offline."""
     _state["access_token"] = None
@@ -786,6 +1063,7 @@ def logout():
     _state["client_secret"] = None
     _state["account_id"] = None
     _state["account_data"] = None
+    _state["translation_enabled"] = None
     _save_session()
     # Al cerrar sesión no debe quedar contenido de la cuenta anterior
     store.save_timeline([])
@@ -793,17 +1071,3 @@ def logout():
     store.clear_media()
     del _media_queue[:]
     pyotherside.send("logged_out")
-
-
-def get_authorize_redirect_marker():
-    """
-    Devuelve la parte de URL que el WebView debe vigilar para saber que
-    Mastodon ya mostró el código OOB. Con redirect_uri OOB, Mastodon
-    redirige a una página cuyo título/URL contiene el código.
-    """
-    return REDIRECT_MARKER
-
-
-# Con redirect_uri = urn:ietf:wg:oauth:2.0:oob, Mastodon muestra el código en
-# una página /oauth/authorize/native. El código queda en el título de la página.
-REDIRECT_MARKER = "/oauth/authorize/native"

@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 님이 내 게시물을 부스트했습니다"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 님이 나와 상호작용했습니다"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 님이 내 게시물을 좋아합니다"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 님이 나를 팔로우했습니다"
+
+msgid "%1 te mencionó"
+msgstr "%1 님이 나를 멘션했습니다"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "사람, 해시태그, 게시물 검색…"
+
+msgid "Cargando…"
+msgstr "불러오는 중…"
+
+msgid "Cerrar sesión"
+msgstr "로그아웃"
+
+msgid "Continuar"
+msgstr "계속"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "로그인할 마스토돈 서버를 입력하세요."
+
+msgid "Explorar"
+msgstr "탐색"
+
+msgid "Hashtags"
+msgstr "해시태그"
+
+msgid "Imagen"
+msgstr "이미지"
+
+msgid "Iniciar sesión"
+msgstr "로그인"
+
+msgid "Inicio"
+msgstr "홈"
+
+msgid "No hay toots que mostrar."
+msgstr "표시할 게시물이 없습니다."
+
+msgid "No tienes notificaciones."
+msgstr "알림이 없습니다."
+
+msgid "Notificaciones"
+msgstr "알림"
+
+msgid "Nuevo toot"
+msgstr "새 게시물"
+
+msgid "Perfil"
+msgstr "프로필"
+
+msgid "Personas"
+msgstr "사람"
+
+msgid "Publicar"
+msgstr "게시"
+
+msgid "Responder"
+msgstr "답글"
+
+msgid "Sin resultados."
+msgstr "결과가 없습니다."
+
+msgid "Toots"
+msgstr "게시물"
+
+msgid "Una encuesta terminó"
+msgstr "투표가 종료되었습니다"
+
+msgid "Video"
+msgstr "동영상"
+
+msgid "ahora"
+msgstr "방금"
+
+msgid "caracteres restantes"
+msgstr "남은 글자 수"
+
+msgid "hace %1 d"
+msgstr "%1일 전"
+
+msgid "hace %1 h"
+msgstr "%1시간 전"
+
+msgid "hace %1 min"
+msgstr "%1분 전"
+
+msgid "seguidores"
+msgstr "팔로워"
+
+msgid "siguiendo"
+msgstr "팔로잉"
+
+msgid "toots"
+msgstr "게시물"
+
+msgid "¿Qué estás pensando?"
+msgstr "무슨 생각을 하고 있나요?"
+
+msgid "Seguir"
+msgstr "팔로우"
+
+msgid "Dejar de seguir"
+msgstr "언팔로우"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "오프라인 — 대기 중인 작업: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "오프라인 — 저장된 콘텐츠 표시 중"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "작업 %1개 동기화 중…"
+
+msgid "Añadir imagen"
+msgstr "이미지 추가"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "이미지 하나 더 추가 (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "이미지 선택"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "게시물당 최대 %1장"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "이미지 선택기를 열 수 없습니다."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "이미지 업로드 중 (%1/%2)…"
+
+msgid "Traducir"
+msgstr "번역"
+
+msgid "Traduciendo…"
+msgstr "번역 중…"
+
+msgid "Ver original"
+msgstr "원문 보기"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "%1(으)로 번역됨 (원문: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "번역됨 (원문: %1)"
+
+msgid "Alguien"
+msgstr "누군가"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "예기치 않은 오류가 발생했습니다. 다시 시도하세요."
+
+msgid "Abrir en el navegador"
+msgstr "브라우저에서 열기"
+
+msgid "Anclado"
+msgstr "고정됨"
+
+msgid "Anclar en el perfil"
+msgstr "프로필에 고정"
+
+msgid "Cambiar quién puede citarte"
+msgstr "나를 인용할 수 있는 사람 변경"
+
+msgid "Cancelar"
+msgstr "취소"
+
+msgid "Compartir"
+msgstr "공유"
+
+msgid "Copiar vínculo"
+msgstr "링크 복사"
+
+msgid "Cualquiera"
+msgstr "누구나"
+
+msgid "Dejar de silenciar conversación"
+msgstr "대화 뮤트 해제"
+
+msgid "Desanclar del perfil"
+msgstr "프로필에서 고정 해제"
+
+msgid "Editar"
+msgstr "수정"
+
+msgid "Editar toot"
+msgstr "게시물 수정"
+
+msgid "Eliminar"
+msgstr "삭제"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "이 작업은 되돌릴 수 없습니다."
+
+msgid "Guardar"
+msgstr "저장"
+
+msgid "Guardar marcador"
+msgstr "북마크"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "게시물의 이미지는 유지됩니다."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "공유 메뉴를 열 수 없습니다."
+
+msgid "Quitar marcador"
+msgstr "북마크 해제"
+
+msgid "Silenciar conversación"
+msgstr "대화 뮤트"
+
+msgid "Solo seguidores"
+msgstr "팔로워만"
+
+msgid "Solo yo"
+msgstr "나만"
+
+msgid "Toot eliminado"
+msgstr "게시물이 삭제되었습니다"
+
+msgid "Vínculo copiado"
+msgstr "링크가 복사되었습니다"
+
+msgid "¿Eliminar este toot?"
+msgstr "이 게시물을 삭제할까요?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "이 게시물을 인용할 수 있는 사람은?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "이 작업을 하려면 인터넷 연결이 필요합니다."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "이 게시물은 더 이상 존재하지 않거나 내 게시물이 아닙니다."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "서버에서 이 게시물을 인용할 수 있는 사람을 변경할 수 없습니다."
+
+msgid "Visibilidad"
+msgstr "공개 범위"
+
+msgid "Pública"
+msgstr "공개"
+
+msgid "No listada"
+msgstr "조용한 공개"
+
+msgid "Mención privada"
+msgstr "개인 멘션"
+
+msgid "Quién puede citar"
+msgstr "인용할 수 있는 사람"
+
+msgid "Citas: %1"
+msgstr "인용: %1"
+
+msgid "Advertencia de contenido"
+msgstr "열람 주의"
+
+msgid "Escribe la advertencia aquí"
+msgstr "여기에 경고 문구 입력"
+
+msgid "Descripción de la imagen"
+msgstr "이미지 설명"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "이미지를 볼 수 없는 사람을 위해 설명해 주세요."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "서버의 번역 서비스를 사용할 수 없습니다."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "서버가 이미지를 처리하는 데 너무 오래 걸렸습니다."
+
+msgid "El toot no puede estar vacío."
+msgstr "게시물은 비워 둘 수 없습니다."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "이 게시물은 번역할 수 없습니다(공개 게시물만 가능)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "이미지가 16MB를 넘어 서버에서 받지 않습니다."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "로그인하려면 인터넷 연결이 필요합니다."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "이미지를 업로드하려면 인터넷 연결이 필요합니다."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "번역하려면 인터넷 연결이 필요합니다."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "사용자 계정을 알 수 없습니다."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "해당 계정과의 관계를 찾을 수 없습니다."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "선택한 이미지를 읽을 수 없습니다."

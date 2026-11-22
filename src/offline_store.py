@@ -14,8 +14,6 @@ Solo usa la biblioteca estándar (json, os), igual que el resto del proyecto.
 import hashlib
 import json
 import os
-import urllib.request
-import urllib.error
 
 MAX_CACHED_TOOTS = 40
 # Límites del caché de multimedia (en bytes)

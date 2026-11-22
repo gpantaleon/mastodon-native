@@ -4,11 +4,13 @@
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
+import "TootFormat.js" as Fmt
 
 Item {
     id: notifView
 
     property string oldestId: ""
+    readonly property int emojiPx: Math.round(units.gu(2.4))
     property bool loading: false
 
     Component.onCompleted: refresh()
@@ -103,6 +105,7 @@ Item {
                     Label {
                         width: parent.width
                         text: model.description
+                        textFormat: Text.StyledText
                         wrapMode: Text.WordWrap
                         textSize: Label.Medium
                         font.weight: Font.DemiBold
@@ -111,6 +114,7 @@ Item {
                     Label {
                         width: parent.width
                         text: model.statusPreview
+                        textFormat: Text.StyledText
                         wrapMode: Text.WordWrap
                         textSize: Label.Small
                         color: theme.palette.normal.backgroundSecondaryText
@@ -227,12 +231,15 @@ Item {
     // Los colores se devuelven como strings hex para que se guarden bien
     // en el ListModel (guardar objetos color da "Unable to assign QJSValue").
     function describeNotification(n) {
+        // Textos ya preparados para StyledText (escapados y con emojis)
         var who = n.account
-                  ? (n.account.display_name || n.account.username)
-                  : "Alguien";
+                  ? Fmt.richName(n.account.display_name || n.account.username,
+                                 n.account.emojis, notifView.emojiPx)
+                  : Fmt.escapeText(i18n.tr("Alguien"));
         var preview = "";
         if (n.status && n.status.content) {
-            preview = stripHtml(n.status.content);
+            preview = Fmt.emojify(Fmt.escapeText(stripHtml(n.status.content)),
+                                  n.status.emojis, Math.round(units.gu(2)));
         }
         switch (n.type) {
         case "favourite":

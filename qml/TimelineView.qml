@@ -7,6 +7,8 @@
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
+import Ubuntu.Components.Popups 1.3
+import "TootFormat.js" as Fmt
 
 Item {
     id: timelineView
@@ -73,6 +75,89 @@ Item {
         }
     }
 
+    // Convierte un toot de la API en un elemento del modelo.
+    // Todo el trabajo caro (formatear el HTML, separar los adjuntos) se hace
+    // aquí, una sola vez, y no cada vez que el delegado aparece en pantalla.
+    // Tamaño de los emojis personalizados: un poco más que la letra
+    readonly property int emojiPx: Math.round(units.gu(2.4))
+
+    function toModelItem(t) {
+        var status = t.reblog ? t.reblog : t;
+        var media = extractMedia(status.media_attachments);
+        var ids = [];
+        var atts = status.media_attachments || [];
+        for (var k = 0; k < atts.length; k++) ids.push("" + atts[k].id);
+        return {
+            "tootId": "" + t.id,
+            "statusId": "" + status.id,
+            "accountId": "" + status.account.id,
+            "displayName": Fmt.richName(status.account.display_name || status.account.username,
+                                        status.account.emojis, emojiPx),
+            "username": "@" + status.account.acct,
+            "avatarUrl": status.account.avatar_static || status.account.avatar || "",
+            "contentText": "",
+            "contentHtml": status.content || "",
+            "richText": Fmt.processContent(status.content, status.emojis, emojiPx),
+            // Para aplicar los emojis también a la traducción
+            "emojisJson": JSON.stringify(status.emojis || []),
+            "createdAt": formatDate(status.created_at),
+            "reblogsCount": status.reblogs_count || 0,
+            "favouritesCount": status.favourites_count || 0,
+            "favourited": status.favourited || false,
+            "reblogged": status.reblogged || false,
+            // Para el menú de opciones
+            "url": status.url || status.uri || "",
+            "isOwn": isOwnStatus(status),
+            "bookmarked": status.bookmarked || false,
+            "pinned": status.pinned || false,
+            "muted": status.muted || false,
+            "mediaIds": ids.join("|"),
+            "quotePolicy": quotePolicyOf(status),
+            "mediaUrls": media.urls,
+            "mediaFull": media.full,
+            "mediaCount": media.count,
+            "mediaTypes": media.types,
+            "mediaVideos": media.videos,
+            // Traducción (se rellena bajo demanda)
+            "language": (status.language || ""),
+            "visibility": (status.visibility || "public"),
+            "translatedHtml": "",
+            "translatedFrom": "",
+            "translatedProvider": "",
+            "showTranslation": false,
+            "translating": false
+        };
+    }
+
+    function isOwnStatus(status) {
+        return !!(root.currentAccount && status.account
+                  && ("" + status.account.id) === ("" + root.currentAccount.id));
+    }
+
+    // Quién puede citar el toot (Mastodon 4.5+). "" si el servidor no lo
+    // informa o el toot no es público: entonces no se ofrece la opción.
+    function quotePolicyOf(status) {
+        var qa = status.quote_approval;
+        if (!qa || (status.visibility !== "public" && status.visibility !== "unlisted"))
+            return "";
+        var auto = qa.automatic || [];
+        if (auto.indexOf("public") !== -1) return "public";
+        if (auto.indexOf("followers") !== -1) return "followers";
+        return "nobody";
+    }
+
+    // Copia de los datos de un toot para el menú (los objetos de ListModel
+    // cambian si el modelo se modifica mientras el menú está abierto).
+    function menuData(i) {
+        var m = tootModel.get(i);
+        return {
+            "statusId": m.statusId, "url": m.url, "isOwn": m.isOwn,
+            "bookmarked": m.bookmarked, "pinned": m.pinned, "muted": m.muted,
+            "mediaIds": m.mediaIds === "" ? [] : m.mediaIds.split("|"),
+            "quotePolicy": m.quotePolicy, "isReblog": m.tootId !== m.statusId
+        };
+    }
+
     // Rellena el modelo con una lista de toots recibida de Python.
     function fillModel(toots, isPagination) {
         loading = false;
@@ -81,39 +166,21 @@ Item {
         if (!isPagination) {
             tootModel.clear();
         }
-        if (toots.length === 0 && tootModel.count === 0) {
-            emptyLabel.visible = true;
+        if (toots.length === 0) {
+            // Sin más toots antiguos: dejamos de pedir páginas
+            if (isPagination) timelineView.oldestId = "";
+            if (tootModel.count === 0) emptyLabel.visible = true;
             return;
         }
+        var items = [];
         for (var i = 0; i < toots.length; i++) {
-            var t = toots[i];
-            var status = t.reblog ? t.reblog : t;
-            var media = extractMedia(status.media_attachments);
-            tootModel.append({
-                "tootId": "" + t.id,
-                "statusId": "" + status.id,
-                "accountId": "" + status.account.id,
-                "displayName": status.account.display_name || status.account.username,
-                "username": "@" + status.account.acct,
-                "avatarUrl": status.account.avatar_static || status.account.avatar || "",
-                "contentText": stripHtml(status.content),
-                "contentHtml": status.content || "",
-                "createdAt": formatDate(status.created_at),
-                "reblogsCount": status.reblogs_count || 0,
-                "favouritesCount": status.favourites_count || 0,
-                "favourited": status.favourited || false,
-                "reblogged": status.reblogged || false,
-                "mediaUrls": media.urls,
-                "mediaCount": media.count,
-                "mediaTypes": media.types,
-                "mediaVideos": media.videos
-            });
-            timelineView.oldestId = "" + t.id;
+            items.push(toModelItem(toots[i]));
         }
+        // Un solo append con todo el lote: la lista se recalcula una vez,
+        // no una vez por toot.
+        tootModel.append(items);
+        timelineView.oldestId = "" + toots[toots.length - 1].id;
 
-        // Tras un refresco, devolvemos la lista al tope de forma suave.
-        // Ya no hace falta corregir huecos (no usamos PullToRefresh), pero sí
-        // asegurar que el usuario ve los toots nuevos desde arriba.
         if (!isPagination) {
             Qt.callLater(function () {
                 listView.returnToBounds();
@@ -130,7 +197,11 @@ Item {
         anchors.fill: parent
         clip: true
         model: tootModel
-        cacheBuffer: units.gu(100)
+        // Se preparan de antemano los toots de pantalla y media por debajo
+        // (y por encima), así sus imágenes ya están cargando antes de verse.
+        cacheBuffer: Math.max(units.gu(60), Math.round(height * 1.5))
+        // Espacio al final para que el botón flotante no tape el último toot
+        bottomMargin: timelineView.showComposeButton ? units.gu(11) : 0
 
         // Gesto propio de "tirar para refrescar".
         // No usamos PullToRefresh de Lomiri porque deja un hueco muerto en la
@@ -142,6 +213,17 @@ Item {
         onDragEnded: {
             if (contentY < originY - pullThreshold && !timelineView.loading) {
                 timelineView.refresh();
+            }
+        }
+
+        // Carga anticipada: pedimos la siguiente página cuando faltan unas
+        // dos pantallas para el final, y no al tocar fondo. Así el scroll
+        // casi nunca se detiene a esperar.
+        onContentYChanged: {
+            if (!timelineView.loading && timelineView.oldestId !== ""
+                    && contentHeight > height
+                    && contentY + height > originY + contentHeight - height * 2) {
+                timelineView.loadMore();
             }
         }
 
@@ -160,15 +242,40 @@ Item {
             avatarUrl: model.avatarUrl
             contentText: model.contentText
             contentHtml: model.contentHtml
+            richText: model.richText
             createdAt: model.createdAt
             reblogsCount: model.reblogsCount
             favouritesCount: model.favouritesCount
             favourited: model.favourited
+            // "Anclado" solo tiene sentido dentro de un perfil
+            pinned: model.pinned && (timelineView.mode === "profile"
+                                     || timelineView.mode === "account")
             reblogged: model.reblogged
             mediaUrls: model.mediaUrls
+            mediaFull: model.mediaFull
             mediaCount: model.mediaCount
             mediaTypes: model.mediaTypes
             mediaVideos: model.mediaVideos
+            language: model.language
+            visibility: model.visibility
+            translatedHtml: model.translatedHtml
+            translatedFrom: model.translatedFrom
+            translatedProvider: model.translatedProvider
+            showTranslation: model.showTranslation
+            translating: model.translating
+
+            onTranslateRequested: {
+                // Si ya la tenemos, solo alternamos original/traducción
+                if (model.translatedHtml !== "") {
+                    tootModel.setProperty(index, "showTranslation",
+                                          !model.showTranslation);
+                    return;
+                }
+                tootModel.setProperty(index, "translating", true);
+                root.callPython("translate_toot", [statusId, root.deviceLang]);
+            }
+
+            onMenuRequested: root.openTootMenu(caller, timelineView.menuEntries(index))
 
             onFavouriteToggled: root.callPython("toggle_favourite", [statusId, current])
             onReblogToggled: root.callPython("toggle_reblog", [statusId, current])
@@ -180,7 +287,132 @@ Item {
             onAuthorTapped: pageStack.push(Qt.resolvedUrl("AccountPage.qml"),
                 { "accountId": accountId })
             onReplyRequested: pageStack.push(Qt.resolvedUrl("ComposePage.qml"),
-                { "replyToId": statusId, "replyToUser": username })
+                { "replyToId": statusId, "replyToUser": username,
+                  "replyVisibility": model.visibility })
+        }
+    }
+
+    // --- Menú de opciones de un toot (⋮) -----------------------------------
+    // Opciones del menú ⋮ de un toot, en el mismo orden que la app oficial.
+    // Las de autor (anclar, editar, eliminar…) solo salen en tus toots.
+    function menuEntries(i) {
+        var t = menuData(i);
+        var e = [];
+        if (t.isOwn && !t.isReblog) {
+            e.push({ "icon": "pinned",
+                     "text": t.pinned ? i18n.tr("Desanclar del perfil")
+                                      : i18n.tr("Anclar en el perfil"),
+                     "action": function () {
+                         root.callPython("status_menu_action",
+                                         [t.statusId, t.pinned ? "unpin" : "pin"]);
+                     } });
+        }
+        e.push({ "icon": "bookmark",
+                 "text": t.bookmarked ? i18n.tr("Quitar marcador")
+                                      : i18n.tr("Guardar marcador"),
+                 "action": function () {
+                     root.callPython("status_menu_action",
+                         [t.statusId, t.bookmarked ? "unbookmark" : "bookmark"]);
+                 } });
+        if (t.url !== "") {
+            e.push({ "icon": "share", "text": i18n.tr("Compartir"),
+                     "action": function () {
+                         pageStack.push(Qt.resolvedUrl("SharePage.qml"), { "link": t.url });
+                     } });
+            e.push({ "icon": "external-link", "text": i18n.tr("Abrir en el navegador"),
+                     "action": function () { Qt.openUrlExternally(t.url); } });
+            e.push({ "icon": "edit-copy", "text": i18n.tr("Copiar vínculo"),
+                     "action": function () {
+                         Clipboard.push(t.url);
+                         root.infoOccurred(i18n.tr("Vínculo copiado"));
+                     } });
+        }
+        if (t.isOwn) {
+            e.push({ "icon": "edit", "text": i18n.tr("Editar"),
+                     "action": function () {
+                         pageStack.push(Qt.resolvedUrl("ComposePage.qml"), {
+                             "editStatusId": t.statusId,
+                             "editMediaIds": t.mediaIds
+                         });
+                     } });
+            e.push({ "icon": "delete", "text": i18n.tr("Eliminar"), "destructive": true,
+                     "action": function () {
+                         PopupUtils.open(deleteDialog, timelineView, { "statusId": t.statusId });
+                     } });
+            e.push({ "icon": "audio-volume-muted",
+                     "text": t.muted ? i18n.tr("Dejar de silenciar conversación")
+                                     : i18n.tr("Silenciar conversación"),
+                     "action": function () {
+                         root.callPython("status_menu_action",
+                                         [t.statusId, t.muted ? "unmute" : "mute"]);
+                     } });
+            if (t.quotePolicy !== "") {
+                e.push({ "icon": "lock", "text": i18n.tr("Cambiar quién puede citarte"),
+                         "action": function () {
+                             PopupUtils.open(quoteDialog, timelineView, {
+                                 "statusId": t.statusId, "current": t.quotePolicy
+                             });
+                         } });
+            }
+        }
+        return e;
+    }
+
+    Component {
+        id: deleteDialog
+        Dialog {
+            id: delDlg
+            property string statusId: ""
+            title: i18n.tr("¿Eliminar este toot?")
+            text: i18n.tr("Esta acción no se puede deshacer.")
+            Button {
+                text: i18n.tr("Eliminar")
+                color: theme.palette.normal.negative
+                onClicked: {
+                    root.callPython("delete_toot", [delDlg.statusId]);
+                    PopupUtils.close(delDlg);
+                }
+            }
+            Button {
+                text: i18n.tr("Cancelar")
+                onClicked: PopupUtils.close(delDlg)
+            }
+        }
+    }
+
+    Component {
+        id: quoteDialog
+        Dialog {
+            id: qDlg
+            property string statusId: ""
+            property string current: ""
+            title: i18n.tr("¿Quién puede citar este toot?")
+
+            Repeater {
+                model: [
+                    { "value": "public",    "label": i18n.tr("Cualquiera") },
+                    { "value": "followers", "label": i18n.tr("Solo seguidores") },
+                    { "value": "nobody",    "label": i18n.tr("Solo yo") }
+                ]
+                delegate: Button {
+                    text: (modelData.value === qDlg.current ? "✓ " : "")
+                          + modelData.label
+                    color: modelData.value === qDlg.current
+                           ? theme.palette.normal.positive
+                           : theme.palette.normal.base
+                    onClicked: {
+                        if (modelData.value !== qDlg.current) {
+                            root.callPython("set_quote_policy",
+                                            [qDlg.statusId, modelData.value]);
+                        }
+                        PopupUtils.close(qDlg);
+                    }
+                }
+            }
+            Button {
+                text: i18n.tr("Cancelar")
+                onClicked: PopupUtils.close(qDlg)
+            }
         }
     }
 
@@ -250,7 +482,9 @@ Item {
             right: parent.right
             bottom: parent.bottom
             margins: units.gu(3)
+            bottomMargin: units.gu(3) + root.toastSpace
         }
+        Behavior on anchors.bottomMargin { UbuntuNumberAnimation { duration: 150 } }
         width: units.gu(7)
         height: units.gu(7)
         color: theme.palette.normal.positive
@@ -300,36 +534,66 @@ Item {
                     tootModel.setProperty(i, "reblogsCount", s.reblogs_count || 0);
                     tootModel.setProperty(i, "favourited", s.favourited || false);
                     tootModel.setProperty(i, "reblogged", s.reblogged || false);
-                    break;
+                    tootModel.setProperty(i, "bookmarked", s.bookmarked || false);
+                    tootModel.setProperty(i, "pinned", s.pinned || false);
+                    tootModel.setProperty(i, "muted", s.muted || false);
+                    tootModel.setProperty(i, "quotePolicy", quotePolicyOf(s));
                 }
             }
         }
 
         onTootPosted: {
             if (timelineView.mode !== "home") return;
-            var s = status;
-            var media = extractMedia(s.media_attachments);
-            tootModel.insert(0, {
-                "tootId": "" + s.id,
-                "statusId": "" + s.id,
-                "accountId": "" + s.account.id,
-                "displayName": s.account.display_name || s.account.username,
-                "username": "@" + s.account.acct,
-                "avatarUrl": s.account.avatar_static || s.account.avatar || "",
-                "contentText": stripHtml(s.content),
-                "contentHtml": s.content || "",
-                "createdAt": formatDate(s.created_at),
-                "reblogsCount": s.reblogs_count || 0,
-                "favouritesCount": s.favourites_count || 0,
-                "favourited": s.favourited || false,
-                "reblogged": s.reblogged || false,
-                "mediaUrls": media.urls,
-                "mediaCount": media.count,
-                "mediaTypes": media.types,
-                "mediaVideos": media.videos
-            });
+            tootModel.insert(0, timelineView.toModelItem(status));
             emptyLabel.visible = false;
             listView.positionViewAtBeginning();
+        }
+
+        onTootDeleted: {
+            for (var i = tootModel.count - 1; i >= 0; i--) {
+                if (tootModel.get(i).statusId === statusId) tootModel.remove(i);
+            }
+            if (tootModel.count === 0) emptyLabel.visible = true;
+        }
+
+        onTootEdited: {
+            var nuevo = timelineView.toModelItem(status);
+            var campos = ["contentHtml", "richText", "language", "mediaUrls",
+                          "mediaFull", "mediaCount", "mediaTypes", "mediaVideos",
+                          "mediaIds"];
+            for (var i = 0; i < tootModel.count; i++) {
+                if (tootModel.get(i).statusId !== nuevo.statusId) continue;
+                for (var c = 0; c < campos.length; c++) {
+                    tootModel.setProperty(i, campos[c], nuevo[campos[c]]);
+                }
+                // La traducción anterior ya no corresponde al texto nuevo
+                tootModel.setProperty(i, "translatedHtml", "");
+                tootModel.setProperty(i, "showTranslation", false);
+            }
+        }
+
+        onTootTranslated: {
+            for (var i = 0; i < tootModel.count; i++) {
+                if (tootModel.get(i).statusId === statusId) {
+                    var emojis = [];
+                    try { emojis = JSON.parse(tootModel.get(i).emojisJson || "[]"); }
+                    catch (e) { emojis = []; }
+                    tootModel.setProperty(i, "translatedHtml",
+                        Fmt.processContent(html, emojis, timelineView.emojiPx));
+                    tootModel.setProperty(i, "translatedFrom", fromLang);
+                    tootModel.setProperty(i, "translatedProvider", provider);
+                    tootModel.setProperty(i, "translating", false);
+                    tootModel.setProperty(i, "showTranslation", true);
+                }
+            }
+        }
+
+        onTranslationFailed: {
+            for (var i = 0; i < tootModel.count; i++) {
+                if (tootModel.get(i).statusId === statusId) {
+                    tootModel.setProperty(i, "translating", false);
+                }
+            }
         }
 
         onErrorOccurred: {
@@ -390,48 +654,40 @@ Item {
 
     function extractMedia(attachments) {
         if (!attachments || attachments.length === 0) {
-            return { "urls": "", "count": 0, "types": "", "videos": "" };
+            return { "urls": "", "full": "", "count": 0, "types": "", "videos": "" };
         }
         var urls = [];
+        var full = [];
         var types = [];
         var videos = [];
         for (var i = 0; i < attachments.length; i++) {
             var a = attachments[i];
             if (a.type === "image" || a.type === "gifv" || a.type === "video") {
                 if (a.type === "image") {
-                    urls.push(pickUrl(a.url, a.preview_url,
-                                      a.remote_url, a.preview_remote_url));
+                    // En la lista basta la vista previa (decenas de KB en vez
+                    // de varios MB); el visor abre la imagen completa.
+                    urls.push(pickUrl(a.preview_url, a.preview_remote_url,
+                                      a.url, a.remote_url));
+                    full.push(pickUrl(a.url, a.remote_url,
+                                      a.preview_url, a.preview_remote_url));
                     videos.push("");
                 } else {
                     // video o gifv: mostramos preview, guardamos el video real
                     urls.push(pickUrl(a.preview_url, a.preview_remote_url,
                                       a.url, a.remote_url));
                     videos.push(pickUrl(a.url, a.remote_url));
+                    full.push(urls[urls.length - 1]);
                 }
                 types.push(a.type);
             }
         }
         return {
             "urls": urls.join("|"),
+            "full": full.join("|"),
             "count": urls.length,
             "types": types.join("|"),
             "videos": videos.join("|")
         };
-    }
-
-    function stripHtml(html) {
-        if (!html) return "";
-        var text = html;
-        text = text.replace(/<\/p>/gi, "\n\n");
-        text = text.replace(/<br\s*\/?>/gi, "\n");
-        text = text.replace(/<[^>]+>/g, "");
-        text = text.replace(/&amp;/g, "&");
-        text = text.replace(/&lt;/g, "<");
-        text = text.replace(/&gt;/g, ">");
-        text = text.replace(/&quot;/g, '"');
-        text = text.replace(/&#39;/g, "'");
-        text = text.replace(/&nbsp;/g, " ");
-        return text.trim();
     }
 
     function formatDate(iso) {

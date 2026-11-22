@@ -5,6 +5,7 @@
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
+import "TootFormat.js" as Fmt
 
 Item {
     id: profileView
@@ -62,6 +63,7 @@ Item {
                         Label {
                             width: parent.width
                             text: profileView.displayName
+                            textFormat: Text.StyledText
                             textSize: Label.Large
                             font.weight: Font.DemiBold
                             elide: Text.ElideRight
@@ -81,6 +83,7 @@ Item {
                 Label {
                     width: parent.width
                     text: profileView.bio
+                    textFormat: Text.StyledText
                     wrapMode: Text.WordWrap
                     textSize: Label.Small
                     visible: text.length > 0
@@ -131,7 +134,8 @@ Item {
 
     // Datos del perfil (poblados desde la cuenta del usuario)
     property string displayName: root.currentAccount
-        ? (root.currentAccount.display_name || root.currentAccount.username)
+        ? Fmt.richName(root.currentAccount.display_name || root.currentAccount.username,
+                       root.currentAccount.emojis, Math.round(units.gu(3)))
         : ""
     property string username: root.currentAccount
         ? ("@" + root.currentAccount.acct)
@@ -140,7 +144,8 @@ Item {
         ? (root.currentAccount.avatar_static || root.currentAccount.avatar || "")
         : ""
     property string bio: root.currentAccount
-        ? stripHtml(root.currentAccount.note || "")
+        ? Fmt.richName(stripHtml(root.currentAccount.note || ""),
+                       root.currentAccount.emojis, Math.round(units.gu(2)))
         : ""
     property int statusesCount: root.currentAccount
         ? (root.currentAccount.statuses_count || 0) : 0

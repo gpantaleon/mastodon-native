@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 поширив(-ла) ваш допис"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 взаємодіяв(-ла) з вами"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 вподобав(-ла) ваш допис"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 підписався(-лась) на вас"
+
+msgid "%1 te mencionó"
+msgstr "%1 згадав(-ла) вас"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Пошук людей, хештегів, дописів…"
+
+msgid "Cargando…"
+msgstr "Завантаження…"
+
+msgid "Cerrar sesión"
+msgstr "Вийти"
+
+msgid "Continuar"
+msgstr "Продовжити"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Введіть свій сервер Mastodon, щоб увійти."
+
+msgid "Explorar"
+msgstr "Огляд"
+
+msgid "Hashtags"
+msgstr "Хештеги"
+
+msgid "Imagen"
+msgstr "Зображення"
+
+msgid "Iniciar sesión"
+msgstr "Увійти"
+
+msgid "Inicio"
+msgstr "Головна"
+
+msgid "No hay toots que mostrar."
+msgstr "Немає дописів для показу."
+
+msgid "No tienes notificaciones."
+msgstr "У вас немає сповіщень."
+
+msgid "Notificaciones"
+msgstr "Сповіщення"
+
+msgid "Nuevo toot"
+msgstr "Новий допис"
+
+msgid "Perfil"
+msgstr "Профіль"
+
+msgid "Personas"
+msgstr "Люди"
+
+msgid "Publicar"
+msgstr "Опублікувати"
+
+msgid "Responder"
+msgstr "Відповісти"
+
+msgid "Sin resultados."
+msgstr "Нічого не знайдено."
+
+msgid "Toots"
+msgstr "Дописи"
+
+msgid "Una encuesta terminó"
+msgstr "Опитування завершено"
+
+msgid "Video"
+msgstr "Відео"
+
+msgid "ahora"
+msgstr "зараз"
+
+msgid "caracteres restantes"
+msgstr "символів залишилось"
+
+msgid "hace %1 d"
+msgstr "%1 д тому"
+
+msgid "hace %1 h"
+msgstr "%1 год тому"
+
+msgid "hace %1 min"
+msgstr "%1 хв тому"
+
+msgid "seguidores"
+msgstr "підписників"
+
+msgid "siguiendo"
+msgstr "підписок"
+
+msgid "toots"
+msgstr "дописів"
+
+msgid "¿Qué estás pensando?"
+msgstr "Що у вас на думці?"
+
+msgid "Seguir"
+msgstr "Підписатися"
+
+msgid "Dejar de seguir"
+msgstr "Відписатися"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Немає з'єднання — дій в очікуванні: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Немає з'єднання — показано збережений вміст"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Синхронізація дій: %1…"
+
+msgid "Añadir imagen"
+msgstr "Додати зображення"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Додати ще зображення (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Вибрати зображення"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Не більше %1 зображень у дописі"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Не вдалося відкрити вибір зображень."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Вивантаження зображення %1 з %2…"
+
+msgid "Traducir"
+msgstr "Перекласти"
+
+msgid "Traduciendo…"
+msgstr "Переклад…"
+
+msgid "Ver original"
+msgstr "Показати оригінал"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Перекладено за допомогою %1 (оригінал: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Перекладено (оригінал: %1)"
+
+msgid "Alguien"
+msgstr "Хтось"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Сталася неочікувана помилка. Спробуйте ще раз."
+
+msgid "Abrir en el navegador"
+msgstr "Відкрити в браузері"
+
+msgid "Anclado"
+msgstr "Закріплено"
+
+msgid "Anclar en el perfil"
+msgstr "Закріпити в профілі"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Змінити, хто може вас цитувати"
+
+msgid "Cancelar"
+msgstr "Скасувати"
+
+msgid "Compartir"
+msgstr "Поділитися"
+
+msgid "Copiar vínculo"
+msgstr "Копіювати посилання"
+
+msgid "Cualquiera"
+msgstr "Будь-хто"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Увімкнути сповіщення розмови"
+
+msgid "Desanclar del perfil"
+msgstr "Відкріпити з профілю"
+
+msgid "Editar"
+msgstr "Редагувати"
+
+msgid "Editar toot"
+msgstr "Редагувати допис"
+
+msgid "Eliminar"
+msgstr "Видалити"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Цю дію не можна скасувати."
+
+msgid "Guardar"
+msgstr "Зберегти"
+
+msgid "Guardar marcador"
+msgstr "Додати до закладок"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Зображення допису буде збережено."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Не вдалося відкрити меню «Поділитися»."
+
+msgid "Quitar marcador"
+msgstr "Видалити із закладок"
+
+msgid "Silenciar conversación"
+msgstr "Вимкнути сповіщення розмови"
+
+msgid "Solo seguidores"
+msgstr "Лише підписники"
+
+msgid "Solo yo"
+msgstr "Лише я"
+
+msgid "Toot eliminado"
+msgstr "Допис видалено"
+
+msgid "Vínculo copiado"
+msgstr "Посилання скопійовано"
+
+msgid "¿Eliminar este toot?"
+msgstr "Видалити цей допис?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Хто може цитувати цей допис?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Для цього потрібне з'єднання з інтернетом."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Цей допис більше не існує або він не ваш."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Ваш сервер не дозволяє змінити, хто може цитувати цей допис."
+
+msgid "Visibilidad"
+msgstr "Видимість"
+
+msgid "Pública"
+msgstr "Публічний"
+
+msgid "No listada"
+msgstr "Не в стрічці"
+
+msgid "Mención privada"
+msgstr "Приватна згадка"
+
+msgid "Quién puede citar"
+msgstr "Хто може цитувати"
+
+msgid "Citas: %1"
+msgstr "Цитати: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Попередження про вміст"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Напишіть попередження тут"
+
+msgid "Descripción de la imagen"
+msgstr "Опис зображення"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Опишіть зображення для тих, хто не може його бачити."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Сервіс перекладу на сервері недоступний."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Сервер надто довго обробляв зображення."
+
+msgid "El toot no puede estar vacío."
+msgstr "Допис не може бути порожнім."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Цей допис не можна перекласти (лише публічні дописи)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Зображення більше за 16 МБ, сервер його не прийме."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Для входу потрібне з'єднання з інтернетом."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Для вивантаження зображень потрібне з'єднання з інтернетом."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Для перекладу потрібне з'єднання з інтернетом."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Обліковий запис користувача невідомий."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Зв'язок із цим обліковим записом не знайдено."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Не вдалося прочитати вибране зображення."

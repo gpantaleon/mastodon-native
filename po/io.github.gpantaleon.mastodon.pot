@@ -126,3 +126,192 @@ msgstr ""
 
 msgid "Sincronizando %1 acción(es)…"
 msgstr ""
+
+msgid "Añadir imagen"
+msgstr ""
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr ""
+
+msgid "Elegir imagen"
+msgstr ""
+
+msgid "Máximo %1 imágenes por toot"
+msgstr ""
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr ""
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr ""
+
+msgid "Traducir"
+msgstr ""
+
+msgid "Traduciendo…"
+msgstr ""
+
+msgid "Ver original"
+msgstr ""
+
+msgid "Traducido con %1 (original: %2)"
+msgstr ""
+
+msgid "Traducido (original: %1)"
+msgstr ""
+
+msgid "Alguien"
+msgstr ""
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr ""
+
+msgid "Abrir en el navegador"
+msgstr ""
+
+msgid "Anclado"
+msgstr ""
+
+msgid "Anclar en el perfil"
+msgstr ""
+
+msgid "Cambiar quién puede citarte"
+msgstr ""
+
+msgid "Cancelar"
+msgstr ""
+
+msgid "Compartir"
+msgstr ""
+
+msgid "Copiar vínculo"
+msgstr ""
+
+msgid "Cualquiera"
+msgstr ""
+
+msgid "Dejar de silenciar conversación"
+msgstr ""
+
+msgid "Desanclar del perfil"
+msgstr ""
+
+msgid "Editar"
+msgstr ""
+
+msgid "Editar toot"
+msgstr ""
+
+msgid "Eliminar"
+msgstr ""
+
+msgid "Esta acción no se puede deshacer."
+msgstr ""
+
+msgid "Guardar"
+msgstr ""
+
+msgid "Guardar marcador"
+msgstr ""
+
+msgid "Las imágenes del toot se conservan."
+msgstr ""
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr ""
+
+msgid "Quitar marcador"
+msgstr ""
+
+msgid "Silenciar conversación"
+msgstr ""
+
+msgid "Solo seguidores"
+msgstr ""
+
+msgid "Solo yo"
+msgstr ""
+
+msgid "Toot eliminado"
+msgstr ""
+
+msgid "Vínculo copiado"
+msgstr ""
+
+msgid "¿Eliminar este toot?"
+msgstr ""
+
+msgid "¿Quién puede citar este toot?"
+msgstr ""
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr ""
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr ""
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr ""
+
+msgid "Visibilidad"
+msgstr ""
+
+msgid "Pública"
+msgstr ""
+
+msgid "No listada"
+msgstr ""
+
+msgid "Mención privada"
+msgstr ""
+
+msgid "Quién puede citar"
+msgstr ""
+
+msgid "Citas: %1"
+msgstr ""
+
+msgid "Advertencia de contenido"
+msgstr ""
+
+msgid "Escribe la advertencia aquí"
+msgstr ""
+
+msgid "Descripción de la imagen"
+msgstr ""
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr ""
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr ""
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr ""
+
+msgid "El toot no puede estar vacío."
+msgstr ""
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr ""
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr ""
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr ""
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr ""
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr ""
+
+msgid "No se conoce la cuenta del usuario."
+msgstr ""
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr ""
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr ""

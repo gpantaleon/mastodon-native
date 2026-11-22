@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: eu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1(e)k zure bidalketa bultzatu du"
+
+msgid "%1 interactuó contigo"
+msgstr "%1(e)k zurekin elkarreragin du"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1(e)k zure bidalketa gogoko egin du"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 jarraitzen hasi zaizu"
+
+msgid "%1 te mencionó"
+msgstr "%1(e)k aipatu zaitu"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Bilatu pertsonak, traolak, bidalketak…"
+
+msgid "Cargando…"
+msgstr "Kargatzen…"
+
+msgid "Cerrar sesión"
+msgstr "Amaitu saioa"
+
+msgid "Continuar"
+msgstr "Aurrera"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Idatzi zure Mastodon zerbitzaria saioa hasteko."
+
+msgid "Explorar"
+msgstr "Arakatu"
+
+msgid "Hashtags"
+msgstr "Traolak"
+
+msgid "Imagen"
+msgstr "Irudia"
+
+msgid "Iniciar sesión"
+msgstr "Hasi saioa"
+
+msgid "Inicio"
+msgstr "Hasiera"
+
+msgid "No hay toots que mostrar."
+msgstr "Ez dago bidalketarik erakusteko."
+
+msgid "No tienes notificaciones."
+msgstr "Ez duzu jakinarazpenik."
+
+msgid "Notificaciones"
+msgstr "Jakinarazpenak"
+
+msgid "Nuevo toot"
+msgstr "Bidalketa berria"
+
+msgid "Perfil"
+msgstr "Profila"
+
+msgid "Personas"
+msgstr "Pertsonak"
+
+msgid "Publicar"
+msgstr "Argitaratu"
+
+msgid "Responder"
+msgstr "Erantzun"
+
+msgid "Sin resultados."
+msgstr "Emaitzarik ez."
+
+msgid "Toots"
+msgstr "Bidalketak"
+
+msgid "Una encuesta terminó"
+msgstr "Inkesta bat amaitu da"
+
+msgid "Video"
+msgstr "Bideoa"
+
+msgid "ahora"
+msgstr "orain"
+
+msgid "caracteres restantes"
+msgstr "karaktere geratzen dira"
+
+msgid "hace %1 d"
+msgstr "duela %1 e"
+
+msgid "hace %1 h"
+msgstr "duela %1 o"
+
+msgid "hace %1 min"
+msgstr "duela %1 min"
+
+msgid "seguidores"
+msgstr "jarraitzaile"
+
+msgid "siguiendo"
+msgstr "jarraitzen"
+
+msgid "toots"
+msgstr "bidalketa"
+
+msgid "¿Qué estás pensando?"
+msgstr "Zer duzu buruan?"
+
+msgid "Seguir"
+msgstr "Jarraitu"
+
+msgid "Dejar de seguir"
+msgstr "Utzi jarraitzeari"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Konexiorik gabe — %1 ekintza zain"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Konexiorik gabe — gordetako edukia erakusten"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "%1 ekintza sinkronizatzen…"
+
+msgid "Añadir imagen"
+msgstr "Gehitu irudia"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Gehitu beste irudi bat (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Aukeratu irudia"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Gehienez %1 irudi bidalketa bakoitzeko"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Ezin izan da irudi-hautatzailea ireki."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Irudia igotzen (%1/%2)…"
+
+msgid "Traducir"
+msgstr "Itzuli"
+
+msgid "Traduciendo…"
+msgstr "Itzultzen…"
+
+msgid "Ver original"
+msgstr "Ikusi jatorrizkoa"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "%1(e)kin itzulia (jatorrizkoa: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Itzulia (jatorrizkoa: %1)"
+
+msgid "Alguien"
+msgstr "Norbait"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Ustekabeko errore bat gertatu da. Saiatu berriro."
+
+msgid "Abrir en el navegador"
+msgstr "Ireki nabigatzailean"
+
+msgid "Anclado"
+msgstr "Finkatua"
+
+msgid "Anclar en el perfil"
+msgstr "Finkatu profilean"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Aldatu nork aipa zaitzakeen"
+
+msgid "Cancelar"
+msgstr "Utzi"
+
+msgid "Compartir"
+msgstr "Partekatu"
+
+msgid "Copiar vínculo"
+msgstr "Kopiatu esteka"
+
+msgid "Cualquiera"
+msgstr "Edonork"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Utzi elkarrizketa isilarazteari"
+
+msgid "Desanclar del perfil"
+msgstr "Kendu profiletik"
+
+msgid "Editar"
+msgstr "Editatu"
+
+msgid "Editar toot"
+msgstr "Editatu bidalketa"
+
+msgid "Eliminar"
+msgstr "Ezabatu"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Ekintza hau ezin da desegin."
+
+msgid "Guardar"
+msgstr "Gorde"
+
+msgid "Guardar marcador"
+msgstr "Gorde laster-marketan"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Bidalketaren irudiak mantentzen dira."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Ezin izan da partekatzeko menua ireki."
+
+msgid "Quitar marcador"
+msgstr "Kendu laster-marketatik"
+
+msgid "Silenciar conversación"
+msgstr "Isilarazi elkarrizketa"
+
+msgid "Solo seguidores"
+msgstr "Jarraitzaileak soilik"
+
+msgid "Solo yo"
+msgstr "Ni bakarrik"
+
+msgid "Toot eliminado"
+msgstr "Bidalketa ezabatu da"
+
+msgid "Vínculo copiado"
+msgstr "Esteka kopiatu da"
+
+msgid "¿Eliminar este toot?"
+msgstr "Bidalketa hau ezabatu?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Nork aipa dezake bidalketa hau?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Interneteko konexioa behar duzu hau egiteko."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Bidalketa hau jada ez dago edo ez da zurea."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Zure zerbitzariak ez du uzten bidalketa hau nork aipa dezakeen aldatzen."
+
+msgid "Visibilidad"
+msgstr "Ikusgarritasuna"
+
+msgid "Pública"
+msgstr "Publikoa"
+
+msgid "No listada"
+msgstr "Zerrendatu gabea"
+
+msgid "Mención privada"
+msgstr "Aipamen pribatua"
+
+msgid "Quién puede citar"
+msgstr "Nork aipa dezake"
+
+msgid "Citas: %1"
+msgstr "Aipuak: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Edukiari buruzko abisua"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Idatzi abisua hemen"
+
+msgid "Descripción de la imagen"
+msgstr "Irudiaren deskribapena"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Deskribatu irudia ikusi ezin duenarentzat."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Zerbitzariaren itzulpen-zerbitzua ez dago erabilgarri."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Zerbitzariak denbora gehiegi behar izan du irudia prozesatzeko."
+
+msgid "El toot no puede estar vacío."
+msgstr "Bidalketa ezin da hutsik egon."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Bidalketa hau ezin da itzuli (publikoak soilik)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Irudiak 16 MB baino gehiago ditu eta zerbitzariak ez du onartzen."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Interneteko konexioa behar duzu saioa hasteko."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Interneteko konexioa behar duzu irudiak igotzeko."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Interneteko konexioa behar duzu itzultzeko."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Erabiltzailearen kontua ez da ezagutzen."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Ez da aurkitu kontu horrekiko harremana."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Ezin izan da hautatutako irudia irakurri."

@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: eo\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 diskonigis vian afiŝon"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 interagis kun vi"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 stelumis vian afiŝon"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 eksekvis vin"
+
+msgid "%1 te mencionó"
+msgstr "%1 mencis vin"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Serĉi homojn, kradvortojn, afiŝojn…"
+
+msgid "Cargando…"
+msgstr "Ŝargante…"
+
+msgid "Cerrar sesión"
+msgstr "Elsaluti"
+
+msgid "Continuar"
+msgstr "Daŭrigi"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Skribu vian Mastodon-servilon por ensaluti."
+
+msgid "Explorar"
+msgstr "Esplori"
+
+msgid "Hashtags"
+msgstr "Kradvortoj"
+
+msgid "Imagen"
+msgstr "Bildo"
+
+msgid "Iniciar sesión"
+msgstr "Ensaluti"
+
+msgid "Inicio"
+msgstr "Hejmo"
+
+msgid "No hay toots que mostrar."
+msgstr "Neniuj afiŝoj por montri."
+
+msgid "No tienes notificaciones."
+msgstr "Vi ne havas sciigojn."
+
+msgid "Notificaciones"
+msgstr "Sciigoj"
+
+msgid "Nuevo toot"
+msgstr "Nova afiŝo"
+
+msgid "Perfil"
+msgstr "Profilo"
+
+msgid "Personas"
+msgstr "Homoj"
+
+msgid "Publicar"
+msgstr "Afiŝi"
+
+msgid "Responder"
+msgstr "Respondi"
+
+msgid "Sin resultados."
+msgstr "Neniuj rezultoj."
+
+msgid "Toots"
+msgstr "Afiŝoj"
+
+msgid "Una encuesta terminó"
+msgstr "Balotenketo finiĝis"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "nun"
+
+msgid "caracteres restantes"
+msgstr "signoj restas"
+
+msgid "hace %1 d"
+msgstr "antaŭ %1 t"
+
+msgid "hace %1 h"
+msgstr "antaŭ %1 h"
+
+msgid "hace %1 min"
+msgstr "antaŭ %1 min"
+
+msgid "seguidores"
+msgstr "sekvantoj"
+
+msgid "siguiendo"
+msgstr "sekvatoj"
+
+msgid "toots"
+msgstr "afiŝoj"
+
+msgid "¿Qué estás pensando?"
+msgstr "Kion vi pensas?"
+
+msgid "Seguir"
+msgstr "Sekvi"
+
+msgid "Dejar de seguir"
+msgstr "Ĉesi sekvi"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Senkonekte — atendantaj agoj: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Senkonekte — montrante konservitan enhavon"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sinkronigante agojn: %1…"
+
+msgid "Añadir imagen"
+msgstr "Aldoni bildon"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Aldoni alian bildon (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Elekti bildon"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maksimume %1 bildoj por afiŝo"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Ne eblis malfermi la bildoelektilon."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Alŝutante bildon %1 el %2…"
+
+msgid "Traducir"
+msgstr "Traduki"
+
+msgid "Traduciendo…"
+msgstr "Tradukante…"
+
+msgid "Ver original"
+msgstr "Montri originalon"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Tradukita per %1 (originalo: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Tradukita (originalo: %1)"
+
+msgid "Alguien"
+msgstr "Iu"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Okazis neatendita eraro. Reprovu."
+
+msgid "Abrir en el navegador"
+msgstr "Malfermi en retumilo"
+
+msgid "Anclado"
+msgstr "Alpinglita"
+
+msgid "Anclar en el perfil"
+msgstr "Alpingli al profilo"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Ŝanĝi, kiu povas citi vin"
+
+msgid "Cancelar"
+msgstr "Nuligi"
+
+msgid "Compartir"
+msgstr "Kunhavigi"
+
+msgid "Copiar vínculo"
+msgstr "Kopii ligilon"
+
+msgid "Cualquiera"
+msgstr "Ĉiu ajn"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Malsilentigi konversacion"
+
+msgid "Desanclar del perfil"
+msgstr "Malpingli de profilo"
+
+msgid "Editar"
+msgstr "Redakti"
+
+msgid "Editar toot"
+msgstr "Redakti afiŝon"
+
+msgid "Eliminar"
+msgstr "Forigi"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Ĉi tio ne povas esti malfarita."
+
+msgid "Guardar"
+msgstr "Konservi"
+
+msgid "Guardar marcador"
+msgstr "Legosigni"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "La bildoj de la afiŝo estas konservataj."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Ne eblis malfermi la kunhavigan menuon."
+
+msgid "Quitar marcador"
+msgstr "Forigi legosignon"
+
+msgid "Silenciar conversación"
+msgstr "Silentigi konversacion"
+
+msgid "Solo seguidores"
+msgstr "Nur sekvantoj"
+
+msgid "Solo yo"
+msgstr "Nur mi"
+
+msgid "Toot eliminado"
+msgstr "Afiŝo forigita"
+
+msgid "Vínculo copiado"
+msgstr "Ligilo kopiita"
+
+msgid "¿Eliminar este toot?"
+msgstr "Ĉu forigi ĉi tiun afiŝon?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kiu povas citi ĉi tiun afiŝon?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Vi bezonas interretan konekton por fari tion."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Ĉi tiu afiŝo ne plu ekzistas aŭ ne estas via."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Via servilo ne permesas ŝanĝi, kiu povas citi ĉi tiun afiŝon."
+
+msgid "Visibilidad"
+msgstr "Videbleco"
+
+msgid "Pública"
+msgstr "Publika"
+
+msgid "No listada"
+msgstr "Nelistigita"
+
+msgid "Mención privada"
+msgstr "Privata mencio"
+
+msgid "Quién puede citar"
+msgstr "Kiu povas citi"
+
+msgid "Citas: %1"
+msgstr "Citaĵoj: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Enhavaverto"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Skribu la averton ĉi tie"
+
+msgid "Descripción de la imagen"
+msgstr "Priskribo de la bildo"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Priskribu la bildon por tiuj, kiuj ne povas vidi ĝin."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "La traduka servo de la servilo ne disponeblas."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "La servilo bezonis tro da tempo por prilabori la bildon."
+
+msgid "El toot no puede estar vacío."
+msgstr "La afiŝo ne povas esti malplena."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Ĉi tiu afiŝo ne povas esti tradukita (nur publikaj afiŝoj)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "La bildo superas 16 MB kaj la servilo ne akceptas ĝin."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Vi bezonas interretan konekton por ensaluti."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Vi bezonas interretan konekton por alŝuti bildojn."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Vi bezonas interretan konekton por traduki."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "La konto de la uzanto estas nekonata."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "La rilato kun tiu konto ne troviĝis."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Ne eblis legi la elektitan bildon."

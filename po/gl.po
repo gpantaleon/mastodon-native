@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: gl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 promoveu a túa publicación"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 interactuou contigo"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 marcou a túa publicación como favorita"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 comezou a seguirte"
+
+msgid "%1 te mencionó"
+msgstr "%1 mencionoute"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Buscar persoas, cancelos, publicacións…"
+
+msgid "Cargando…"
+msgstr "Cargando…"
+
+msgid "Cerrar sesión"
+msgstr "Pechar sesión"
+
+msgid "Continuar"
+msgstr "Continuar"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Escribe o teu servidor de Mastodon para iniciar sesión."
+
+msgid "Explorar"
+msgstr "Explorar"
+
+msgid "Hashtags"
+msgstr "Cancelos"
+
+msgid "Imagen"
+msgstr "Imaxe"
+
+msgid "Iniciar sesión"
+msgstr "Iniciar sesión"
+
+msgid "Inicio"
+msgstr "Inicio"
+
+msgid "No hay toots que mostrar."
+msgstr "Non hai publicacións que mostrar."
+
+msgid "No tienes notificaciones."
+msgstr "Non tes notificacións."
+
+msgid "Notificaciones"
+msgstr "Notificacións"
+
+msgid "Nuevo toot"
+msgstr "Nova publicación"
+
+msgid "Perfil"
+msgstr "Perfil"
+
+msgid "Personas"
+msgstr "Persoas"
+
+msgid "Publicar"
+msgstr "Publicar"
+
+msgid "Responder"
+msgstr "Responder"
+
+msgid "Sin resultados."
+msgstr "Sen resultados."
+
+msgid "Toots"
+msgstr "Publicacións"
+
+msgid "Una encuesta terminó"
+msgstr "Rematou unha enquisa"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "ahora"
+msgstr "agora"
+
+msgid "caracteres restantes"
+msgstr "caracteres restantes"
+
+msgid "hace %1 d"
+msgstr "hai %1 d"
+
+msgid "hace %1 h"
+msgstr "hai %1 h"
+
+msgid "hace %1 min"
+msgstr "hai %1 min"
+
+msgid "seguidores"
+msgstr "seguidores"
+
+msgid "siguiendo"
+msgstr "seguindo"
+
+msgid "toots"
+msgstr "publicacións"
+
+msgid "¿Qué estás pensando?"
+msgstr "En que estás a pensar?"
+
+msgid "Seguir"
+msgstr "Seguir"
+
+msgid "Dejar de seguir"
+msgstr "Deixar de seguir"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Sen conexión — %1 acción(s) pendente(s)"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Sen conexión — mostrando contido gardado"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sincronizando %1 acción(s)…"
+
+msgid "Añadir imagen"
+msgstr "Engadir imaxe"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Engadir outra imaxe (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Escoller imaxe"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Máximo %1 imaxes por publicación"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Non se puido abrir o selector de imaxes."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Subindo a imaxe %1 de %2…"
+
+msgid "Traducir"
+msgstr "Traducir"
+
+msgid "Traduciendo…"
+msgstr "Traducindo…"
+
+msgid "Ver original"
+msgstr "Ver orixinal"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Traducido con %1 (orixinal: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Traducido (orixinal: %1)"
+
+msgid "Alguien"
+msgstr "Alguén"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Produciuse un erro inesperado. Téntao de novo."
+
+msgid "Abrir en el navegador"
+msgstr "Abrir no navegador"
+
+msgid "Anclado"
+msgstr "Fixada"
+
+msgid "Anclar en el perfil"
+msgstr "Fixar no perfil"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Cambiar quen pode citarte"
+
+msgid "Cancelar"
+msgstr "Cancelar"
+
+msgid "Compartir"
+msgstr "Compartir"
+
+msgid "Copiar vínculo"
+msgstr "Copiar ligazón"
+
+msgid "Cualquiera"
+msgstr "Calquera"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Deixar de silenciar a conversa"
+
+msgid "Desanclar del perfil"
+msgstr "Deixar de fixar no perfil"
+
+msgid "Editar"
+msgstr "Editar"
+
+msgid "Editar toot"
+msgstr "Editar publicación"
+
+msgid "Eliminar"
+msgstr "Eliminar"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Esta acción non se pode desfacer."
+
+msgid "Guardar"
+msgstr "Gardar"
+
+msgid "Guardar marcador"
+msgstr "Gardar marcador"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Consérvanse as imaxes da publicación."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Non se puido abrir o menú para compartir."
+
+msgid "Quitar marcador"
+msgstr "Quitar marcador"
+
+msgid "Silenciar conversación"
+msgstr "Silenciar a conversa"
+
+msgid "Solo seguidores"
+msgstr "Só seguidores"
+
+msgid "Solo yo"
+msgstr "Só eu"
+
+msgid "Toot eliminado"
+msgstr "Publicación eliminada"
+
+msgid "Vínculo copiado"
+msgstr "Ligazón copiada"
+
+msgid "¿Eliminar este toot?"
+msgstr "Eliminar esta publicación?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Quen pode citar esta publicación?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Necesitas conexión a internet para facer isto."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Esta publicación xa non existe ou non é túa."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "O teu servidor non permite cambiar quen pode citar esta publicación."
+
+msgid "Visibilidad"
+msgstr "Visibilidade"
+
+msgid "Pública"
+msgstr "Pública"
+
+msgid "No listada"
+msgstr "Non listada"
+
+msgid "Mención privada"
+msgstr "Mención privada"
+
+msgid "Quién puede citar"
+msgstr "Quen pode citar"
+
+msgid "Citas: %1"
+msgstr "Citas: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Aviso de contido"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Escribe o aviso aquí"
+
+msgid "Descripción de la imagen"
+msgstr "Descrición da imaxe"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Describe a imaxe para quen non a pode ver."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "O servizo de tradución do servidor non está dispoñible."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "O servidor tardou demasiado en procesar a imaxe."
+
+msgid "El toot no puede estar vacío."
+msgstr "A publicación non pode estar baleira."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Esta publicación non se pode traducir (só públicas)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "A imaxe supera os 16 MB e o servidor non a acepta."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Necesitas conexión a internet para iniciar sesión."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Necesitas conexión a internet para subir imaxes."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Necesitas conexión a internet para traducir."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Non se coñece a conta do usuario."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Non se atopou a relación con esa conta."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Non se puido ler a imaxe seleccionada."

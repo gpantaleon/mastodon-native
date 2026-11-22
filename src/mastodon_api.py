@@ -14,7 +14,10 @@ hilo de la GUI, así que no bloquean la interfaz).
 """
 
 import json
+import os
 import ssl
+import time
+import uuid
 import socket
 import urllib.request
 import urllib.parse
@@ -38,17 +41,25 @@ SCOPES = "read write follow push"
 _SSL_CTX = ssl.create_default_context()
 
 
-def _request(method, url, data=None, headers=None, timeout=8):
+def _request(method, url, data=None, headers=None, timeout=8,
+             raw_body=None, content_type=None):
     """
     Realiza una petición HTTP y devuelve (status_code, cuerpo_parseado_json).
     Nunca lanza excepción hacia arriba: devuelve (0, {"error": ...}) si algo falla,
     para que el lado QML siempre reciba una respuesta manejable.
+
+    data puede ser un dict o una lista de pares (clave, valor); la lista permite
+    repetir claves, como 'media_ids[]'. raw_body + content_type envían un cuerpo
+    ya construido (por ejemplo multipart para subir imágenes).
     """
     if headers is None:
         headers = {}
 
     body = None
-    if data is not None:
+    if raw_body is not None:
+        body = raw_body
+        headers["Content-Type"] = content_type
+    elif data is not None:
         # Enviamos como application/x-www-form-urlencoded
         body = urllib.parse.urlencode(data).encode("utf-8")
         headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
@@ -169,21 +180,39 @@ def get_home_timeline(instance, access_token, limit=20, max_id=None):
     return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
 
 
-def post_status(instance, access_token, text, visibility="public", in_reply_to_id=None):
+VISIBILITIES = ("public", "unlisted", "private", "direct")
+
+
+def post_status(instance, access_token, text, visibility="public",
+                in_reply_to_id=None, media_ids=None, spoiler_text="",
+                quote_policy=""):
     """
     Publica un nuevo toot (o una respuesta si in_reply_to_id se pasa).
     visibility: public | unlisted | private | direct
+    media_ids: lista de ids devueltos por upload_media (máximo 4).
+    spoiler_text: advertencia de contenido (CW); vacío = sin advertencia.
+    quote_policy: public | followers | nobody (Mastodon 4.5+). Solo se envía
+    en toots públicos o no listados; los servidores anteriores lo ignoran.
     Devuelve el estado creado, o {"error": ...}.
     """
+    if visibility not in VISIBILITIES:
+        visibility = "public"
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses" % instance
     headers = {"Authorization": "Bearer %s" % access_token}
-    data = {
-        "status": text,
-        "visibility": visibility,
-    }
+    # Lista de pares para poder repetir 'media_ids[]'
+    data = [
+        ("status", text or ""),
+        ("visibility", visibility),
+    ]
+    if spoiler_text and spoiler_text.strip():
+        data.append(("spoiler_text", spoiler_text.strip()))
+    if quote_policy in QUOTE_POLICIES and visibility in ("public", "unlisted"):
+        data.append(("quote_approval_policy", quote_policy))
     if in_reply_to_id:
-        data["in_reply_to_id"] = in_reply_to_id
+        data.append(("in_reply_to_id", in_reply_to_id))
+    for mid in media_ids or []:
+        data.append(("media_ids[]", str(mid)))
     status, body = _request("POST", url, data=data, headers=headers)
     if status == 200:
         return body
@@ -223,6 +252,93 @@ def _status_action(instance, access_token, status_id, action):
     if status == 200:
         return body
     return {"error": body.get("error", "Acción '%s' falló (HTTP %s)" % (action, status))}
+
+
+# --- Menú de opciones de un toot ------------------------------------------
+# bookmark / unbookmark / pin / unpin / mute / unmute usan _status_action
+# (POST /api/v1/statuses/:id/:accion), igual que favorito e impulso.
+
+STATUS_MENU_ACTIONS = ("bookmark", "unbookmark", "pin", "unpin", "mute", "unmute")
+
+
+def status_menu_action(instance, access_token, status_id, action):
+    """Ejecuta una acción del menú del toot. Devuelve el estado o {"error"}."""
+    if action not in STATUS_MENU_ACTIONS:
+        return {"error": "Acción desconocida: %s" % action}
+    return _status_action(instance, access_token, status_id, action)
+
+
+def delete_status(instance, access_token, status_id):
+    """
+    Elimina un toot propio (DELETE /api/v1/statuses/:id).
+    Devuelve el toot borrado o {"error": ...}.
+    """
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v1/statuses/%s" % (instance, status_id)
+    headers = {"Authorization": "Bearer %s" % access_token}
+    status, body = _request("DELETE", url, headers=headers)
+    if status == 200:
+        return body
+    if status == 404:
+        return {"error": "Este toot ya no existe o no es tuyo."}
+    return {"error": body.get("error", "No se pudo eliminar (HTTP %s)" % status)}
+
+
+def get_status_source(instance, access_token, status_id):
+    """
+    Texto original de un toot, para editarlo
+    (GET /api/v1/statuses/:id/source). Devuelve {"id","text",...}.
+    """
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v1/statuses/%s/source" % (instance, status_id)
+    headers = {"Authorization": "Bearer %s" % access_token}
+    status, body = _request("GET", url, headers=headers)
+    if status == 200 and isinstance(body, dict):
+        return body
+    return {"error": body.get("error", "No se pudo cargar el toot (HTTP %s)" % status)}
+
+
+def edit_status(instance, access_token, status_id, text, media_ids=None,
+                spoiler_text=""):
+    """
+    Edita un toot propio (PUT /api/v1/statuses/:id).
+    Se reenvían los ids de los adjuntos actuales: la documentación no
+    garantiza qué pasa con ellos si se omiten.
+    """
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v1/statuses/%s" % (instance, status_id)
+    headers = {"Authorization": "Bearer %s" % access_token}
+    # spoiler_text se envía siempre: vacío quita una advertencia anterior
+    data = [("status", text or ""), ("spoiler_text", (spoiler_text or "").strip())]
+    for mid in media_ids or []:
+        data.append(("media_ids[]", str(mid)))
+    status, body = _request("PUT", url, data=data, headers=headers)
+    if status == 200:
+        return body
+    return {"error": body.get("error", "No se pudo editar (HTTP %s)" % status)}
+
+
+QUOTE_POLICIES = ("public", "followers", "nobody")
+
+
+def set_quote_policy(instance, access_token, status_id, policy):
+    """
+    Cambia quién puede citar un toot propio
+    (PUT /api/v1/statuses/:id/interaction_policy, Mastodon 4.5+).
+    policy: public | followers | nobody
+    """
+    if policy not in QUOTE_POLICIES:
+        return {"error": "Opción no válida: %s" % policy}
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v1/statuses/%s/interaction_policy" % (instance, status_id)
+    headers = {"Authorization": "Bearer %s" % access_token}
+    status, body = _request("PUT", url, data={"quote_approval_policy": policy},
+                            headers=headers)
+    if status == 200:
+        return body
+    if status == 404:
+        return {"error": "Tu servidor no permite cambiar quién puede citar este toot."}
+    return {"error": body.get("error", "No se pudo cambiar (HTTP %s)" % status)}
 
 
 def get_notifications(instance, access_token, limit=20, max_id=None):
@@ -265,57 +381,8 @@ def get_account_statuses(instance, access_token, account_id, limit=20, max_id=No
     return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
 
 
-def search(instance, access_token, query, limit=20):
-    """
-    Busca cuentas, hashtags y toots que coincidan con la consulta.
-    Usa /api/v2/search. Devuelve dict con claves 'accounts', 'hashtags',
-    'statuses', o {"error": ...}.
-    """
-    instance = _normalize_instance(instance)
-    query = query.strip()
-    if not query:
-        return {"accounts": [], "hashtags": [], "statuses": []}
-    params = {
-        "q": query,
-        "limit": limit,
-        "resolve": "true",   # permite encontrar cuentas remotas por @user@server
-    }
-    url = "https://%s/api/v2/search?%s" % (
-        instance, urllib.parse.urlencode(params))
-    headers = {"Authorization": "Bearer %s" % access_token}
-    status, body = _request("GET", url, headers=headers)
-    if status == 200 and isinstance(body, dict):
-        return {
-            "accounts": body.get("accounts", []),
-            "hashtags": body.get("hashtags", []),
-            "statuses": body.get("statuses", []),
-        }
-    if isinstance(body, dict):
-        return {"error": body.get("error", "La búsqueda falló (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
-
-
-def get_tag_timeline(instance, access_token, hashtag, limit=20, max_id=None):
-    """
-    Obtiene los toots de un hashtag concreto (al tocar un resultado de tag).
-    Devuelve lista de estados o {"error": ...}.
-    """
-    instance = _normalize_instance(instance)
-    params = {"limit": limit}
-    if max_id:
-        params["max_id"] = max_id
-    url = "https://%s/api/v1/timelines/tag/%s?%s" % (
-        instance, urllib.parse.quote(hashtag), urllib.parse.urlencode(params))
-    headers = {"Authorization": "Bearer %s" % access_token}
-    status, body = _request("GET", url, headers=headers)
-    if status == 200 and isinstance(body, list):
-        return body
-    if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudo cargar el hashtag (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
-
-
-def search(instance, access_token, query, search_type=None, limit=20):
+def search(instance, access_token, query, search_type=None, limit=20,
+           resolve=True):
     """
     Busca en Mastodon usando /api/v2/search.
     Devuelve dict con 'accounts', 'hashtags' y 'statuses' (listas),
@@ -323,7 +390,10 @@ def search(instance, access_token, query, search_type=None, limit=20):
     search_type: None (todo), "accounts", "hashtags" o "statuses".
     """
     instance = _normalize_instance(instance)
-    params = {"q": query, "limit": limit, "resolve": "true"}
+    # resolve=true busca también en otros servidores (lento); las
+    # sugerencias al escribir usan resolve=false para responder rápido.
+    params = {"q": query, "limit": limit,
+              "resolve": "true" if resolve else "false"}
     if search_type:
         params["type"] = search_type
     url = "https://%s/api/v2/search?%s" % (
@@ -456,6 +526,139 @@ def unfollow_tag(instance, access_token, hashtag):
     if status == 200:
         return body
     return {"error": body.get("error", "No se pudo dejar de seguir el hashtag (HTTP %s)" % status)}
+
+
+def get_translation_support(instance, access_token):
+    """
+    Indica si el servidor tiene la traducción activada
+    (/api/v2/instance -> configuration.translation.enabled, Mastodon 4.0+).
+    Devuelve True/False, o None si no se pudo consultar (p. ej. sin red).
+    """
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v2/instance" % instance
+    headers = {"Authorization": "Bearer %s" % access_token}
+    status, body = _request("GET", url, headers=headers)
+    if status != 200 or not isinstance(body, dict):
+        return None
+    conf = body.get("configuration") or {}
+    return bool((conf.get("translation") or {}).get("enabled"))
+
+
+def translate_status(instance, access_token, status_id, lang):
+    """
+    Pide al servidor que traduzca un toot al idioma 'lang' (código ISO 639-1).
+    Devuelve la entidad Translation (content, spoiler_text,
+    detected_source_language, provider) o {"error": ...}.
+    """
+    instance = _normalize_instance(instance)
+    url = "https://%s/api/v1/statuses/%s/translate" % (instance, status_id)
+    headers = {"Authorization": "Bearer %s" % access_token}
+    # Traducir puede tardar más que una petición normal
+    status, body = _request("POST", url, data={"lang": lang},
+                            headers=headers, timeout=20)
+    if status == 200 and isinstance(body, dict) and "content" in body:
+        return body
+    # Para los códigos conocidos damos un mensaje claro en lugar del texto
+    # técnico (en inglés) que devuelve el servidor.
+    if status == 403:
+        return {"error": "Este toot no se puede traducir (solo públicos)."}
+    if status in (422, 503):
+        return {"error": "El servicio de traducción del servidor no está disponible."}
+    if isinstance(body, dict) and body.get("error"):
+        return {"error": body["error"]}
+    return {"error": "No se pudo traducir (HTTP %s)" % status}
+
+
+# No usamos el módulo mimetypes: lee /etc/mime.types y AppArmor lo bloquea
+# dentro del confinamiento de la app (PermissionError en el dispositivo).
+_MIME_BY_EXT = {
+    ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+    ".gif": "image/gif", ".webp": "image/webp",
+}
+
+
+def _image_mime(data, filename):
+    """Detecta el tipo de imagen por sus primeros bytes y, si no, por extensión."""
+    if data[:3] == b"\xff\xd8\xff":
+        return "image/jpeg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return "image/png"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return "image/gif"
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        return "image/webp"
+    ext = os.path.splitext(filename)[1].lower()
+    return _MIME_BY_EXT.get(ext, "application/octet-stream")
+
+
+MAX_UPLOAD_BYTES = 16 * 1024 * 1024   # límite habitual de Mastodon para imágenes
+
+
+def upload_media(instance, access_token, path, description=""):
+    """
+    Sube una imagen a /api/v2/media y devuelve {"id": ...} cuando está lista
+    para adjuntarse, o {"error": ...}.
+
+    El multipart se construye a mano para no depender de librerías externas.
+    Si el servidor responde 202 (procesando en segundo plano), consultamos
+    /api/v1/media/:id hasta que deje de devolver 206; publicar antes de eso
+    da error 422 ("no se pueden adjuntar archivos sin procesar").
+    """
+    instance = _normalize_instance(instance)
+    try:
+        size = os.path.getsize(path)
+        if size > MAX_UPLOAD_BYTES:
+            return {"error": "La imagen supera los 16 MB y el servidor no la acepta."}
+        with open(path, "rb") as f:
+            payload = f.read()
+    except OSError:
+        return {"error": "No se pudo leer la imagen seleccionada."}
+
+    filename = os.path.basename(path) or "imagen.jpg"
+    mime = _image_mime(payload, filename)
+    boundary = "----mastodonnative" + uuid.uuid4().hex
+
+    parts = []
+    parts.append(("--%s\r\n" % boundary).encode())
+    parts.append(('Content-Disposition: form-data; name="file"; filename="%s"\r\n'
+                  % filename.replace('"', "")).encode("utf-8"))
+    parts.append(("Content-Type: %s\r\n\r\n" % mime).encode())
+    parts.append(payload)
+    parts.append(b"\r\n")
+    if description:
+        parts.append(("--%s\r\n" % boundary).encode())
+        parts.append(b'Content-Disposition: form-data; name="description"\r\n\r\n')
+        parts.append(description.encode("utf-8"))
+        parts.append(b"\r\n")
+    parts.append(("--%s--\r\n" % boundary).encode())
+
+    url = "https://%s/api/v2/media" % instance
+    headers = {"Authorization": "Bearer %s" % access_token}
+    # Timeout largo: subir una foto por datos móviles puede tardar.
+    status, body = _request("POST", url, headers=headers, timeout=90,
+                            raw_body=b"".join(parts),
+                            content_type="multipart/form-data; boundary=%s" % boundary)
+    if status not in (200, 202) or not isinstance(body, dict) or "id" not in body:
+        if isinstance(body, dict) and "error" in body:
+            return {"error": body["error"]}
+        return {"error": "No se pudo subir la imagen (HTTP %s)" % status}
+
+    media_id = body["id"]
+    if status == 200 and body.get("url"):
+        return {"id": media_id}
+
+    # Procesamiento asíncrono: esperamos a que el servidor termine
+    poll_url = "https://%s/api/v1/media/%s" % (instance, media_id)
+    for _ in range(30):
+        time.sleep(1)
+        st, b = _request("GET", poll_url, headers=headers)
+        if st == 200:
+            return {"id": media_id}
+        if st != 206:
+            if isinstance(b, dict) and "error" in b:
+                return {"error": b["error"]}
+            return {"error": "Error procesando la imagen (HTTP %s)" % st}
+    return {"error": "El servidor tardó demasiado en procesar la imagen."}
 
 
 def download_media(url, max_bytes):

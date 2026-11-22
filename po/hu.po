@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 megtolta a bejegyzésedet"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 interakcióba lépett veled"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 kedvencnek jelölte a bejegyzésedet"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 követni kezdett"
+
+msgid "%1 te mencionó"
+msgstr "%1 megemlített"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Emberek, hashtagek, bejegyzések keresése…"
+
+msgid "Cargando…"
+msgstr "Betöltés…"
+
+msgid "Cerrar sesión"
+msgstr "Kijelentkezés"
+
+msgid "Continuar"
+msgstr "Folytatás"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "A bejelentkezéshez add meg a Mastodon-kiszolgálódat."
+
+msgid "Explorar"
+msgstr "Felfedezés"
+
+msgid "Hashtags"
+msgstr "Hashtagek"
+
+msgid "Imagen"
+msgstr "Kép"
+
+msgid "Iniciar sesión"
+msgstr "Bejelentkezés"
+
+msgid "Inicio"
+msgstr "Kezdőlap"
+
+msgid "No hay toots que mostrar."
+msgstr "Nincs megjeleníthető bejegyzés."
+
+msgid "No tienes notificaciones."
+msgstr "Nincsenek értesítéseid."
+
+msgid "Notificaciones"
+msgstr "Értesítések"
+
+msgid "Nuevo toot"
+msgstr "Új bejegyzés"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Emberek"
+
+msgid "Publicar"
+msgstr "Közzététel"
+
+msgid "Responder"
+msgstr "Válasz"
+
+msgid "Sin resultados."
+msgstr "Nincs találat."
+
+msgid "Toots"
+msgstr "Bejegyzések"
+
+msgid "Una encuesta terminó"
+msgstr "Egy szavazás véget ért"
+
+msgid "Video"
+msgstr "Videó"
+
+msgid "ahora"
+msgstr "most"
+
+msgid "caracteres restantes"
+msgstr "karakter maradt"
+
+msgid "hace %1 d"
+msgstr "%1 napja"
+
+msgid "hace %1 h"
+msgstr "%1 órája"
+
+msgid "hace %1 min"
+msgstr "%1 perce"
+
+msgid "seguidores"
+msgstr "követő"
+
+msgid "siguiendo"
+msgstr "követett"
+
+msgid "toots"
+msgstr "bejegyzés"
+
+msgid "¿Qué estás pensando?"
+msgstr "Mi jár a fejedben?"
+
+msgid "Seguir"
+msgstr "Követés"
+
+msgid "Dejar de seguir"
+msgstr "Követés megszüntetése"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — %1 függő művelet"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — mentett tartalom megjelenítése"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "%1 művelet szinkronizálása…"
+
+msgid "Añadir imagen"
+msgstr "Kép hozzáadása"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Újabb kép hozzáadása (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Kép kiválasztása"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Legfeljebb %1 kép bejegyzésenként"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Nem sikerült megnyitni a képválasztót."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Kép feltöltése: %1/%2…"
+
+msgid "Traducir"
+msgstr "Fordítás"
+
+msgid "Traduciendo…"
+msgstr "Fordítás folyamatban…"
+
+msgid "Ver original"
+msgstr "Eredeti megjelenítése"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Lefordítva ezzel: %1 (eredeti: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Lefordítva (eredeti: %1)"
+
+msgid "Alguien"
+msgstr "Valaki"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Váratlan hiba történt. Próbáld újra."
+
+msgid "Abrir en el navegador"
+msgstr "Megnyitás böngészőben"
+
+msgid "Anclado"
+msgstr "Kitűzve"
+
+msgid "Anclar en el perfil"
+msgstr "Kitűzés a profilra"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Annak módosítása, hogy ki idézhet"
+
+msgid "Cancelar"
+msgstr "Mégse"
+
+msgid "Compartir"
+msgstr "Megosztás"
+
+msgid "Copiar vínculo"
+msgstr "Hivatkozás másolása"
+
+msgid "Cualquiera"
+msgstr "Bárki"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Beszélgetés némításának feloldása"
+
+msgid "Desanclar del perfil"
+msgstr "Levétel a profilról"
+
+msgid "Editar"
+msgstr "Szerkesztés"
+
+msgid "Editar toot"
+msgstr "Bejegyzés szerkesztése"
+
+msgid "Eliminar"
+msgstr "Törlés"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Ez a művelet nem vonható vissza."
+
+msgid "Guardar"
+msgstr "Mentés"
+
+msgid "Guardar marcador"
+msgstr "Könyvjelzőzés"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "A bejegyzés képei megmaradnak."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Nem sikerült megnyitni a megosztás menüt."
+
+msgid "Quitar marcador"
+msgstr "Könyvjelző eltávolítása"
+
+msgid "Silenciar conversación"
+msgstr "Beszélgetés némítása"
+
+msgid "Solo seguidores"
+msgstr "Csak követők"
+
+msgid "Solo yo"
+msgstr "Csak én"
+
+msgid "Toot eliminado"
+msgstr "Bejegyzés törölve"
+
+msgid "Vínculo copiado"
+msgstr "Hivatkozás másolva"
+
+msgid "¿Eliminar este toot?"
+msgstr "Törlöd ezt a bejegyzést?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Ki idézheti ezt a bejegyzést?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Ehhez internetkapcsolat szükséges."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Ez a bejegyzés már nem létezik, vagy nem a tiéd."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "A kiszolgálód nem engedi módosítani, hogy ki idézheti ezt a bejegyzést."
+
+msgid "Visibilidad"
+msgstr "Láthatóság"
+
+msgid "Pública"
+msgstr "Nyilvános"
+
+msgid "No listada"
+msgstr "Listázatlan"
+
+msgid "Mención privada"
+msgstr "Privát említés"
+
+msgid "Quién puede citar"
+msgstr "Ki idézhet"
+
+msgid "Citas: %1"
+msgstr "Idézések: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Tartalmi figyelmeztetés"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Írd ide a figyelmeztetést"
+
+msgid "Descripción de la imagen"
+msgstr "Képleírás"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Írd le a képet azoknak, akik nem látják."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "A kiszolgáló fordítási szolgáltatása nem érhető el."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "A kiszolgáló túl sokáig dolgozta fel a képet."
+
+msgid "El toot no puede estar vacío."
+msgstr "A bejegyzés nem lehet üres."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Ez a bejegyzés nem fordítható le (csak nyilvános bejegyzések)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "A kép nagyobb 16 MB-nál, a kiszolgáló nem fogadja el."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "A bejelentkezéshez internetkapcsolat szükséges."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "A képek feltöltéséhez internetkapcsolat szükséges."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "A fordításhoz internetkapcsolat szükséges."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "A fiókod ismeretlen."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Nem található kapcsolat ezzel a fiókkal."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "A kiválasztott képet nem sikerült beolvasni."

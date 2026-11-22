@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: nl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 heeft je bericht geboost"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 heeft interactie met je gehad"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 heeft je bericht als favoriet gemarkeerd"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 volgt je nu"
+
+msgid "%1 te mencionó"
+msgstr "%1 heeft je vermeld"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Zoek mensen, hashtags, berichten…"
+
+msgid "Cargando…"
+msgstr "Laden…"
+
+msgid "Cerrar sesión"
+msgstr "Uitloggen"
+
+msgid "Continuar"
+msgstr "Doorgaan"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Vul je Mastodon-server in om in te loggen."
+
+msgid "Explorar"
+msgstr "Verkennen"
+
+msgid "Hashtags"
+msgstr "Hashtags"
+
+msgid "Imagen"
+msgstr "Afbeelding"
+
+msgid "Iniciar sesión"
+msgstr "Inloggen"
+
+msgid "Inicio"
+msgstr "Start"
+
+msgid "No hay toots que mostrar."
+msgstr "Geen berichten om te tonen."
+
+msgid "No tienes notificaciones."
+msgstr "Je hebt geen meldingen."
+
+msgid "Notificaciones"
+msgstr "Meldingen"
+
+msgid "Nuevo toot"
+msgstr "Nieuw bericht"
+
+msgid "Perfil"
+msgstr "Profiel"
+
+msgid "Personas"
+msgstr "Mensen"
+
+msgid "Publicar"
+msgstr "Plaatsen"
+
+msgid "Responder"
+msgstr "Reageren"
+
+msgid "Sin resultados."
+msgstr "Geen resultaten."
+
+msgid "Toots"
+msgstr "Berichten"
+
+msgid "Una encuesta terminó"
+msgstr "Een peiling is afgelopen"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "nu"
+
+msgid "caracteres restantes"
+msgstr "tekens over"
+
+msgid "hace %1 d"
+msgstr "%1 d geleden"
+
+msgid "hace %1 h"
+msgstr "%1 u geleden"
+
+msgid "hace %1 min"
+msgstr "%1 min geleden"
+
+msgid "seguidores"
+msgstr "volgers"
+
+msgid "siguiendo"
+msgstr "volgend"
+
+msgid "toots"
+msgstr "berichten"
+
+msgid "¿Qué estás pensando?"
+msgstr "Wat wil je kwijt?"
+
+msgid "Seguir"
+msgstr "Volgen"
+
+msgid "Dejar de seguir"
+msgstr "Ontvolgen"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — %1 actie(s) in afwachting"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — opgeslagen inhoud wordt getoond"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "%1 actie(s) synchroniseren…"
+
+msgid "Añadir imagen"
+msgstr "Afbeelding toevoegen"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Nog een afbeelding toevoegen (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Afbeelding kiezen"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maximaal %1 afbeeldingen per bericht"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Kon de afbeeldingenkiezer niet openen."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Afbeelding %1 van %2 uploaden…"
+
+msgid "Traducir"
+msgstr "Vertalen"
+
+msgid "Traduciendo…"
+msgstr "Vertalen…"
+
+msgid "Ver original"
+msgstr "Origineel tonen"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Vertaald met %1 (origineel: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Vertaald (origineel: %1)"
+
+msgid "Alguien"
+msgstr "Iemand"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
+
+msgid "Abrir en el navegador"
+msgstr "Openen in browser"
+
+msgid "Anclado"
+msgstr "Vastgezet"
+
+msgid "Anclar en el perfil"
+msgstr "Vastzetten op profiel"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Wijzigen wie je mag citeren"
+
+msgid "Cancelar"
+msgstr "Annuleren"
+
+msgid "Compartir"
+msgstr "Delen"
+
+msgid "Copiar vínculo"
+msgstr "Link kopiëren"
+
+msgid "Cualquiera"
+msgstr "Iedereen"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Gesprek niet meer negeren"
+
+msgid "Desanclar del perfil"
+msgstr "Losmaken van profiel"
+
+msgid "Editar"
+msgstr "Bewerken"
+
+msgid "Editar toot"
+msgstr "Bericht bewerken"
+
+msgid "Eliminar"
+msgstr "Verwijderen"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Dit kan niet ongedaan worden gemaakt."
+
+msgid "Guardar"
+msgstr "Opslaan"
+
+msgid "Guardar marcador"
+msgstr "Bladwijzer toevoegen"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "De afbeeldingen van het bericht blijven behouden."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Kon het deelmenu niet openen."
+
+msgid "Quitar marcador"
+msgstr "Bladwijzer verwijderen"
+
+msgid "Silenciar conversación"
+msgstr "Gesprek negeren"
+
+msgid "Solo seguidores"
+msgstr "Alleen volgers"
+
+msgid "Solo yo"
+msgstr "Alleen ik"
+
+msgid "Toot eliminado"
+msgstr "Bericht verwijderd"
+
+msgid "Vínculo copiado"
+msgstr "Link gekopieerd"
+
+msgid "¿Eliminar este toot?"
+msgstr "Dit bericht verwijderen?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Wie mag dit bericht citeren?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Je hebt een internetverbinding nodig om dit te doen."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Dit bericht bestaat niet meer of is niet van jou."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Je server staat niet toe om te wijzigen wie dit bericht mag citeren."
+
+msgid "Visibilidad"
+msgstr "Zichtbaarheid"
+
+msgid "Pública"
+msgstr "Openbaar"
+
+msgid "No listada"
+msgstr "Minder openbaar"
+
+msgid "Mención privada"
+msgstr "Privévermelding"
+
+msgid "Quién puede citar"
+msgstr "Wie mag citeren"
+
+msgid "Citas: %1"
+msgstr "Citaten: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Inhoudswaarschuwing"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Schrijf hier je waarschuwing"
+
+msgid "Descripción de la imagen"
+msgstr "Afbeeldingsbeschrijving"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Beschrijf de afbeelding voor mensen die haar niet kunnen zien."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "De vertaaldienst van de server is niet beschikbaar."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "De server deed er te lang over om de afbeelding te verwerken."
+
+msgid "El toot no puede estar vacío."
+msgstr "Het bericht mag niet leeg zijn."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Dit bericht kan niet worden vertaald (alleen openbare berichten)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "De afbeelding is groter dan 16 MB en wordt niet door de server geaccepteerd."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Je hebt een internetverbinding nodig om in te loggen."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Je hebt een internetverbinding nodig om afbeeldingen te uploaden."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Je hebt een internetverbinding nodig om te vertalen."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Je account is onbekend."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "De relatie met dat account is niet gevonden."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "De gekozen afbeelding kon niet worden gelezen."

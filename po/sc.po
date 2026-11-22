@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: sc\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 at cumpartzidu sa publicatzione tua"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 at interagidu cun tegus"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 at marcadu sa publicatzione tua comente preferida"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 at cumintzadu a ti sighire"
+
+msgid "%1 te mencionó"
+msgstr "%1 t'at mentovadu"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Chirca persones, etichetas, publicatziones…"
+
+msgid "Cargando…"
+msgstr "Carrighende…"
+
+msgid "Cerrar sesión"
+msgstr "Essi"
+
+msgid "Continuar"
+msgstr "Continua"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Iscrie su serbidore tuo de Mastodon pro intrare."
+
+msgid "Explorar"
+msgstr "Esplora"
+
+msgid "Hashtags"
+msgstr "Etichetas"
+
+msgid "Imagen"
+msgstr "Immàgine"
+
+msgid "Iniciar sesión"
+msgstr "Intra"
+
+msgid "Inicio"
+msgstr "Printzipale"
+
+msgid "No hay toots que mostrar."
+msgstr "Non bi sunt publicatziones de mustrare."
+
+msgid "No tienes notificaciones."
+msgstr "Non tenes notìficas."
+
+msgid "Notificaciones"
+msgstr "Notìficas"
+
+msgid "Nuevo toot"
+msgstr "Publicatzione noa"
+
+msgid "Perfil"
+msgstr "Profilu"
+
+msgid "Personas"
+msgstr "Persones"
+
+msgid "Publicar"
+msgstr "Pùblica"
+
+msgid "Responder"
+msgstr "Risponde"
+
+msgid "Sin resultados."
+msgstr "Perunu resultadu."
+
+msgid "Toots"
+msgstr "Publicatziones"
+
+msgid "Una encuesta terminó"
+msgstr "Unu sondàgiu est acabadu"
+
+msgid "Video"
+msgstr "Vìdeu"
+
+msgid "ahora"
+msgstr "immoe"
+
+msgid "caracteres restantes"
+msgstr "caràteres chi abarrant"
+
+msgid "hace %1 d"
+msgstr "%1 d a como"
+
+msgid "hace %1 h"
+msgstr "%1 h a como"
+
+msgid "hace %1 min"
+msgstr "%1 min a como"
+
+msgid "seguidores"
+msgstr "sighidores"
+
+msgid "siguiendo"
+msgstr "sighende"
+
+msgid "toots"
+msgstr "publicatziones"
+
+msgid "¿Qué estás pensando?"
+msgstr "A ite ses pensende?"
+
+msgid "Seguir"
+msgstr "Sighi"
+
+msgid "Dejar de seguir"
+msgstr "Non sighas prus"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Sena connessione — atziones in isetu: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Sena connessione — si mustrat su cuntenutu sarvadu"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sincronizende atziones: %1…"
+
+msgid "Añadir imagen"
+msgstr "Agiunghe un'immàgine"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Agiunghe àtera immàgine (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Sèbera un'immàgine"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Màssimu %1 immàgines pro publicatzione"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "No est istadu possìbile abèrrere su seletore de immàgines."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Carrighende s'immàgine %1 de %2…"
+
+msgid "Traducir"
+msgstr "Tradue"
+
+msgid "Traduciendo…"
+msgstr "Traduende…"
+
+msgid "Ver original"
+msgstr "Mustra s'originale"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Tradùidu cun %1 (originale: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Tradùidu (originale: %1)"
+
+msgid "Alguien"
+msgstr "Calicunu"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "B'at àpidu un'errore imprevistu. Torra a proare."
+
+msgid "Abrir en el navegador"
+msgstr "Aberi in su navigadore"
+
+msgid "Anclado"
+msgstr "Apicadu"
+
+msgid "Anclar en el perfil"
+msgstr "Apica a su profilu"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Muda chie ti podet tzitare"
+
+msgid "Cancelar"
+msgstr "Annulla"
+
+msgid "Compartir"
+msgstr "Cumpartzi"
+
+msgid "Copiar vínculo"
+msgstr "Còpia su ligòngiu"
+
+msgid "Cualquiera"
+msgstr "Chie si siat"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Boga su silèntziu a sa cunversatzione"
+
+msgid "Desanclar del perfil"
+msgstr "Disapica dae su profilu"
+
+msgid "Editar"
+msgstr "Modìfica"
+
+msgid "Editar toot"
+msgstr "Modìfica sa publicatzione"
+
+msgid "Eliminar"
+msgstr "Cantzella"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Custa atzione non si podet annullare."
+
+msgid "Guardar"
+msgstr "Sarva"
+
+msgid "Guardar marcador"
+msgstr "Agiunghe a is sinnalibros"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Is immàgines de sa publicatzione si mantenent."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "No est istadu possìbile abèrrere su menù de cumpartzidura."
+
+msgid "Quitar marcador"
+msgstr "Boga dae is sinnalibros"
+
+msgid "Silenciar conversación"
+msgstr "Pone in silèntziu sa cunversatzione"
+
+msgid "Solo seguidores"
+msgstr "Isceti sighidores"
+
+msgid "Solo yo"
+msgstr "Isceti deo"
+
+msgid "Toot eliminado"
+msgstr "Publicatzione cantzellada"
+
+msgid "Vínculo copiado"
+msgstr "Ligòngiu copiadu"
+
+msgid "¿Eliminar este toot?"
+msgstr "Boles cantzellare custa publicatzione?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Chie podet tzitare custa publicatzione?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Tenes bisòngiu de una connessione a ìnternet pro fàghere custu."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Custa publicatzione non b'est prus o no est tua."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Su serbidore tuo non permitit de mudare chie podet tzitare custa publicatzione."
+
+msgid "Visibilidad"
+msgstr "Visibilidade"
+
+msgid "Pública"
+msgstr "Pùblica"
+
+msgid "No listada"
+msgstr "No elencada"
+
+msgid "Mención privada"
+msgstr "Mentzione privada"
+
+msgid "Quién puede citar"
+msgstr "Chie podet tzitare"
+
+msgid "Citas: %1"
+msgstr "Tzitatziones: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Avisu de cuntenutu"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Iscrie s'avisu inoghe"
+
+msgid "Descripción de la imagen"
+msgstr "Descritzione de s'immàgine"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Descrie s'immàgine pro chie non la podet bìdere."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Su servìtziu de tradutzione de su serbidore no est a disponimentu."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Su serbidore at impreadu tropu tempus a protzessare s'immàgine."
+
+msgid "El toot no puede estar vacío."
+msgstr "Sa publicatzione non podet èssere bòida."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Custa publicatzione non si podet tradùere (isceti pùblicas)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "S'immàgine supera is 16 MB e su serbidore non l'atzetat."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Tenes bisòngiu de una connessione a ìnternet pro intrare."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Tenes bisòngiu de una connessione a ìnternet pro carrigare immàgines."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Tenes bisòngiu de una connessione a ìnternet pro tradùere."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Su contu de s'utente no est connotu."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "No s'est agatada sa relatzione cun custu contu."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "No est istadu possìbile lèghere s'immàgine seletzionada."

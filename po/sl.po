@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: sl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 je izpostavil(a) vašo objavo"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 je bil(a) v interakciji z vami"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 je vzljubil(a) vašo objavo"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 vam je začel(a) slediti"
+
+msgid "%1 te mencionó"
+msgstr "%1 vas je omenil(a)"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Iskanje oseb, ključnikov, objav…"
+
+msgid "Cargando…"
+msgstr "Nalaganje…"
+
+msgid "Cerrar sesión"
+msgstr "Odjava"
+
+msgid "Continuar"
+msgstr "Nadaljuj"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Vnesite svoj strežnik Mastodon za prijavo."
+
+msgid "Explorar"
+msgstr "Raziskuj"
+
+msgid "Hashtags"
+msgstr "Ključniki"
+
+msgid "Imagen"
+msgstr "Slika"
+
+msgid "Iniciar sesión"
+msgstr "Prijava"
+
+msgid "Inicio"
+msgstr "Domov"
+
+msgid "No hay toots que mostrar."
+msgstr "Ni objav za prikaz."
+
+msgid "No tienes notificaciones."
+msgstr "Nimate obvestil."
+
+msgid "Notificaciones"
+msgstr "Obvestila"
+
+msgid "Nuevo toot"
+msgstr "Nova objava"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Osebe"
+
+msgid "Publicar"
+msgstr "Objavi"
+
+msgid "Responder"
+msgstr "Odgovori"
+
+msgid "Sin resultados."
+msgstr "Ni zadetkov."
+
+msgid "Toots"
+msgstr "Objave"
+
+msgid "Una encuesta terminó"
+msgstr "Anketa se je končala"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "zdaj"
+
+msgid "caracteres restantes"
+msgstr "preostalih znakov"
+
+msgid "hace %1 d"
+msgstr "pred %1 d"
+
+msgid "hace %1 h"
+msgstr "pred %1 h"
+
+msgid "hace %1 min"
+msgstr "pred %1 min"
+
+msgid "seguidores"
+msgstr "sledilcev"
+
+msgid "siguiendo"
+msgstr "sledenih"
+
+msgid "toots"
+msgstr "objav"
+
+msgid "¿Qué estás pensando?"
+msgstr "O čem razmišljate?"
+
+msgid "Seguir"
+msgstr "Sledi"
+
+msgid "Dejar de seguir"
+msgstr "Prenehaj slediti"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Brez povezave — dejanja v čakanju: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Brez povezave — prikazana je shranjena vsebina"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Sinhroniziranje dejanj: %1…"
+
+msgid "Añadir imagen"
+msgstr "Dodaj sliko"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Dodaj še eno sliko (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Izberi sliko"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Največ %1 slike na objavo"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Izbirnika slik ni bilo mogoče odpreti."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Nalaganje slike %1 od %2…"
+
+msgid "Traducir"
+msgstr "Prevedi"
+
+msgid "Traduciendo…"
+msgstr "Prevajanje…"
+
+msgid "Ver original"
+msgstr "Pokaži izvirnik"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Prevedeno z %1 (izvirnik: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Prevedeno (izvirnik: %1)"
+
+msgid "Alguien"
+msgstr "Nekdo"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Prišlo je do nepričakovane napake. Poskusite znova."
+
+msgid "Abrir en el navegador"
+msgstr "Odpri v brskalniku"
+
+msgid "Anclado"
+msgstr "Pripeto"
+
+msgid "Anclar en el perfil"
+msgstr "Pripni na profil"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Spremeni, kdo vas lahko citira"
+
+msgid "Cancelar"
+msgstr "Prekliči"
+
+msgid "Compartir"
+msgstr "Deli"
+
+msgid "Copiar vínculo"
+msgstr "Kopiraj povezavo"
+
+msgid "Cualquiera"
+msgstr "Kdorkoli"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Povrni zvok pogovora"
+
+msgid "Desanclar del perfil"
+msgstr "Odpni s profila"
+
+msgid "Editar"
+msgstr "Uredi"
+
+msgid "Editar toot"
+msgstr "Uredi objavo"
+
+msgid "Eliminar"
+msgstr "Izbriši"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Tega dejanja ni mogoče razveljaviti."
+
+msgid "Guardar"
+msgstr "Shrani"
+
+msgid "Guardar marcador"
+msgstr "Dodaj zaznamek"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Slike objave se ohranijo."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Menija za deljenje ni bilo mogoče odpreti."
+
+msgid "Quitar marcador"
+msgstr "Odstrani zaznamek"
+
+msgid "Silenciar conversación"
+msgstr "Utišaj pogovor"
+
+msgid "Solo seguidores"
+msgstr "Samo sledilci"
+
+msgid "Solo yo"
+msgstr "Samo jaz"
+
+msgid "Toot eliminado"
+msgstr "Objava izbrisana"
+
+msgid "Vínculo copiado"
+msgstr "Povezava kopirana"
+
+msgid "¿Eliminar este toot?"
+msgstr "Izbrišem to objavo?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kdo lahko citira to objavo?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Za to potrebujete internetno povezavo."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Ta objava ne obstaja več ali ni vaša."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Vaš strežnik ne dovoli spreminjanja, kdo lahko citira to objavo."
+
+msgid "Visibilidad"
+msgstr "Vidnost"
+
+msgid "Pública"
+msgstr "Javno"
+
+msgid "No listada"
+msgstr "Neuvrščeno"
+
+msgid "Mención privada"
+msgstr "Zasebna omemba"
+
+msgid "Quién puede citar"
+msgstr "Kdo lahko citira"
+
+msgid "Citas: %1"
+msgstr "Citati: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Opozorilo o vsebini"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Tukaj napišite opozorilo"
+
+msgid "Descripción de la imagen"
+msgstr "Opis slike"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Opišite sliko za tiste, ki je ne vidijo."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Prevajalska storitev strežnika ni na voljo."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Strežnik je za obdelavo slike potreboval predolgo."
+
+msgid "El toot no puede estar vacío."
+msgstr "Objava ne sme biti prazna."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Te objave ni mogoče prevesti (samo javne objave)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Slika je večja od 16 MB in je strežnik ne sprejme."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Za prijavo potrebujete internetno povezavo."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Za nalaganje slik potrebujete internetno povezavo."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Za prevajanje potrebujete internetno povezavo."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Uporabniški račun ni znan."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Odnosa s tem računom ni bilo mogoče najti."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Izbrane slike ni bilo mogoče prebrati."

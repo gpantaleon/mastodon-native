@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: fi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 tehosti julkaisuasi"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 oli vuorovaikutuksessa kanssasi"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 lisäsi julkaisusi suosikkeihin"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 alkoi seurata sinua"
+
+msgid "%1 te mencionó"
+msgstr "%1 mainitsi sinut"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Hae ihmisiä, aihetunnisteita, julkaisuja…"
+
+msgid "Cargando…"
+msgstr "Ladataan…"
+
+msgid "Cerrar sesión"
+msgstr "Kirjaudu ulos"
+
+msgid "Continuar"
+msgstr "Jatka"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Kirjoita Mastodon-palvelimesi kirjautuaksesi sisään."
+
+msgid "Explorar"
+msgstr "Tutki"
+
+msgid "Hashtags"
+msgstr "Aihetunnisteet"
+
+msgid "Imagen"
+msgstr "Kuva"
+
+msgid "Iniciar sesión"
+msgstr "Kirjaudu sisään"
+
+msgid "Inicio"
+msgstr "Koti"
+
+msgid "No hay toots que mostrar."
+msgstr "Ei näytettäviä julkaisuja."
+
+msgid "No tienes notificaciones."
+msgstr "Sinulla ei ole ilmoituksia."
+
+msgid "Notificaciones"
+msgstr "Ilmoitukset"
+
+msgid "Nuevo toot"
+msgstr "Uusi julkaisu"
+
+msgid "Perfil"
+msgstr "Profiili"
+
+msgid "Personas"
+msgstr "Ihmiset"
+
+msgid "Publicar"
+msgstr "Julkaise"
+
+msgid "Responder"
+msgstr "Vastaa"
+
+msgid "Sin resultados."
+msgstr "Ei tuloksia."
+
+msgid "Toots"
+msgstr "Julkaisut"
+
+msgid "Una encuesta terminó"
+msgstr "Äänestys päättyi"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "nyt"
+
+msgid "caracteres restantes"
+msgstr "merkkiä jäljellä"
+
+msgid "hace %1 d"
+msgstr "%1 pv sitten"
+
+msgid "hace %1 h"
+msgstr "%1 t sitten"
+
+msgid "hace %1 min"
+msgstr "%1 min sitten"
+
+msgid "seguidores"
+msgstr "seuraajaa"
+
+msgid "siguiendo"
+msgstr "seurattua"
+
+msgid "toots"
+msgstr "julkaisua"
+
+msgid "¿Qué estás pensando?"
+msgstr "Mitä mietit?"
+
+msgid "Seguir"
+msgstr "Seuraa"
+
+msgid "Dejar de seguir"
+msgstr "Lopeta seuraaminen"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Ei yhteyttä — %1 toiminto(a) odottaa"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Ei yhteyttä — näytetään tallennettu sisältö"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synkronoidaan %1 toiminto(a)…"
+
+msgid "Añadir imagen"
+msgstr "Lisää kuva"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Lisää toinen kuva (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Valitse kuva"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Enintään %1 kuvaa julkaisua kohden"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Kuvavalitsinta ei voitu avata."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Lähetetään kuvaa %1/%2…"
+
+msgid "Traducir"
+msgstr "Käännä"
+
+msgid "Traduciendo…"
+msgstr "Käännetään…"
+
+msgid "Ver original"
+msgstr "Näytä alkuperäinen"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Käännetty palvelulla %1 (alkuperäinen: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Käännetty (alkuperäinen: %1)"
+
+msgid "Alguien"
+msgstr "Joku"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Tapahtui odottamaton virhe. Yritä uudelleen."
+
+msgid "Abrir en el navegador"
+msgstr "Avaa selaimessa"
+
+msgid "Anclado"
+msgstr "Kiinnitetty"
+
+msgid "Anclar en el perfil"
+msgstr "Kiinnitä profiiliin"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Muuta, kuka voi lainata sinua"
+
+msgid "Cancelar"
+msgstr "Peruuta"
+
+msgid "Compartir"
+msgstr "Jaa"
+
+msgid "Copiar vínculo"
+msgstr "Kopioi linkki"
+
+msgid "Cualquiera"
+msgstr "Kuka tahansa"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Poista keskustelun mykistys"
+
+msgid "Desanclar del perfil"
+msgstr "Irrota profiilista"
+
+msgid "Editar"
+msgstr "Muokkaa"
+
+msgid "Editar toot"
+msgstr "Muokkaa julkaisua"
+
+msgid "Eliminar"
+msgstr "Poista"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Tätä ei voi kumota."
+
+msgid "Guardar"
+msgstr "Tallenna"
+
+msgid "Guardar marcador"
+msgstr "Lisää kirjanmerkki"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Julkaisun kuvat säilytetään."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Jakovalikkoa ei voitu avata."
+
+msgid "Quitar marcador"
+msgstr "Poista kirjanmerkki"
+
+msgid "Silenciar conversación"
+msgstr "Mykistä keskustelu"
+
+msgid "Solo seguidores"
+msgstr "Vain seuraajat"
+
+msgid "Solo yo"
+msgstr "Vain minä"
+
+msgid "Toot eliminado"
+msgstr "Julkaisu poistettu"
+
+msgid "Vínculo copiado"
+msgstr "Linkki kopioitu"
+
+msgid "¿Eliminar este toot?"
+msgstr "Poistetaanko tämä julkaisu?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kuka voi lainata tätä julkaisua?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Tarvitset tähän internetyhteyden."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Tätä julkaisua ei enää ole tai se ei ole sinun."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Palvelimesi ei salli muuttaa, kuka voi lainata tätä julkaisua."
+
+msgid "Visibilidad"
+msgstr "Näkyvyys"
+
+msgid "Pública"
+msgstr "Julkinen"
+
+msgid "No listada"
+msgstr "Listaamaton"
+
+msgid "Mención privada"
+msgstr "Yksityinen maininta"
+
+msgid "Quién puede citar"
+msgstr "Kuka voi lainata"
+
+msgid "Citas: %1"
+msgstr "Lainaukset: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Sisältövaroitus"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Kirjoita varoitus tähän"
+
+msgid "Descripción de la imagen"
+msgstr "Kuvan kuvaus"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Kuvaile kuva niille, jotka eivät näe sitä."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Palvelimen käännöspalvelu ei ole käytettävissä."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Palvelimella kesti liian kauan käsitellä kuvaa."
+
+msgid "El toot no puede estar vacío."
+msgstr "Julkaisu ei voi olla tyhjä."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Tätä julkaisua ei voi kääntää (vain julkiset julkaisut)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Kuva on yli 16 Mt, eikä palvelin hyväksy sitä."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Tarvitset internetyhteyden kirjautuaksesi."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Tarvitset internetyhteyden kuvien lähettämiseen."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Tarvitset internetyhteyden kääntämiseen."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Tiliäsi ei tunneta."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Suhdetta kyseiseen tiliin ei löytynyt."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Valittua kuvaa ei voitu lukea."

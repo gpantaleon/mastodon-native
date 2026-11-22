@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: id\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 membagikan kiriman Anda"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 berinteraksi dengan Anda"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 memfavoritkan kiriman Anda"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 mulai mengikuti Anda"
+
+msgid "%1 te mencionó"
+msgstr "%1 menyebut Anda"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Cari orang, tagar, kiriman…"
+
+msgid "Cargando…"
+msgstr "Memuat…"
+
+msgid "Cerrar sesión"
+msgstr "Keluar"
+
+msgid "Continuar"
+msgstr "Lanjutkan"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Tulis server Mastodon Anda untuk masuk."
+
+msgid "Explorar"
+msgstr "Jelajahi"
+
+msgid "Hashtags"
+msgstr "Tagar"
+
+msgid "Imagen"
+msgstr "Gambar"
+
+msgid "Iniciar sesión"
+msgstr "Masuk"
+
+msgid "Inicio"
+msgstr "Beranda"
+
+msgid "No hay toots que mostrar."
+msgstr "Tidak ada kiriman untuk ditampilkan."
+
+msgid "No tienes notificaciones."
+msgstr "Anda tidak punya notifikasi."
+
+msgid "Notificaciones"
+msgstr "Notifikasi"
+
+msgid "Nuevo toot"
+msgstr "Kiriman baru"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Orang"
+
+msgid "Publicar"
+msgstr "Kirim"
+
+msgid "Responder"
+msgstr "Balas"
+
+msgid "Sin resultados."
+msgstr "Tidak ada hasil."
+
+msgid "Toots"
+msgstr "Kiriman"
+
+msgid "Una encuesta terminó"
+msgstr "Sebuah jajak pendapat telah berakhir"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "baru saja"
+
+msgid "caracteres restantes"
+msgstr "karakter tersisa"
+
+msgid "hace %1 d"
+msgstr "%1 hari lalu"
+
+msgid "hace %1 h"
+msgstr "%1 jam lalu"
+
+msgid "hace %1 min"
+msgstr "%1 mnt lalu"
+
+msgid "seguidores"
+msgstr "pengikut"
+
+msgid "siguiendo"
+msgstr "mengikuti"
+
+msgid "toots"
+msgstr "kiriman"
+
+msgid "¿Qué estás pensando?"
+msgstr "Apa yang Anda pikirkan?"
+
+msgid "Seguir"
+msgstr "Ikuti"
+
+msgid "Dejar de seguir"
+msgstr "Berhenti mengikuti"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Luring — %1 tindakan tertunda"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Luring — menampilkan konten tersimpan"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Menyinkronkan %1 tindakan…"
+
+msgid "Añadir imagen"
+msgstr "Tambah gambar"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Tambah gambar lain (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Pilih gambar"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maksimal %1 gambar per kiriman"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Tidak dapat membuka pemilih gambar."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Mengunggah gambar %1 dari %2…"
+
+msgid "Traducir"
+msgstr "Terjemahkan"
+
+msgid "Traduciendo…"
+msgstr "Menerjemahkan…"
+
+msgid "Ver original"
+msgstr "Lihat asli"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Diterjemahkan dengan %1 (asli: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Diterjemahkan (asli: %1)"
+
+msgid "Alguien"
+msgstr "Seseorang"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Terjadi kesalahan tak terduga. Coba lagi."
+
+msgid "Abrir en el navegador"
+msgstr "Buka di peramban"
+
+msgid "Anclado"
+msgstr "Disematkan"
+
+msgid "Anclar en el perfil"
+msgstr "Sematkan di profil"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Ubah siapa yang dapat mengutip Anda"
+
+msgid "Cancelar"
+msgstr "Batal"
+
+msgid "Compartir"
+msgstr "Bagikan"
+
+msgid "Copiar vínculo"
+msgstr "Salin tautan"
+
+msgid "Cualquiera"
+msgstr "Siapa saja"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Bunyikan percakapan"
+
+msgid "Desanclar del perfil"
+msgstr "Lepas sematan dari profil"
+
+msgid "Editar"
+msgstr "Edit"
+
+msgid "Editar toot"
+msgstr "Edit kiriman"
+
+msgid "Eliminar"
+msgstr "Hapus"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Tindakan ini tidak dapat dibatalkan."
+
+msgid "Guardar"
+msgstr "Simpan"
+
+msgid "Guardar marcador"
+msgstr "Tambah markah"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Gambar dalam kiriman tetap disimpan."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Tidak dapat membuka menu bagikan."
+
+msgid "Quitar marcador"
+msgstr "Hapus markah"
+
+msgid "Silenciar conversación"
+msgstr "Bisukan percakapan"
+
+msgid "Solo seguidores"
+msgstr "Hanya pengikut"
+
+msgid "Solo yo"
+msgstr "Hanya saya"
+
+msgid "Toot eliminado"
+msgstr "Kiriman dihapus"
+
+msgid "Vínculo copiado"
+msgstr "Tautan disalin"
+
+msgid "¿Eliminar este toot?"
+msgstr "Hapus kiriman ini?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Siapa yang dapat mengutip kiriman ini?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Anda memerlukan koneksi internet untuk melakukan ini."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Kiriman ini sudah tidak ada atau bukan milik Anda."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Server Anda tidak mengizinkan mengubah siapa yang dapat mengutip kiriman ini."
+
+msgid "Visibilidad"
+msgstr "Visibilitas"
+
+msgid "Pública"
+msgstr "Publik"
+
+msgid "No listada"
+msgstr "Tidak terdaftar"
+
+msgid "Mención privada"
+msgstr "Sebutan pribadi"
+
+msgid "Quién puede citar"
+msgstr "Siapa yang dapat mengutip"
+
+msgid "Citas: %1"
+msgstr "Kutipan: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Peringatan konten"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Tulis peringatan di sini"
+
+msgid "Descripción de la imagen"
+msgstr "Deskripsi gambar"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Jelaskan gambar untuk orang yang tidak dapat melihatnya."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Layanan terjemahan server tidak tersedia."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Server terlalu lama memproses gambar."
+
+msgid "El toot no puede estar vacío."
+msgstr "Kiriman tidak boleh kosong."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Kiriman ini tidak dapat diterjemahkan (hanya kiriman publik)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Gambar lebih dari 16 MB dan server tidak menerimanya."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Anda memerlukan koneksi internet untuk masuk."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Anda memerlukan koneksi internet untuk mengunggah gambar."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Anda memerlukan koneksi internet untuk menerjemahkan."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Akun pengguna tidak dikenal."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Hubungan dengan akun itu tidak ditemukan."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Gambar yang dipilih tidak dapat dibaca."

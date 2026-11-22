@@ -12,6 +12,8 @@ Page {
 
     property int currentTab: 0     // 0=Inicio, 1=Notificaciones, 2=Perfil
     property int notificationBadge: 0
+    // Main.qml lo usa para colocar los avisos encima de la barra inferior
+    readonly property real bottomInset: navBar.height
 
     // --- Contenedor de las secciones --------------------------------------
     // Usamos un Loader por sección y las mantenemos vivas con visible/active

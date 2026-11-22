@@ -9,7 +9,7 @@
             "desktop": "mastodon.desktop"
         }
     },
-    "version": "1.5.4",
+    "version": "1.8.0",
     "maintainer": "Genaro Pantaleon <gplalod@gmail.com>",
     "framework": "ubuntu-sdk-20.04"
 }

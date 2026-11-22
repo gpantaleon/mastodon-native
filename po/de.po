@@ -128,3 +128,192 @@ msgstr "Offline — gespeicherte Inhalte werden angezeigt"
 
 msgid "Sincronizando %1 acción(es)…"
 msgstr "%1 Aktion(en) werden synchronisiert…"
+
+msgid "Añadir imagen"
+msgstr "Bild hinzufügen"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Weiteres Bild hinzufügen (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Bild auswählen"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maximal %1 Bilder pro Beitrag"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Die Bildauswahl konnte nicht geöffnet werden."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Bild %1 von %2 wird hochgeladen…"
+
+msgid "Traducir"
+msgstr "Übersetzen"
+
+msgid "Traduciendo…"
+msgstr "Wird übersetzt…"
+
+msgid "Ver original"
+msgstr "Original anzeigen"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Übersetzt mit %1 (Original: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Übersetzt (Original: %1)"
+
+msgid "Alguien"
+msgstr "Jemand"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
+
+msgid "Abrir en el navegador"
+msgstr "Im Browser öffnen"
+
+msgid "Anclado"
+msgstr "Angeheftet"
+
+msgid "Anclar en el perfil"
+msgstr "Im Profil anheften"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Ändern, wer dich zitieren darf"
+
+msgid "Cancelar"
+msgstr "Abbrechen"
+
+msgid "Compartir"
+msgstr "Teilen"
+
+msgid "Copiar vínculo"
+msgstr "Link kopieren"
+
+msgid "Cualquiera"
+msgstr "Alle"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Unterhaltung nicht mehr stummschalten"
+
+msgid "Desanclar del perfil"
+msgstr "Vom Profil lösen"
+
+msgid "Editar"
+msgstr "Bearbeiten"
+
+msgid "Editar toot"
+msgstr "Beitrag bearbeiten"
+
+msgid "Eliminar"
+msgstr "Löschen"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Das kann nicht rückgängig gemacht werden."
+
+msgid "Guardar"
+msgstr "Speichern"
+
+msgid "Guardar marcador"
+msgstr "Lesezeichen setzen"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Die Bilder des Beitrags bleiben erhalten."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Das Teilen-Menü konnte nicht geöffnet werden."
+
+msgid "Quitar marcador"
+msgstr "Lesezeichen entfernen"
+
+msgid "Silenciar conversación"
+msgstr "Unterhaltung stummschalten"
+
+msgid "Solo seguidores"
+msgstr "Nur Follower"
+
+msgid "Solo yo"
+msgstr "Nur ich"
+
+msgid "Toot eliminado"
+msgstr "Beitrag gelöscht"
+
+msgid "Vínculo copiado"
+msgstr "Link kopiert"
+
+msgid "¿Eliminar este toot?"
+msgstr "Diesen Beitrag löschen?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Wer darf diesen Beitrag zitieren?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Dafür brauchst du eine Internetverbindung."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Dieser Beitrag existiert nicht mehr oder gehört dir nicht."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Dein Server erlaubt nicht, zu ändern, wer diesen Beitrag zitieren darf."
+
+msgid "Visibilidad"
+msgstr "Sichtbarkeit"
+
+msgid "Pública"
+msgstr "Öffentlich"
+
+msgid "No listada"
+msgstr "Nicht gelistet"
+
+msgid "Mención privada"
+msgstr "Private Erwähnung"
+
+msgid "Quién puede citar"
+msgstr "Wer darf zitieren"
+
+msgid "Citas: %1"
+msgstr "Zitate: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Inhaltswarnung"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Schreib deine Warnung hier"
+
+msgid "Descripción de la imagen"
+msgstr "Bildbeschreibung"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Beschreibe das Bild für Menschen, die es nicht sehen können."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Der Übersetzungsdienst des Servers ist nicht verfügbar."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Der Server hat zu lange gebraucht, um das Bild zu verarbeiten."
+
+msgid "El toot no puede estar vacío."
+msgstr "Der Beitrag darf nicht leer sein."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Dieser Beitrag kann nicht übersetzt werden (nur öffentliche Beiträge)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Das Bild ist größer als 16 MB und wird vom Server nicht akzeptiert."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Zum Anmelden brauchst du eine Internetverbindung."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Zum Hochladen von Bildern brauchst du eine Internetverbindung."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Zum Übersetzen brauchst du eine Internetverbindung."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Dein Konto ist unbekannt."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Die Beziehung zu diesem Konto wurde nicht gefunden."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Das ausgewählte Bild konnte nicht gelesen werden."

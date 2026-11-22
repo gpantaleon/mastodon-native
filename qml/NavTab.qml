@@ -19,6 +19,7 @@ AbstractButton {
 
     Column {
         anchors.centerIn: parent
+        width: parent.width
         spacing: units.gu(0.5)
 
         Item {
@@ -78,7 +79,10 @@ AbstractButton {
         }
 
         Label {
+            width: parent.width - units.gu(1)
             anchors.horizontalCenter: parent.horizontalCenter
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
             text: navTab.label
             textSize: Label.XSmall
             color: navTab.selected

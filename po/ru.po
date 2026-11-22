@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 продвинул(а) ваш пост"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 взаимодействовал(а) с вами"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 добавил(а) ваш пост в избранное"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 подписался(-ась) на вас"
+
+msgid "%1 te mencionó"
+msgstr "%1 упомянул(а) вас"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Поиск людей, хештегов, постов…"
+
+msgid "Cargando…"
+msgstr "Загрузка…"
+
+msgid "Cerrar sesión"
+msgstr "Выйти"
+
+msgid "Continuar"
+msgstr "Продолжить"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Введите свой сервер Mastodon, чтобы войти."
+
+msgid "Explorar"
+msgstr "Обзор"
+
+msgid "Hashtags"
+msgstr "Хештеги"
+
+msgid "Imagen"
+msgstr "Изображение"
+
+msgid "Iniciar sesión"
+msgstr "Войти"
+
+msgid "Inicio"
+msgstr "Главная"
+
+msgid "No hay toots que mostrar."
+msgstr "Нет постов для показа."
+
+msgid "No tienes notificaciones."
+msgstr "У вас нет уведомлений."
+
+msgid "Notificaciones"
+msgstr "Уведомления"
+
+msgid "Nuevo toot"
+msgstr "Новый пост"
+
+msgid "Perfil"
+msgstr "Профиль"
+
+msgid "Personas"
+msgstr "Люди"
+
+msgid "Publicar"
+msgstr "Опубликовать"
+
+msgid "Responder"
+msgstr "Ответить"
+
+msgid "Sin resultados."
+msgstr "Ничего не найдено."
+
+msgid "Toots"
+msgstr "Посты"
+
+msgid "Una encuesta terminó"
+msgstr "Опрос завершён"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "ahora"
+msgstr "сейчас"
+
+msgid "caracteres restantes"
+msgstr "символов осталось"
+
+msgid "hace %1 d"
+msgstr "%1 д назад"
+
+msgid "hace %1 h"
+msgstr "%1 ч назад"
+
+msgid "hace %1 min"
+msgstr "%1 мин назад"
+
+msgid "seguidores"
+msgstr "подписчиков"
+
+msgid "siguiendo"
+msgstr "подписок"
+
+msgid "toots"
+msgstr "постов"
+
+msgid "¿Qué estás pensando?"
+msgstr "О чём вы думаете?"
+
+msgid "Seguir"
+msgstr "Подписаться"
+
+msgid "Dejar de seguir"
+msgstr "Отписаться"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Нет подключения — ожидающих действий: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Нет подключения — показано сохранённое содержимое"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Синхронизация действий: %1…"
+
+msgid "Añadir imagen"
+msgstr "Добавить изображение"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Добавить ещё изображение (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Выбрать изображение"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Не более %1 изображений в посте"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Не удалось открыть выбор изображений."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Загрузка изображения %1 из %2…"
+
+msgid "Traducir"
+msgstr "Перевести"
+
+msgid "Traduciendo…"
+msgstr "Перевод…"
+
+msgid "Ver original"
+msgstr "Показать оригинал"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Переведено с помощью %1 (оригинал: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Переведено (оригинал: %1)"
+
+msgid "Alguien"
+msgstr "Кто-то"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Произошла непредвиденная ошибка. Попробуйте ещё раз."
+
+msgid "Abrir en el navegador"
+msgstr "Открыть в браузере"
+
+msgid "Anclado"
+msgstr "Закреплено"
+
+msgid "Anclar en el perfil"
+msgstr "Закрепить в профиле"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Изменить, кто может вас цитировать"
+
+msgid "Cancelar"
+msgstr "Отмена"
+
+msgid "Compartir"
+msgstr "Поделиться"
+
+msgid "Copiar vínculo"
+msgstr "Копировать ссылку"
+
+msgid "Cualquiera"
+msgstr "Все"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Включить уведомления беседы"
+
+msgid "Desanclar del perfil"
+msgstr "Открепить из профиля"
+
+msgid "Editar"
+msgstr "Изменить"
+
+msgid "Editar toot"
+msgstr "Изменить пост"
+
+msgid "Eliminar"
+msgstr "Удалить"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Это действие нельзя отменить."
+
+msgid "Guardar"
+msgstr "Сохранить"
+
+msgid "Guardar marcador"
+msgstr "Добавить в закладки"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Изображения поста сохранятся."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Не удалось открыть меню «Поделиться»."
+
+msgid "Quitar marcador"
+msgstr "Убрать из закладок"
+
+msgid "Silenciar conversación"
+msgstr "Заглушить беседу"
+
+msgid "Solo seguidores"
+msgstr "Только подписчики"
+
+msgid "Solo yo"
+msgstr "Только я"
+
+msgid "Toot eliminado"
+msgstr "Пост удалён"
+
+msgid "Vínculo copiado"
+msgstr "Ссылка скопирована"
+
+msgid "¿Eliminar este toot?"
+msgstr "Удалить этот пост?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Кто может цитировать этот пост?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Для этого нужно подключение к интернету."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Этот пост больше не существует или он не ваш."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Ваш сервер не позволяет изменить, кто может цитировать этот пост."
+
+msgid "Visibilidad"
+msgstr "Видимость"
+
+msgid "Pública"
+msgstr "Публичный"
+
+msgid "No listada"
+msgstr "Не в ленте"
+
+msgid "Mención privada"
+msgstr "Личное упоминание"
+
+msgid "Quién puede citar"
+msgstr "Кто может цитировать"
+
+msgid "Citas: %1"
+msgstr "Цитаты: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Предупреждение о содержании"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Напишите предупреждение здесь"
+
+msgid "Descripción de la imagen"
+msgstr "Описание изображения"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Опишите изображение для тех, кто не может его видеть."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Сервис перевода на сервере недоступен."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Сервер слишком долго обрабатывал изображение."
+
+msgid "El toot no puede estar vacío."
+msgstr "Пост не может быть пустым."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Этот пост нельзя перевести (только публичные посты)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Изображение больше 16 МБ, сервер его не примет."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Для входа нужно подключение к интернету."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Для загрузки изображений нужно подключение к интернету."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Для перевода нужно подключение к интернету."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Аккаунт пользователя неизвестен."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Связь с этим аккаунтом не найдена."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Не удалось прочитать выбранное изображение."

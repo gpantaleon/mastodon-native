@@ -128,3 +128,192 @@ msgstr "Hors ligne — contenu enregistré affiché"
 
 msgid "Sincronizando %1 acción(es)…"
 msgstr "Synchronisation de %1 action(s)…"
+
+msgid "Añadir imagen"
+msgstr "Ajouter une image"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Ajouter une autre image (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Choisir une image"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "%1 images maximum par pouet"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Impossible d'ouvrir le sélecteur d'images."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Envoi de l'image %1 sur %2…"
+
+msgid "Traducir"
+msgstr "Traduire"
+
+msgid "Traduciendo…"
+msgstr "Traduction…"
+
+msgid "Ver original"
+msgstr "Voir l'original"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Traduit avec %1 (original : %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Traduit (original : %1)"
+
+msgid "Alguien"
+msgstr "Quelqu'un"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Une erreur inattendue s'est produite. Veuillez réessayer."
+
+msgid "Abrir en el navegador"
+msgstr "Ouvrir dans le navigateur"
+
+msgid "Anclado"
+msgstr "Épinglé"
+
+msgid "Anclar en el perfil"
+msgstr "Épingler sur le profil"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Modifier qui peut vous citer"
+
+msgid "Cancelar"
+msgstr "Annuler"
+
+msgid "Compartir"
+msgstr "Partager"
+
+msgid "Copiar vínculo"
+msgstr "Copier le lien"
+
+msgid "Cualquiera"
+msgstr "Tout le monde"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Réactiver la conversation"
+
+msgid "Desanclar del perfil"
+msgstr "Désépingler du profil"
+
+msgid "Editar"
+msgstr "Modifier"
+
+msgid "Editar toot"
+msgstr "Modifier le pouet"
+
+msgid "Eliminar"
+msgstr "Supprimer"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Cette action est irréversible."
+
+msgid "Guardar"
+msgstr "Enregistrer"
+
+msgid "Guardar marcador"
+msgstr "Ajouter aux signets"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Les images du pouet sont conservées."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Impossible d'ouvrir le menu de partage."
+
+msgid "Quitar marcador"
+msgstr "Retirer des signets"
+
+msgid "Silenciar conversación"
+msgstr "Masquer la conversation"
+
+msgid "Solo seguidores"
+msgstr "Abonné·e·s uniquement"
+
+msgid "Solo yo"
+msgstr "Moi uniquement"
+
+msgid "Toot eliminado"
+msgstr "Pouet supprimé"
+
+msgid "Vínculo copiado"
+msgstr "Lien copié"
+
+msgid "¿Eliminar este toot?"
+msgstr "Supprimer ce pouet ?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Qui peut citer ce pouet ?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Une connexion Internet est nécessaire."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Ce pouet n'existe plus ou ne vous appartient pas."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Votre serveur ne permet pas de modifier qui peut citer ce pouet."
+
+msgid "Visibilidad"
+msgstr "Visibilité"
+
+msgid "Pública"
+msgstr "Public"
+
+msgid "No listada"
+msgstr "Non listé"
+
+msgid "Mención privada"
+msgstr "Mention privée"
+
+msgid "Quién puede citar"
+msgstr "Qui peut citer"
+
+msgid "Citas: %1"
+msgstr "Citations : %1"
+
+msgid "Advertencia de contenido"
+msgstr "Avertissement de contenu"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Écrivez votre avertissement ici"
+
+msgid "Descripción de la imagen"
+msgstr "Description de l'image"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Décrivez l'image pour les personnes qui ne peuvent pas la voir."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Le service de traduction du serveur n'est pas disponible."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Le serveur a mis trop de temps à traiter l'image."
+
+msgid "El toot no puede estar vacío."
+msgstr "Le pouet ne peut pas être vide."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Ce pouet ne peut pas être traduit (pouets publics uniquement)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "L'image dépasse 16 Mo et le serveur ne l'accepte pas."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Une connexion Internet est nécessaire pour vous connecter."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Une connexion Internet est nécessaire pour envoyer des images."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Une connexion Internet est nécessaire pour traduire."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Votre compte est inconnu."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "La relation avec ce compte est introuvable."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Impossible de lire l'image sélectionnée."

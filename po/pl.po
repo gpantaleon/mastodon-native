@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 podbił(a) Twój wpis"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 wchodzi z Tobą w interakcję"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 dodał(a) Twój wpis do ulubionych"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 zaczyna Cię obserwować"
+
+msgid "%1 te mencionó"
+msgstr "%1 wspomniał(a) o Tobie"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Szukaj osób, hashtagów, wpisów…"
+
+msgid "Cargando…"
+msgstr "Ładowanie…"
+
+msgid "Cerrar sesión"
+msgstr "Wyloguj się"
+
+msgid "Continuar"
+msgstr "Dalej"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Wpisz swój serwer Mastodon, aby się zalogować."
+
+msgid "Explorar"
+msgstr "Odkrywaj"
+
+msgid "Hashtags"
+msgstr "Hashtagi"
+
+msgid "Imagen"
+msgstr "Obraz"
+
+msgid "Iniciar sesión"
+msgstr "Zaloguj się"
+
+msgid "Inicio"
+msgstr "Strona główna"
+
+msgid "No hay toots que mostrar."
+msgstr "Brak wpisów do wyświetlenia."
+
+msgid "No tienes notificaciones."
+msgstr "Nie masz powiadomień."
+
+msgid "Notificaciones"
+msgstr "Powiadomienia"
+
+msgid "Nuevo toot"
+msgstr "Nowy wpis"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Osoby"
+
+msgid "Publicar"
+msgstr "Opublikuj"
+
+msgid "Responder"
+msgstr "Odpowiedz"
+
+msgid "Sin resultados."
+msgstr "Brak wyników."
+
+msgid "Toots"
+msgstr "Wpisy"
+
+msgid "Una encuesta terminó"
+msgstr "Ankieta została zakończona"
+
+msgid "Video"
+msgstr "Wideo"
+
+msgid "ahora"
+msgstr "teraz"
+
+msgid "caracteres restantes"
+msgstr "pozostało znaków"
+
+msgid "hace %1 d"
+msgstr "%1 d temu"
+
+msgid "hace %1 h"
+msgstr "%1 godz. temu"
+
+msgid "hace %1 min"
+msgstr "%1 min temu"
+
+msgid "seguidores"
+msgstr "obserwujących"
+
+msgid "siguiendo"
+msgstr "obserwowanych"
+
+msgid "toots"
+msgstr "wpisów"
+
+msgid "¿Qué estás pensando?"
+msgstr "O czym myślisz?"
+
+msgid "Seguir"
+msgstr "Obserwuj"
+
+msgid "Dejar de seguir"
+msgstr "Przestań obserwować"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Offline — oczekujące działania: %1"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Offline — wyświetlanie zapisanej zawartości"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synchronizowanie działań: %1…"
+
+msgid "Añadir imagen"
+msgstr "Dodaj obraz"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Dodaj kolejny obraz (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Wybierz obraz"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maksymalnie %1 obrazy na wpis"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Nie udało się otworzyć wyboru obrazów."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Wysyłanie obrazu %1 z %2…"
+
+msgid "Traducir"
+msgstr "Przetłumacz"
+
+msgid "Traduciendo…"
+msgstr "Tłumaczenie…"
+
+msgid "Ver original"
+msgstr "Pokaż oryginał"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Przetłumaczono przez %1 (oryginał: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Przetłumaczono (oryginał: %1)"
+
+msgid "Alguien"
+msgstr "Ktoś"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Wystąpił nieoczekiwany błąd. Spróbuj ponownie."
+
+msgid "Abrir en el navegador"
+msgstr "Otwórz w przeglądarce"
+
+msgid "Anclado"
+msgstr "Przypięty"
+
+msgid "Anclar en el perfil"
+msgstr "Przypnij do profilu"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Zmień, kto może Cię cytować"
+
+msgid "Cancelar"
+msgstr "Anuluj"
+
+msgid "Compartir"
+msgstr "Udostępnij"
+
+msgid "Copiar vínculo"
+msgstr "Kopiuj link"
+
+msgid "Cualquiera"
+msgstr "Każdy"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Wyłącz wyciszenie rozmowy"
+
+msgid "Desanclar del perfil"
+msgstr "Odepnij od profilu"
+
+msgid "Editar"
+msgstr "Edytuj"
+
+msgid "Editar toot"
+msgstr "Edytuj wpis"
+
+msgid "Eliminar"
+msgstr "Usuń"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Tej operacji nie można cofnąć."
+
+msgid "Guardar"
+msgstr "Zapisz"
+
+msgid "Guardar marcador"
+msgstr "Dodaj zakładkę"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Obrazy we wpisie zostaną zachowane."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Nie udało się otworzyć menu udostępniania."
+
+msgid "Quitar marcador"
+msgstr "Usuń zakładkę"
+
+msgid "Silenciar conversación"
+msgstr "Wycisz rozmowę"
+
+msgid "Solo seguidores"
+msgstr "Tylko obserwujący"
+
+msgid "Solo yo"
+msgstr "Tylko ja"
+
+msgid "Toot eliminado"
+msgstr "Wpis usunięty"
+
+msgid "Vínculo copiado"
+msgstr "Link skopiowany"
+
+msgid "¿Eliminar este toot?"
+msgstr "Usunąć ten wpis?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Kto może cytować ten wpis?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Do tego potrzebujesz połączenia z internetem."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Ten wpis już nie istnieje lub nie należy do Ciebie."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Twój serwer nie pozwala zmienić, kto może cytować ten wpis."
+
+msgid "Visibilidad"
+msgstr "Widoczność"
+
+msgid "Pública"
+msgstr "Publiczny"
+
+msgid "No listada"
+msgstr "Niewidoczny"
+
+msgid "Mención privada"
+msgstr "Prywatna wzmianka"
+
+msgid "Quién puede citar"
+msgstr "Kto może cytować"
+
+msgid "Citas: %1"
+msgstr "Cytaty: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Ostrzeżenie o treści"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Wpisz tutaj ostrzeżenie"
+
+msgid "Descripción de la imagen"
+msgstr "Opis obrazu"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Opisz obraz dla osób, które go nie widzą."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Usługa tłumaczeń serwera jest niedostępna."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Serwer zbyt długo przetwarzał obraz."
+
+msgid "El toot no puede estar vacío."
+msgstr "Wpis nie może być pusty."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Tego wpisu nie można przetłumaczyć (tylko wpisy publiczne)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Obraz ma ponad 16 MB i serwer go nie przyjmie."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Do zalogowania potrzebujesz połączenia z internetem."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Do wysyłania obrazów potrzebujesz połączenia z internetem."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Do tłumaczenia potrzebujesz połączenia z internetem."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Konto użytkownika jest nieznane."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Nie znaleziono relacji z tym kontem."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Nie udało się odczytać wybranego obrazu."

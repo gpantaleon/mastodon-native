@@ -1,0 +1,319 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: nb_NO\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 impulsó tu toot"
+msgstr "%1 fremhevet innlegget ditt"
+
+msgid "%1 interactuó contigo"
+msgstr "%1 samhandlet med deg"
+
+msgid "%1 marcó tu toot como favorito"
+msgstr "%1 favorittmerket innlegget ditt"
+
+msgid "%1 te empezó a seguir"
+msgstr "%1 begynte å følge deg"
+
+msgid "%1 te mencionó"
+msgstr "%1 nevnte deg"
+
+msgid "Buscar personas, hashtags, toots…"
+msgstr "Søk etter personer, emneknagger, innlegg…"
+
+msgid "Cargando…"
+msgstr "Laster inn…"
+
+msgid "Cerrar sesión"
+msgstr "Logg ut"
+
+msgid "Continuar"
+msgstr "Fortsett"
+
+msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgstr "Skriv inn Mastodon-serveren din for å logge inn."
+
+msgid "Explorar"
+msgstr "Utforsk"
+
+msgid "Hashtags"
+msgstr "Emneknagger"
+
+msgid "Imagen"
+msgstr "Bilde"
+
+msgid "Iniciar sesión"
+msgstr "Logg inn"
+
+msgid "Inicio"
+msgstr "Hjem"
+
+msgid "No hay toots que mostrar."
+msgstr "Ingen innlegg å vise."
+
+msgid "No tienes notificaciones."
+msgstr "Du har ingen varsler."
+
+msgid "Notificaciones"
+msgstr "Varsler"
+
+msgid "Nuevo toot"
+msgstr "Nytt innlegg"
+
+msgid "Perfil"
+msgstr "Profil"
+
+msgid "Personas"
+msgstr "Personer"
+
+msgid "Publicar"
+msgstr "Publiser"
+
+msgid "Responder"
+msgstr "Svar"
+
+msgid "Sin resultados."
+msgstr "Ingen resultater."
+
+msgid "Toots"
+msgstr "Innlegg"
+
+msgid "Una encuesta terminó"
+msgstr "En avstemning er avsluttet"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "ahora"
+msgstr "nå"
+
+msgid "caracteres restantes"
+msgstr "tegn igjen"
+
+msgid "hace %1 d"
+msgstr "for %1 d siden"
+
+msgid "hace %1 h"
+msgstr "for %1 t siden"
+
+msgid "hace %1 min"
+msgstr "for %1 min siden"
+
+msgid "seguidores"
+msgstr "følgere"
+
+msgid "siguiendo"
+msgstr "følger"
+
+msgid "toots"
+msgstr "innlegg"
+
+msgid "¿Qué estás pensando?"
+msgstr "Hva tenker du på?"
+
+msgid "Seguir"
+msgstr "Følg"
+
+msgid "Dejar de seguir"
+msgstr "Slutt å følge"
+
+msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgstr "Frakoblet — %1 handling(er) venter"
+
+msgid "Sin conexión — mostrando contenido guardado"
+msgstr "Frakoblet — viser lagret innhold"
+
+msgid "Sincronizando %1 acción(es)…"
+msgstr "Synkroniserer %1 handling(er)…"
+
+msgid "Añadir imagen"
+msgstr "Legg til bilde"
+
+msgid "Añadir otra imagen (%1/%2)"
+msgstr "Legg til et bilde til (%1/%2)"
+
+msgid "Elegir imagen"
+msgstr "Velg bilde"
+
+msgid "Máximo %1 imágenes por toot"
+msgstr "Maks %1 bilder per innlegg"
+
+msgid "No se pudo abrir el selector de imágenes."
+msgstr "Kunne ikke åpne bildevelgeren."
+
+msgid "Subiendo imagen %1 de %2…"
+msgstr "Laster opp bilde %1 av %2…"
+
+msgid "Traducir"
+msgstr "Oversett"
+
+msgid "Traduciendo…"
+msgstr "Oversetter…"
+
+msgid "Ver original"
+msgstr "Vis original"
+
+msgid "Traducido con %1 (original: %2)"
+msgstr "Oversatt med %1 (original: %2)"
+
+msgid "Traducido (original: %1)"
+msgstr "Oversatt (original: %1)"
+
+msgid "Alguien"
+msgstr "Noen"
+
+msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgstr "Det oppstod en uventet feil. Prøv igjen."
+
+msgid "Abrir en el navegador"
+msgstr "Åpne i nettleseren"
+
+msgid "Anclado"
+msgstr "Festet"
+
+msgid "Anclar en el perfil"
+msgstr "Fest til profilen"
+
+msgid "Cambiar quién puede citarte"
+msgstr "Endre hvem som kan sitere deg"
+
+msgid "Cancelar"
+msgstr "Avbryt"
+
+msgid "Compartir"
+msgstr "Del"
+
+msgid "Copiar vínculo"
+msgstr "Kopier lenke"
+
+msgid "Cualquiera"
+msgstr "Alle"
+
+msgid "Dejar de silenciar conversación"
+msgstr "Opphev demping av samtalen"
+
+msgid "Desanclar del perfil"
+msgstr "Løsne fra profilen"
+
+msgid "Editar"
+msgstr "Rediger"
+
+msgid "Editar toot"
+msgstr "Rediger innlegg"
+
+msgid "Eliminar"
+msgstr "Slett"
+
+msgid "Esta acción no se puede deshacer."
+msgstr "Dette kan ikke angres."
+
+msgid "Guardar"
+msgstr "Lagre"
+
+msgid "Guardar marcador"
+msgstr "Legg til bokmerke"
+
+msgid "Las imágenes del toot se conservan."
+msgstr "Bildene i innlegget beholdes."
+
+msgid "No se pudo abrir el menú para compartir."
+msgstr "Kunne ikke åpne delingsmenyen."
+
+msgid "Quitar marcador"
+msgstr "Fjern bokmerke"
+
+msgid "Silenciar conversación"
+msgstr "Demp samtalen"
+
+msgid "Solo seguidores"
+msgstr "Bare følgere"
+
+msgid "Solo yo"
+msgstr "Bare meg"
+
+msgid "Toot eliminado"
+msgstr "Innlegget er slettet"
+
+msgid "Vínculo copiado"
+msgstr "Lenken er kopiert"
+
+msgid "¿Eliminar este toot?"
+msgstr "Slette dette innlegget?"
+
+msgid "¿Quién puede citar este toot?"
+msgstr "Hvem kan sitere dette innlegget?"
+
+msgid "Necesitas conexión a internet para hacer esto."
+msgstr "Du trenger internettilkobling for å gjøre dette."
+
+msgid "Este toot ya no existe o no es tuyo."
+msgstr "Innlegget finnes ikke lenger eller er ikke ditt."
+
+msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgstr "Serveren din tillater ikke å endre hvem som kan sitere dette innlegget."
+
+msgid "Visibilidad"
+msgstr "Synlighet"
+
+msgid "Pública"
+msgstr "Offentlig"
+
+msgid "No listada"
+msgstr "Ulistet"
+
+msgid "Mención privada"
+msgstr "Privat omtale"
+
+msgid "Quién puede citar"
+msgstr "Hvem kan sitere"
+
+msgid "Citas: %1"
+msgstr "Sitater: %1"
+
+msgid "Advertencia de contenido"
+msgstr "Innholdsadvarsel"
+
+msgid "Escribe la advertencia aquí"
+msgstr "Skriv advarselen her"
+
+msgid "Descripción de la imagen"
+msgstr "Bildebeskrivelse"
+
+msgid "Describe la imagen para quien no puede verla."
+msgstr "Beskriv bildet for dem som ikke kan se det."
+
+msgid "El servicio de traducción del servidor no está disponible."
+msgstr "Serverens oversettelsestjeneste er ikke tilgjengelig."
+
+msgid "El servidor tardó demasiado en procesar la imagen."
+msgstr "Serveren brukte for lang tid på å behandle bildet."
+
+msgid "El toot no puede estar vacío."
+msgstr "Innlegget kan ikke være tomt."
+
+msgid "Este toot no se puede traducir (solo públicos)."
+msgstr "Dette innlegget kan ikke oversettes (bare offentlige innlegg)."
+
+msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgstr "Bildet er større enn 16 MB, og serveren godtar det ikke."
+
+msgid "Necesitas conexión a internet para iniciar sesión."
+msgstr "Du trenger internettilkobling for å logge inn."
+
+msgid "Necesitas conexión a internet para subir imágenes."
+msgstr "Du trenger internettilkobling for å laste opp bilder."
+
+msgid "Necesitas conexión a internet para traducir."
+msgstr "Du trenger internettilkobling for å oversette."
+
+msgid "No se conoce la cuenta del usuario."
+msgstr "Kontoen din er ukjent."
+
+msgid "No se encontró la relación con esa cuenta."
+msgstr "Fant ikke forholdet til den kontoen."
+
+msgid "No se pudo leer la imagen seleccionada."
+msgstr "Kunne ikke lese det valgte bildet."

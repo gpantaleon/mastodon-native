@@ -6,6 +6,7 @@
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
+import "TootFormat.js" as Fmt
 
 Item {
     id: searchView
@@ -136,6 +137,7 @@ Item {
                             spacing: units.gu(0.3)
                             Label {
                                 text: model.displayName
+                                textFormat: Text.StyledText
                                 font.weight: Font.DemiBold
                                 textSize: Label.Medium
                                 elide: Text.ElideRight
@@ -296,7 +298,8 @@ Item {
                 var a = accounts[i];
                 accountsModel.append({
                     "accountId": "" + a.id,
-                    "displayName": a.display_name || a.username,
+                    "displayName": Fmt.richName(a.display_name || a.username,
+                                                a.emojis, Math.round(units.gu(2.4))),
                     "username": "@" + a.acct,
                     "avatarUrl": a.avatar_static || a.avatar || ""
                 });
@@ -311,7 +314,8 @@ Item {
             for (var k = 0; k < statuses.length; k++) {
                 var s = statuses[k];
                 statusesModel.append({
-                    "author": (s.account.display_name || s.account.username)
+                    "author": Fmt.plainName(s.account.display_name || s.account.username,
+                                            s.account.emojis)
                               + " @" + s.account.acct,
                     "preview": stripHtml(s.content)
                 });
