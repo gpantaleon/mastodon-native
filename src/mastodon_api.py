@@ -83,9 +83,9 @@ def _request(method, url, data=None, headers=None, timeout=8,
             parsed = {"error": raw}
         return e.code, parsed
     except urllib.error.URLError as e:
-        return 0, {"error": "Error de red: %s" % str(e.reason)}
+        return 0, {"error": "Network error: %s" % str(e.reason)}
     except Exception as e:  # noqa: BLE001 - we want to catch everything for QML
-        return 0, {"error": "Error inesperado: %s" % str(e)}
+        return 0, {"error": "Unexpected error: %s" % str(e)}
 
 
 def register_app(instance):
@@ -107,7 +107,7 @@ def register_app(instance):
             "client_id": body["client_id"],
             "client_secret": body["client_secret"],
         }
-    return {"error": body.get("error", "No se pudo registrar la app (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't register the app (HTTP %s)" % status)}
 
 
 def build_authorize_url(instance, client_id):
@@ -146,7 +146,7 @@ def exchange_code_for_token(instance, client_id, client_secret, code):
     status, body = _request("POST", url, data=data)
     if status == 200 and "access_token" in body:
         return {"access_token": body["access_token"]}
-    return {"error": body.get("error", "No se pudo obtener el token (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't get the access token (HTTP %s)" % status)}
 
 
 def verify_credentials(instance, access_token):
@@ -160,7 +160,7 @@ def verify_credentials(instance, access_token):
     status, body = _request("GET", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "Token inválido (HTTP %s)" % status)}
+    return {"error": body.get("error", "Invalid token (HTTP %s)" % status)}
 
 
 def get_home_timeline(instance, access_token, limit=20, max_id=None):
@@ -179,8 +179,8 @@ def get_home_timeline(instance, access_token, limit=20, max_id=None):
     if status == 200 and isinstance(body, list):
         return body
     if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudo cargar el timeline (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Couldn't load the timeline (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 VISIBILITIES = ("public", "unlisted", "private", "direct")
@@ -219,7 +219,7 @@ def post_status(instance, access_token, text, visibility="public",
     status, body = _request("POST", url, data=data, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo publicar (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't publish (HTTP %s)" % status)}
 
 
 def favourite_status(instance, access_token, status_id):
@@ -254,7 +254,7 @@ def _status_action(instance, access_token, status_id, action):
     status, body = _request("POST", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "Acción '%s' falló (HTTP %s)" % (action, status))}
+    return {"error": body.get("error", "Action '%s' failed (HTTP %s)" % (action, status))}
 
 
 # --- Toot options menu ----------------------------------------------------
@@ -267,7 +267,7 @@ STATUS_MENU_ACTIONS = ("bookmark", "unbookmark", "pin", "unpin", "mute", "unmute
 def status_menu_action(instance, access_token, status_id, action):
     """Runs a toot menu action. Returns the status or {"error"}."""
     if action not in STATUS_MENU_ACTIONS:
-        return {"error": "Acción desconocida: %s" % action}
+        return {"error": "Unknown action: %s" % action}
     return _status_action(instance, access_token, status_id, action)
 
 
@@ -283,8 +283,8 @@ def delete_status(instance, access_token, status_id):
     if status == 200:
         return body
     if status == 404:
-        return {"error": "Este toot ya no existe o no es tuyo."}
-    return {"error": body.get("error", "No se pudo eliminar (HTTP %s)" % status)}
+        return {"error": "This post no longer exists or isn't yours."}
+    return {"error": body.get("error", "Couldn't delete (HTTP %s)" % status)}
 
 
 def get_status_source(instance, access_token, status_id):
@@ -298,7 +298,7 @@ def get_status_source(instance, access_token, status_id):
     status, body = _request("GET", url, headers=headers)
     if status == 200 and isinstance(body, dict):
         return body
-    return {"error": body.get("error", "No se pudo cargar el toot (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't load the toot (HTTP %s)" % status)}
 
 
 def edit_status(instance, access_token, status_id, text, media_ids=None,
@@ -318,7 +318,7 @@ def edit_status(instance, access_token, status_id, text, media_ids=None,
     status, body = _request("PUT", url, data=data, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo editar (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't edit (HTTP %s)" % status)}
 
 
 QUOTE_POLICIES = ("public", "followers", "nobody")
@@ -331,7 +331,7 @@ def set_quote_policy(instance, access_token, status_id, policy):
     policy: public | followers | nobody
     """
     if policy not in QUOTE_POLICIES:
-        return {"error": "Opción no válida: %s" % policy}
+        return {"error": "Unsupported option: %s" % policy}
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s/interaction_policy" % (instance, status_id)
     headers = {"Authorization": "Bearer %s" % access_token}
@@ -340,8 +340,8 @@ def set_quote_policy(instance, access_token, status_id, policy):
     if status == 200:
         return body
     if status == 404:
-        return {"error": "Tu servidor no permite cambiar quién puede citar este toot."}
-    return {"error": body.get("error", "No se pudo cambiar (HTTP %s)" % status)}
+        return {"error": "Your server doesn't allow changing who can quote this post."}
+    return {"error": body.get("error", "Couldn't change it (HTTP %s)" % status)}
 
 
 def get_notifications(instance, access_token, limit=20, max_id=None):
@@ -360,8 +360,8 @@ def get_notifications(instance, access_token, limit=20, max_id=None):
     if status == 200 and isinstance(body, list):
         return body
     if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudieron cargar las notificaciones (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Couldn't load notifications (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 def get_account_statuses(instance, access_token, account_id, limit=20, max_id=None):
@@ -380,8 +380,8 @@ def get_account_statuses(instance, access_token, account_id, limit=20, max_id=No
     if status == 200 and isinstance(body, list):
         return body
     if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudieron cargar los toots (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Couldn't load toots (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 def search(instance, access_token, query, search_type=None, limit=20,
@@ -406,8 +406,8 @@ def search(instance, access_token, query, search_type=None, limit=20,
     if status == 200 and isinstance(body, dict):
         return body
     if isinstance(body, dict):
-        return {"error": body.get("error", "La búsqueda falló (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Search failed (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 def get_account(instance, access_token, account_id):
@@ -421,7 +421,7 @@ def get_account(instance, access_token, account_id):
     status, body = _request("GET", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo cargar la cuenta (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't load the account (HTTP %s)" % status)}
 
 
 def get_hashtag_timeline(instance, access_token, hashtag, limit=20, max_id=None):
@@ -440,8 +440,8 @@ def get_hashtag_timeline(instance, access_token, hashtag, limit=20, max_id=None)
     if status == 200 and isinstance(body, list):
         return body
     if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudo cargar el hashtag (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Couldn't load the hashtag (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 def follow_account(instance, access_token, account_id):
@@ -454,7 +454,7 @@ def follow_account(instance, access_token, account_id):
     status, body = _request("POST", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo seguir la cuenta (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't follow the account (HTTP %s)" % status)}
 
 
 def unfollow_account(instance, access_token, account_id):
@@ -467,7 +467,7 @@ def unfollow_account(instance, access_token, account_id):
     status, body = _request("POST", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo dejar de seguir (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't unfollow (HTTP %s)" % status)}
 
 
 def get_relationship(instance, access_token, account_id):
@@ -483,10 +483,10 @@ def get_relationship(instance, access_token, account_id):
     if status == 200 and isinstance(body, list) and len(body) > 0:
         return body[0]
     if status == 200:
-        return {"error": "No se encontró la relación con esa cuenta."}
+        return {"error": "The relationship with that account wasn't found."}
     if isinstance(body, dict):
-        return {"error": body.get("error", "No se pudo consultar la relación (HTTP %s)" % status)}
-    return {"error": "Respuesta inesperada del servidor (HTTP %s)" % status}
+        return {"error": body.get("error", "Couldn't look up the relationship (HTTP %s)" % status)}
+    return {"error": "Unexpected server response (HTTP %s)" % status}
 
 
 def get_tag(instance, access_token, hashtag):
@@ -500,7 +500,7 @@ def get_tag(instance, access_token, hashtag):
     status, body = _request("GET", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo consultar el hashtag (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't look up the hashtag (HTTP %s)" % status)}
 
 
 def follow_tag(instance, access_token, hashtag):
@@ -514,7 +514,7 @@ def follow_tag(instance, access_token, hashtag):
     status, body = _request("POST", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo seguir el hashtag (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't follow the hashtag (HTTP %s)" % status)}
 
 
 def unfollow_tag(instance, access_token, hashtag):
@@ -528,7 +528,7 @@ def unfollow_tag(instance, access_token, hashtag):
     status, body = _request("POST", url, headers=headers)
     if status == 200:
         return body
-    return {"error": body.get("error", "No se pudo dejar de seguir el hashtag (HTTP %s)" % status)}
+    return {"error": body.get("error", "Couldn't unfollow the hashtag (HTTP %s)" % status)}
 
 
 def get_translation_support(instance, access_token):
@@ -564,12 +564,12 @@ def translate_status(instance, access_token, status_id, lang):
     # For known codes we give a clear message instead of the technical
     # text (in English) returned by the server.
     if status == 403:
-        return {"error": "Este toot no se puede traducir (solo públicos)."}
+        return {"error": "This post can't be translated (public posts only)."}
     if status in (422, 503):
-        return {"error": "El servicio de traducción del servidor no está disponible."}
+        return {"error": "The server's translation service isn't available."}
     if isinstance(body, dict) and body.get("error"):
         return {"error": body["error"]}
-    return {"error": "No se pudo traducir (HTTP %s)" % status}
+    return {"error": "Couldn't translate (HTTP %s)" % status}
 
 
 # We don't use the mimetypes module: it reads /etc/mime.types, which AppArmor
@@ -611,13 +611,13 @@ def upload_media(instance, access_token, path, description=""):
     try:
         size = os.path.getsize(path)
         if size > MAX_UPLOAD_BYTES:
-            return {"error": "La imagen supera los 16 MB y el servidor no la acepta."}
+            return {"error": "The image is larger than 16 MB and the server won't accept it."}
         with open(path, "rb") as f:
             payload = f.read()
     except OSError:
-        return {"error": "No se pudo leer la imagen seleccionada."}
+        return {"error": "The selected image couldn't be read."}
 
-    filename = os.path.basename(path) or "imagen.jpg"
+    filename = os.path.basename(path) or "image.jpg"
     mime = _image_mime(payload, filename)
     boundary = "----mastodonnative" + uuid.uuid4().hex
 
@@ -644,7 +644,7 @@ def upload_media(instance, access_token, path, description=""):
     if status not in (200, 202) or not isinstance(body, dict) or "id" not in body:
         if isinstance(body, dict) and "error" in body:
             return {"error": body["error"]}
-        return {"error": "No se pudo subir la imagen (HTTP %s)" % status}
+        return {"error": "Couldn't upload the image (HTTP %s)" % status}
 
     media_id = body["id"]
     if status == 200 and body.get("url"):
@@ -660,8 +660,8 @@ def upload_media(instance, access_token, path, description=""):
         if st != 206:
             if isinstance(b, dict) and "error" in b:
                 return {"error": b["error"]}
-            return {"error": "Error procesando la imagen (HTTP %s)" % st}
-    return {"error": "El servidor tardó demasiado en procesar la imagen."}
+            return {"error": "Error processing the image (HTTP %s)" % st}
+    return {"error": "The server took too long to process the image."}
 
 
 def download_media(url, max_bytes):

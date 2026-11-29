@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 heeft je bericht geboost"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 heeft interactie met je gehad"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 heeft je bericht als favoriet gemarkeerd"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 volgt je nu"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 heeft je vermeld"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Zoek mensen, hashtags, berichten…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Laden…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Uitloggen"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Doorgaan"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Vul je Mastodon-server in om in te loggen."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Verkennen"
 
 msgid "Hashtags"
 msgstr "Hashtags"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Afbeelding"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Inloggen"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Start"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Geen berichten om te tonen."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Je hebt geen meldingen."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Meldingen"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Nieuw bericht"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profiel"
 
-msgid "Personas"
+msgid "People"
 msgstr "Mensen"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Plaatsen"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Reageren"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Geen resultaten."
 
 msgid "Toots"
 msgstr "Berichten"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Een peiling is afgelopen"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "nu"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "tekens over"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 d geleden"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 u geleden"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 min geleden"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "volgers"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "volgend"
 
 msgid "toots"
 msgstr "berichten"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Wat wil je kwijt?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Volgen"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Ontvolgen"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Offline — %1 actie(s) in afwachting"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Offline — opgeslagen inhoud wordt getoond"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "%1 actie(s) synchroniseren…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Afbeelding toevoegen"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Nog een afbeelding toevoegen (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Afbeelding kiezen"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Maximaal %1 afbeeldingen per bericht"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Kon de afbeeldingenkiezer niet openen."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Afbeelding %1 van %2 uploaden…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Vertalen"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Vertalen…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Origineel tonen"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Vertaald met %1 (origineel: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Vertaald (origineel: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Iemand"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Er is een onverwachte fout opgetreden. Probeer het opnieuw."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Openen in browser"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Vastgezet"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Vastzetten op profiel"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Wijzigen wie je mag citeren"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Annuleren"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Delen"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Link kopiëren"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Iedereen"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Gesprek niet meer negeren"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Losmaken van profiel"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Bewerken"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Bericht bewerken"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Verwijderen"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Dit kan niet ongedaan worden gemaakt."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Opslaan"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Bladwijzer toevoegen"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "De afbeeldingen van het bericht blijven behouden."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Kon het deelmenu niet openen."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Bladwijzer verwijderen"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Gesprek negeren"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Alleen volgers"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Alleen ik"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Bericht verwijderd"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Link gekopieerd"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Dit bericht verwijderen?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Wie mag dit bericht citeren?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Je hebt een internetverbinding nodig om dit te doen."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Dit bericht bestaat niet meer of is niet van jou."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Je server staat niet toe om te wijzigen wie dit bericht mag citeren."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Zichtbaarheid"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Openbaar"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Minder openbaar"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Privévermelding"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Wie mag citeren"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citaten: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Inhoudswaarschuwing"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Schrijf hier je waarschuwing"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Afbeeldingsbeschrijving"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Beschrijf de afbeelding voor mensen die haar niet kunnen zien."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "De vertaaldienst van de server is niet beschikbaar."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "De server deed er te lang over om de afbeelding te verwerken."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Het bericht mag niet leeg zijn."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Dit bericht kan niet worden vertaald (alleen openbare berichten)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "De afbeelding is groter dan 16 MB en wordt niet door de server geaccepteerd."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Je hebt een internetverbinding nodig om in te loggen."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Je hebt een internetverbinding nodig om afbeeldingen te uploaden."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Je hebt een internetverbinding nodig om te vertalen."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Je account is onbekend."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "De relatie met dat account is niet gevonden."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "De gekozen afbeelding kon niet worden gelezen."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Account toevoegen"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Accounts"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "Sessie verlopen: tik om opnieuw in te loggen"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "De autorisatiecode kon niet worden gelezen. Probeer het opnieuw."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Sommige bestanden zijn geen ondersteunde afbeeldingen (JPG, PNG, GIF of WebP) en zijn overgeslagen."

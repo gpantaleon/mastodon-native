@@ -61,14 +61,14 @@ Page {
     header: PageHeader {
         id: pageHeader
         title: composePage.editing
-               ? i18n.tr("Editar toot")
+               ? i18n.tr("Edit post")
                : (composePage.replyToId !== ""
-                  ? i18n.tr("Responder")
-                  : i18n.tr("Nuevo toot"))
+                  ? i18n.tr("Reply")
+                  : i18n.tr("New toot"))
         trailingActionBar.actions: [
             Action {
                 iconName: composePage.editing ? "ok" : "send"
-                text: composePage.editing ? i18n.tr("Guardar") : i18n.tr("Publicar")
+                text: composePage.editing ? i18n.tr("Save") : i18n.tr("Publish")
                 // You can post text only, images only, or both
                 enabled: (composePage.plainText.trim().length > 0
                           || composePage.images.length > 0
@@ -81,7 +81,7 @@ Page {
             },
             Action {
                 iconName: "security-alert"
-                text: i18n.tr("Advertencia de contenido")
+                text: i18n.tr("Content warning")
                 enabled: !composePage.publishing
                 onTriggered: {
                     composePage.cwEnabled = !composePage.cwEnabled;
@@ -91,7 +91,7 @@ Page {
             },
             Action {
                 iconName: "insert-image"
-                text: i18n.tr("Añadir imagen")
+                text: i18n.tr("Add image")
                 // When editing, attachments are kept; no new ones are added
                 visible: !composePage.editing
                 enabled: composePage.images.length < composePage.maxImages
@@ -145,10 +145,10 @@ Page {
     }
 
     function visibilityLabel(v) {
-        if (v === "unlisted") return i18n.tr("No listada");
-        if (v === "private") return i18n.tr("Solo seguidores");
-        if (v === "direct") return i18n.tr("Mención privada");
-        return i18n.tr("Pública");
+        if (v === "unlisted") return i18n.tr("Unlisted");
+        if (v === "private") return i18n.tr("Followers only");
+        if (v === "direct") return i18n.tr("Private mention");
+        return i18n.tr("Public");
     }
 
     function visibilityIcon(v) {
@@ -159,21 +159,21 @@ Page {
     }
 
     function quoteLabel(q) {
-        if (q === "followers") return i18n.tr("Solo seguidores");
-        if (q === "nobody") return i18n.tr("Solo yo");
-        return i18n.tr("Cualquiera");
+        if (q === "followers") return i18n.tr("Followers only");
+        if (q === "nobody") return i18n.tr("Just me");
+        return i18n.tr("Anyone");
     }
 
     // Visibility and quote menu (same menu as the toots' ⋮)
     function openVisibilityMenu(caller) {
-        var e = [{ "header": true, "text": i18n.tr("Visibilidad") }];
+        var e = [{ "header": true, "text": i18n.tr("Visibility") }];
         ["public", "unlisted", "private", "direct"].forEach(function (v) {
             e.push({ "icon": visibilityIcon(v), "text": visibilityLabel(v),
                      "checked": composePage.tootVisibility === v,
                      "action": function () { composePage.tootVisibility = v; } });
         });
         if (quotable) {
-            e.push({ "header": true, "text": i18n.tr("Quién puede citar") });
+            e.push({ "header": true, "text": i18n.tr("Who can quote") });
             ["public", "followers", "nobody"].forEach(function (q) {
                 e.push({ "icon": "", "text": quoteLabel(q),
                          "checked": composePage.quotePolicy === q,
@@ -209,7 +209,7 @@ Page {
         var libres = composePage.maxImages - composePage.images.length;
         if (urls.length > libres) {
             root.errorOccurred(
-                i18n.tr("Máximo %1 imágenes por toot").arg(composePage.maxImages));
+                i18n.tr("Maximum %1 images per toot").arg(composePage.maxImages));
             urls = urls.slice(0, libres);
         }
         if (urls.length > 0) {
@@ -412,7 +412,7 @@ Page {
                         text: composePage.quotable
                               ? composePage.visibilityLabel(composePage.tootVisibility)
                                 + " · "
-                                + i18n.tr("Citas: %1").arg(
+                                + i18n.tr("Quotes: %1").arg(
                                       composePage.quoteLabel(composePage.quotePolicy))
                               : composePage.visibilityLabel(composePage.tootVisibility)
                     }
@@ -432,14 +432,14 @@ Page {
                 id: cwField
                 width: parent.width
                 visible: composePage.cwEnabled
-                placeholderText: i18n.tr("Escribe la advertencia aquí")
+                placeholderText: i18n.tr("Write your warning here")
             }
 
             TextArea {
                 id: textArea
                 width: parent.width
                 height: units.gu(20)
-                placeholderText: i18n.tr("¿Qué estás pensando?")
+                placeholderText: i18n.tr("What's on your mind?")
                 autoSize: false
                 textFormat: TextEdit.RichText
                 onTextChanged: composePage.handleTextEdited()
@@ -531,7 +531,7 @@ Page {
             Label {
                 // Remaining characters
                 text: (composePage.maxChars - composePage.usedChars) + " " +
-                      i18n.tr("caracteres restantes")
+                      i18n.tr("characters remaining")
                 textSize: Label.Small
                 color: composePage.usedChars > composePage.maxChars
                        ? theme.palette.normal.negative
@@ -630,7 +630,7 @@ Page {
                 wrapMode: Text.WordWrap
                 textSize: Label.Small
                 color: theme.palette.normal.backgroundSecondaryText
-                text: i18n.tr("Las imágenes del toot se conservan.")
+                text: i18n.tr("The post's images are kept.")
             }
 
             Button {
@@ -639,8 +639,8 @@ Page {
                          && !composePage.publishing && !composePage.editing
                 enabled: !composePage.staging
                 text: composePage.images.length === 0
-                      ? i18n.tr("Añadir imagen")
-                      : i18n.tr("Añadir otra imagen (%1/%2)")
+                      ? i18n.tr("Add image")
+                      : i18n.tr("Add another image (%1/%2)")
                             .arg(composePage.images.length)
                             .arg(composePage.maxImages)
                 iconName: "insert-image"
@@ -675,8 +675,8 @@ Page {
             id: altDlg
             property string path: ""
             property string initial: ""
-            title: i18n.tr("Descripción de la imagen")
-            text: i18n.tr("Describe la imagen para quien no puede verla.")
+            title: i18n.tr("Image description")
+            text: i18n.tr("Describe the image for people who can't see it.")
 
             TextArea {
                 id: altText
@@ -689,13 +689,13 @@ Page {
                 }
             }
             Label {
-                text: (1500 - altText.text.length) + " " + i18n.tr("caracteres restantes")
+                text: (1500 - altText.text.length) + " " + i18n.tr("characters remaining")
                 textSize: Label.Small
                 color: altText.text.length > 1500 ? theme.palette.normal.negative
                                                   : theme.palette.normal.backgroundSecondaryText
             }
             Button {
-                text: i18n.tr("Guardar")
+                text: i18n.tr("Save")
                 color: theme.palette.normal.positive
                 enabled: altText.text.length <= 1500
                 onClicked: {
@@ -704,7 +704,7 @@ Page {
                 }
             }
             Button {
-                text: i18n.tr("Cancelar")
+                text: i18n.tr("Cancel")
                 onClicked: PopupUtils.close(altDlg)
             }
         }
@@ -728,7 +728,7 @@ Page {
 
         onUploadProgress: {
             composePage.progressText =
-                i18n.tr("Subiendo imagen %1 de %2…").arg(current).arg(total);
+                i18n.tr("Uploading image %1 of %2…").arg(current).arg(total);
         }
 
         onTootSourceLoaded: {

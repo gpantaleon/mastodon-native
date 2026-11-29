@@ -12,7 +12,7 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Imagen")
+        title: i18n.tr("Image")
     }
 
     // Dark background so the image stands out

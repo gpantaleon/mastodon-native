@@ -15,11 +15,11 @@ OUT_BASE="share/locale"
 
 # Check that msgfmt is available
 if ! command -v msgfmt >/dev/null 2>&1; then
-    echo "ADVERTENCIA: msgfmt no encontrado; se omite la compilación de traducciones."
+    echo "WARNING: msgfmt not found; skipping translation compilation."
     exit 0
 fi
 
-echo "Compilando traducciones..."
+echo "Compiling translations..."
 
 for po in "$PO_DIR"/*.po; do
     [ -e "$po" ] || continue
@@ -30,4 +30,4 @@ for po in "$PO_DIR"/*.po; do
     echo "  $lang -> $outdir/$DOMAIN.mo"
 done
 
-echo "Traducciones compiladas."
+echo "Translations compiled."

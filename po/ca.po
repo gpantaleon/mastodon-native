@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 ha impulsat la teva publicació"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 ha interactuat amb tu"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 ha marcat la teva publicació com a preferida"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 et segueix"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 t'ha esmentat"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Cerca persones, etiquetes, publicacions…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Carregant…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Tanca la sessió"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Continua"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Escriu el teu servidor de Mastodon per iniciar la sessió."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Explora"
 
 msgid "Hashtags"
 msgstr "Etiquetes"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Imatge"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Inicia la sessió"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Inici"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "No hi ha publicacions per mostrar."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "No tens notificacions."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Notificacions"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Publicació nova"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Perfil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Persones"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Publica"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Respon"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Cap resultat."
 
 msgid "Toots"
 msgstr "Publicacions"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Ha acabat una enquesta"
 
 msgid "Video"
 msgstr "Vídeo"
 
-msgid "ahora"
+msgid "now"
 msgstr "ara"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "caràcters restants"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "fa %1 d"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "fa %1 h"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "fa %1 min"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "seguidors"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "seguint"
 
 msgid "toots"
 msgstr "publicacions"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Què estàs pensant?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Segueix"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Deixa de seguir"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Sense connexió — %1 acció(ns) pendent(s)"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Sense connexió — es mostra el contingut desat"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "S'estan sincronitzant %1 acció(ns)…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Afegeix una imatge"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Afegeix una altra imatge (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Tria una imatge"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Màxim %1 imatges per publicació"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "No s'ha pogut obrir el selector d'imatges."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "S'està pujant la imatge %1 de %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Tradueix"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "S'està traduint…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Mostra l'original"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Traduït amb %1 (original: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Traduït (original: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Algú"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "S'ha produït un error inesperat. Torna-ho a provar."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Obre al navegador"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Fixada"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Fixa al perfil"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Canvia qui et pot citar"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Cancel·la"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Comparteix"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Copia l'enllaç"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Qualsevol"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Deixa de silenciar la conversa"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Deixa de fixar al perfil"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Edita"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Edita la publicació"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Elimina"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Aquesta acció no es pot desfer."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Desa"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Afegeix a les adreces d'interès"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Es conserven les imatges de la publicació."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "No s'ha pogut obrir el menú per compartir."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Elimina de les adreces d'interès"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Silencia la conversa"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Només seguidors"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Només jo"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Publicació eliminada"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Enllaç copiat"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Vols eliminar aquesta publicació?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Qui pot citar aquesta publicació?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Necessites connexió a internet per fer això."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Aquesta publicació ja no existeix o no és teva."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "El teu servidor no permet canviar qui pot citar aquesta publicació."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Visibilitat"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Pública"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "No llistada"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Menció privada"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Qui pot citar"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Cites: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Avís de contingut"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Escriu l'avís aquí"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Descripció de la imatge"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Descriu la imatge per a qui no la pot veure."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "El servei de traducció del servidor no està disponible."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "El servidor ha trigat massa a processar la imatge."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "La publicació no pot estar buida."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Aquesta publicació no es pot traduir (només publicacions públiques)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "La imatge supera els 16 MB i el servidor no l'accepta."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Necessites connexió a internet per iniciar la sessió."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Necessites connexió a internet per pujar imatges."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Necessites connexió a internet per traduir."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "No es coneix el compte de l'usuari."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "No s'ha trobat la relació amb aquest compte."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "No s'ha pogut llegir la imatge seleccionada."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Afegeix un compte"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Comptes"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "La sessió ha caducat: toca per tornar a iniciar sessió"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "No s'ha pogut llegir el codi d'autorització. Torna-ho a provar."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Alguns fitxers no són imatges compatibles (JPG, PNG, GIF o WebP) i s'han omès."

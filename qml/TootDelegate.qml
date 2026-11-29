@@ -177,7 +177,7 @@ Item {
         // Pinned-toot marker on the profile
         Label {
             visible: tootItem.pinned
-            text: i18n.tr("Anclado")
+            text: i18n.tr("Pinned")
             textSize: Label.Small
             font.weight: Font.DemiBold
             color: theme.palette.normal.backgroundSecondaryText
@@ -238,7 +238,7 @@ Item {
                     color: theme.palette.normal.activity
                     text: {
                         if (tootItem.translating)
-                            return i18n.tr("Traduciendo…");
+                            return i18n.tr("Translating…");
                         if (tootItem.showTranslation && tootItem.translatedHtml !== "") {
                             var desde = tootItem.translatedFrom || tootItem.language;
                             var nombre = Qt.locale(desde).nativeLanguageName || desde;
@@ -246,12 +246,12 @@ Item {
                             // language ("français", "Deutsch"), which is why it goes in
                             // parentheses and not inside the sentence.
                             var info = tootItem.translatedProvider !== ""
-                                ? i18n.tr("Traducido con %1 (original: %2)")
+                                ? i18n.tr("Translated with %1 (original: %2)")
                                       .arg(tootItem.translatedProvider).arg(nombre)
-                                : i18n.tr("Traducido (original: %1)").arg(nombre);
-                            return info + " · " + i18n.tr("Ver original");
+                                : i18n.tr("Translated (original: %1)").arg(nombre);
+                            return info + " · " + i18n.tr("Show original");
                         }
-                        return i18n.tr("Traducir");
+                        return i18n.tr("Translate");
                     }
                 }
             }

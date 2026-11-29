@@ -23,7 +23,7 @@ Page {
         title: accountPage.account
                ? Fmt.plainName(accountPage.account.display_name || accountPage.account.username,
                                accountPage.account.emojis)
-               : i18n.tr("Perfil")
+               : i18n.tr("Profile")
     }
 
     Component.onCompleted: {
@@ -132,13 +132,13 @@ Page {
                     Label {
                         text: "<b>" + (accountPage.account
                               ? accountPage.account.following_count : 0)
-                              + "</b> " + i18n.tr("siguiendo")
+                              + "</b> " + i18n.tr("following")
                         textSize: Label.Small
                     }
                     Label {
                         text: "<b>" + (accountPage.account
                               ? accountPage.account.followers_count : 0)
-                              + "</b> " + i18n.tr("seguidores")
+                              + "</b> " + i18n.tr("followers")
                         textSize: Label.Small
                     }
                 }
@@ -152,8 +152,8 @@ Page {
 
                     Button {
                         text: accountPage.following
-                              ? i18n.tr("Dejar de seguir")
-                              : i18n.tr("Seguir")
+                              ? i18n.tr("Unfollow")
+                              : i18n.tr("Follow")
                         color: accountPage.following
                                ? theme.palette.normal.base
                                : theme.palette.normal.positive

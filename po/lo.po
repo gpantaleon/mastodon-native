@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 ໄດ້ບູສໂພສຂອງທ່ານ"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 ໄດ້ໂຕ້ຕອບກັບທ່ານ"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 ໄດ້ມັກໂພສຂອງທ່ານ"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 ໄດ້ເລີ່ມຕິດຕາມທ່ານ"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 ໄດ້ກ່າວເຖິງທ່ານ"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "ຊອກຫາຄົນ, ແຮຊແທັກ, ໂພສ…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "ກຳລັງໂຫຼດ…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "ອອກຈາກລະບົບ"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "ສືບຕໍ່"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "ໃສ່ເຊີບເວີ Mastodon ຂອງທ່ານເພື່ອເຂົ້າສູ່ລະບົບ."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "ສຳຫຼວດ"
 
 msgid "Hashtags"
 msgstr "ແຮຊແທັກ"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "ຮູບພາບ"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "ເຂົ້າສູ່ລະບົບ"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "ໜ້າຫຼັກ"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "ບໍ່ມີໂພສທີ່ຈະສະແດງ."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "ທ່ານບໍ່ມີການແຈ້ງເຕືອນ."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "ການແຈ້ງເຕືອນ"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "ໂພສໃໝ່"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "ໂປຣໄຟລ໌"
 
-msgid "Personas"
+msgid "People"
 msgstr "ຄົນ"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "ເຜີຍແຜ່"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "ຕອບກັບ"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "ບໍ່ມີຜົນລັບ."
 
 msgid "Toots"
 msgstr "ໂພສ"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "ແບບສຳຫຼວດໄດ້ສິ້ນສຸດແລ້ວ"
 
 msgid "Video"
 msgstr "ວິດີໂອ"
 
-msgid "ahora"
+msgid "now"
 msgstr "ຕອນນີ້"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "ຕົວອັກສອນທີ່ເຫຼືອ"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 ມື້ກ່ອນ"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 ຊມ ກ່ອນ"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 ນທ ກ່ອນ"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "ຜູ້ຕິດຕາມ"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "ກຳລັງຕິດຕາມ"
 
 msgid "toots"
 msgstr "ໂພສ"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "ທ່ານກຳລັງຄິດຫຍັງຢູ່?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "ຕິດຕາມ"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "ເລີກຕິດຕາມ"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "ອອບລາຍ — ການກະທຳທີ່ລໍຖ້າ: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "ອອບລາຍ — ກຳລັງສະແດງເນື້ອຫາທີ່ບັນທຶກໄວ້"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "ກຳລັງຊິງຄ໌ການກະທຳ: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "ເພີ່ມຮູບພາບ"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "ເພີ່ມຮູບພາບອີກ (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "ເລືອກຮູບພາບ"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "ສູງສຸດ %1 ຮູບຕໍ່ໂພສ"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "ບໍ່ສາມາດເປີດຕົວເລືອກຮູບພາບໄດ້."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "ກຳລັງອັບໂຫຼດຮູບ %1 ຈາກ %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "ແປ"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "ກຳລັງແປ…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "ເບິ່ງຕົ້ນສະບັບ"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "ແປດ້ວຍ %1 (ຕົ້ນສະບັບ: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "ແປແລ້ວ (ຕົ້ນສະບັບ: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "ບາງຄົນ"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "ເກີດຂໍ້ຜິດພາດທີ່ບໍ່ຄາດຄິດ. ກະລຸນາລອງໃໝ່."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "ເປີດໃນໂປຣແກຣມທ່ອງເວັບ"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "ປັກໝຸດແລ້ວ"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "ປັກໝຸດໃນໂປຣໄຟລ໌"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "ປ່ຽນຜູ້ທີ່ສາມາດອ້າງອີງທ່ານ"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "ຍົກເລີກ"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "ແບ່ງປັນ"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "ສຳເນົາລິ້ງ"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "ທຸກຄົນ"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "ເຊົາປິດສຽງການສົນທະນາ"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "ຖອນປັກໝຸດຈາກໂປຣໄຟລ໌"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "ແກ້ໄຂ"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "ແກ້ໄຂໂພສ"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "ລຶບ"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "ການກະທຳນີ້ບໍ່ສາມາດຍົກເລີກໄດ້."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "ບັນທຶກ"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "ເພີ່ມບຸກມາກ"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "ຮູບພາບຂອງໂພສຈະຖືກເກັບໄວ້."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "ບໍ່ສາມາດເປີດເມນູແບ່ງປັນໄດ້."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "ລຶບບຸກມາກ"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "ປິດສຽງການສົນທະນາ"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "ສະເພາະຜູ້ຕິດຕາມ"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "ສະເພາະຂ້ອຍ"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "ລຶບໂພສແລ້ວ"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "ສຳເນົາລິ້ງແລ້ວ"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "ລຶບໂພສນີ້ບໍ?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "ໃຜສາມາດອ້າງອີງໂພສນີ້ໄດ້?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "ທ່ານຕ້ອງມີການເຊື່ອມຕໍ່ອິນເຕີເນັດເພື່ອເຮັດສິ່ງນີ້."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "ໂພສນີ້ບໍ່ມີແລ້ວ ຫຼື ບໍ່ແມ່ນຂອງທ່ານ."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "ເຊີບເວີຂອງທ່ານບໍ່ອະນຸຍາດໃຫ້ປ່ຽນຜູ້ທີ່ສາມາດອ້າງອີງໂພສນີ້."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "ການເບິ່ງເຫັນ"
 
-msgid "Pública"
+msgid "Public"
 msgstr "ສາທາລະນະ"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "ບໍ່ສະແດງໃນລາຍການ"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "ການກ່າວເຖິງແບບສ່ວນຕົວ"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "ໃຜສາມາດອ້າງອີງໄດ້"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "ການອ້າງອີງ: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "ຄຳເຕືອນເນື້ອຫາ"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "ຂຽນຄຳເຕືອນບ່ອນນີ້"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "ຄຳອະທິບາຍຮູບພາບ"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "ອະທິບາຍຮູບພາບສຳລັບຜູ້ທີ່ບໍ່ສາມາດເບິ່ງເຫັນໄດ້."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "ບໍລິການແປພາສາຂອງເຊີບເວີບໍ່ພ້ອມໃຊ້ງານ."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "ເຊີບເວີໃຊ້ເວລາດົນເກີນໄປໃນການປະມວນຜົນຮູບພາບ."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "ໂພສບໍ່ສາມາດຫວ່າງເປົ່າໄດ້."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "ໂພສນີ້ບໍ່ສາມາດແປໄດ້ (ສະເພາະໂພສສາທາລະນະ)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "ຮູບພາບໃຫຍ່ກວ່າ 16 MB ແລະ ເຊີບເວີບໍ່ຮັບ."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອເຂົ້າສູ່ລະບົບ."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອອັບໂຫຼດຮູບພາບ."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "ທ່ານຕ້ອງມີອິນເຕີເນັດເພື່ອແປ."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "ບໍ່ຮູ້ຈັກບັນຊີຜູ້ໃຊ້."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "ບໍ່ພົບຄວາມສຳພັນກັບບັນຊີນັ້ນ."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "ບໍ່ສາມາດອ່ານຮູບພາບທີ່ເລືອກໄດ້."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "ເພີ່ມບັນຊີ"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "ບັນຊີ"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "ເຊດຊັນໝົດອາຍຸ: ແຕະເພື່ອເຂົ້າສູ່ລະບົບອີກຄັ້ງ"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "ບໍ່ສາມາດອ່ານລະຫັດອະນຸຍາດໄດ້. ກະລຸນາລອງໃໝ່."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "ບາງໄຟລ໌ບໍ່ແມ່ນຮູບທີ່ຮອງຮັບ (JPG, PNG, GIF ຫຼື WebP) ແລະຖືກຂ້າມໄປ."

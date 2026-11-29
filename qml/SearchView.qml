@@ -37,7 +37,7 @@ Item {
                 right: parent.right
                 margins: units.gu(2)
             }
-            placeholderText: i18n.tr("Buscar personas, hashtags, toots…")
+            placeholderText: i18n.tr("Search people, hashtags, toots…")
             inputMethodHints: Qt.ImhNoAutoUppercase
             onAccepted: searchView.runSearch()
         }
@@ -99,7 +99,7 @@ Item {
                         left: parent.left
                         leftMargin: units.gu(2)
                     }
-                    text: i18n.tr("Personas")
+                    text: i18n.tr("People")
                     font.weight: Font.DemiBold
                     textSize: Label.Small
                     color: theme.palette.normal.backgroundSecondaryText
@@ -276,7 +276,7 @@ Item {
                          && hashtagsModel.count === 0
                          && statusesModel.count === 0
                          && searchField.text.trim().length > 0
-                text: i18n.tr("Sin resultados.")
+                text: i18n.tr("No results.")
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: theme.palette.normal.backgroundSecondaryText
             }

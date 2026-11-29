@@ -300,54 +300,54 @@ Item {
         var e = [];
         if (t.isOwn && !t.isReblog) {
             e.push({ "icon": "pinned",
-                     "text": t.pinned ? i18n.tr("Desanclar del perfil")
-                                      : i18n.tr("Anclar en el perfil"),
+                     "text": t.pinned ? i18n.tr("Unpin from profile")
+                                      : i18n.tr("Pin on profile"),
                      "action": function () {
                          root.callPython("status_menu_action",
                                          [t.statusId, t.pinned ? "unpin" : "pin"]);
                      } });
         }
         e.push({ "icon": "bookmark",
-                 "text": t.bookmarked ? i18n.tr("Quitar marcador")
-                                      : i18n.tr("Guardar marcador"),
+                 "text": t.bookmarked ? i18n.tr("Remove bookmark")
+                                      : i18n.tr("Bookmark"),
                  "action": function () {
                      root.callPython("status_menu_action",
                          [t.statusId, t.bookmarked ? "unbookmark" : "bookmark"]);
                  } });
         if (t.url !== "") {
-            e.push({ "icon": "share", "text": i18n.tr("Compartir"),
+            e.push({ "icon": "share", "text": i18n.tr("Share"),
                      "action": function () {
                          pageStack.push(Qt.resolvedUrl("SharePage.qml"), { "link": t.url });
                      } });
-            e.push({ "icon": "external-link", "text": i18n.tr("Abrir en el navegador"),
+            e.push({ "icon": "external-link", "text": i18n.tr("Open in browser"),
                      "action": function () { Qt.openUrlExternally(t.url); } });
-            e.push({ "icon": "edit-copy", "text": i18n.tr("Copiar vínculo"),
+            e.push({ "icon": "edit-copy", "text": i18n.tr("Copy link"),
                      "action": function () {
                          Clipboard.push(t.url);
-                         root.infoOccurred(i18n.tr("Vínculo copiado"));
+                         root.infoOccurred(i18n.tr("Link copied"));
                      } });
         }
         if (t.isOwn) {
-            e.push({ "icon": "edit", "text": i18n.tr("Editar"),
+            e.push({ "icon": "edit", "text": i18n.tr("Edit"),
                      "action": function () {
                          pageStack.push(Qt.resolvedUrl("ComposePage.qml"), {
                              "editStatusId": t.statusId,
                              "editMediaIds": t.mediaIds
                          });
                      } });
-            e.push({ "icon": "delete", "text": i18n.tr("Eliminar"), "destructive": true,
+            e.push({ "icon": "delete", "text": i18n.tr("Delete"), "destructive": true,
                      "action": function () {
                          PopupUtils.open(deleteDialog, timelineView, { "statusId": t.statusId });
                      } });
             e.push({ "icon": "audio-volume-muted",
-                     "text": t.muted ? i18n.tr("Dejar de silenciar conversación")
-                                     : i18n.tr("Silenciar conversación"),
+                     "text": t.muted ? i18n.tr("Unmute conversation")
+                                     : i18n.tr("Mute conversation"),
                      "action": function () {
                          root.callPython("status_menu_action",
                                          [t.statusId, t.muted ? "unmute" : "mute"]);
                      } });
             if (t.quotePolicy !== "") {
-                e.push({ "icon": "lock", "text": i18n.tr("Cambiar quién puede citarte"),
+                e.push({ "icon": "lock", "text": i18n.tr("Change who can quote you"),
                          "action": function () {
                              PopupUtils.open(quoteDialog, timelineView, {
                                  "statusId": t.statusId, "current": t.quotePolicy
@@ -363,10 +363,10 @@ Item {
         Dialog {
             id: delDlg
             property string statusId: ""
-            title: i18n.tr("¿Eliminar este toot?")
-            text: i18n.tr("Esta acción no se puede deshacer.")
+            title: i18n.tr("Delete this post?")
+            text: i18n.tr("This can't be undone.")
             Button {
-                text: i18n.tr("Eliminar")
+                text: i18n.tr("Delete")
                 color: theme.palette.normal.negative
                 onClicked: {
                     root.callPython("delete_toot", [delDlg.statusId]);
@@ -374,7 +374,7 @@ Item {
                 }
             }
             Button {
-                text: i18n.tr("Cancelar")
+                text: i18n.tr("Cancel")
                 onClicked: PopupUtils.close(delDlg)
             }
         }
@@ -386,13 +386,13 @@ Item {
             id: qDlg
             property string statusId: ""
             property string current: ""
-            title: i18n.tr("¿Quién puede citar este toot?")
+            title: i18n.tr("Who can quote this post?")
 
             Repeater {
                 model: [
-                    { "value": "public",    "label": i18n.tr("Cualquiera") },
-                    { "value": "followers", "label": i18n.tr("Solo seguidores") },
-                    { "value": "nobody",    "label": i18n.tr("Solo yo") }
+                    { "value": "public",    "label": i18n.tr("Anyone") },
+                    { "value": "followers", "label": i18n.tr("Followers only") },
+                    { "value": "nobody",    "label": i18n.tr("Just me") }
                 ]
                 delegate: Button {
                     text: (modelData.value === qDlg.current ? "✓ " : "")
@@ -410,7 +410,7 @@ Item {
                 }
             }
             Button {
-                text: i18n.tr("Cancelar")
+                text: i18n.tr("Cancel")
                 onClicked: PopupUtils.close(qDlg)
             }
         }
@@ -470,7 +470,7 @@ Item {
         id: emptyLabel
         anchors.centerIn: parent
         visible: false
-        text: i18n.tr("No hay toots que mostrar.")
+        text: i18n.tr("No toots to show.")
         textSize: Label.Large
     }
 
@@ -697,12 +697,12 @@ Item {
         var diffMs = now - d;
         var diffMin = Math.floor(diffMs / 60000);
         // Relative times, Android app style
-        if (diffMin < 1) return i18n.tr("ahora");
-        if (diffMin < 60) return i18n.tr("hace %1 min").arg(diffMin);
+        if (diffMin < 1) return i18n.tr("now");
+        if (diffMin < 60) return i18n.tr("%1 min ago").arg(diffMin);
         var diffH = Math.floor(diffMin / 60);
-        if (diffH < 24) return i18n.tr("hace %1 h").arg(diffH);
+        if (diffH < 24) return i18n.tr("%1 h ago").arg(diffH);
         var diffD = Math.floor(diffH / 24);
-        if (diffD < 7) return i18n.tr("hace %1 d").arg(diffD);
+        if (diffD < 7) return i18n.tr("%1 d ago").arg(diffD);
         return Qt.formatDateTime(d, "d MMM yyyy");
     }
 }

@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 0 : n%100==2 ? 1 : n%100==3 || n%100==4 ? 2 : 3);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 je izpostavil(a) vašo objavo"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 je bil(a) v interakciji z vami"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 je vzljubil(a) vašo objavo"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 vam je začel(a) slediti"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 vas je omenil(a)"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Iskanje oseb, ključnikov, objav…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Nalaganje…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Odjava"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Nadaljuj"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Vnesite svoj strežnik Mastodon za prijavo."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Raziskuj"
 
 msgid "Hashtags"
 msgstr "Ključniki"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Slika"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Prijava"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Domov"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Ni objav za prikaz."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Nimate obvestil."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Obvestila"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Nova objava"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Osebe"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Objavi"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Odgovori"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Ni zadetkov."
 
 msgid "Toots"
 msgstr "Objave"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Anketa se je končala"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "zdaj"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "preostalih znakov"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "pred %1 d"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "pred %1 h"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "pred %1 min"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "sledilcev"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "sledenih"
 
 msgid "toots"
 msgstr "objav"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "O čem razmišljate?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Sledi"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Prenehaj slediti"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Brez povezave — dejanja v čakanju: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Brez povezave — prikazana je shranjena vsebina"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Sinhroniziranje dejanj: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Dodaj sliko"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Dodaj še eno sliko (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Izberi sliko"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Največ %1 slike na objavo"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Izbirnika slik ni bilo mogoče odpreti."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Nalaganje slike %1 od %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Prevedi"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Prevajanje…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Pokaži izvirnik"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Prevedeno z %1 (izvirnik: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Prevedeno (izvirnik: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Nekdo"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Prišlo je do nepričakovane napake. Poskusite znova."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Odpri v brskalniku"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Pripeto"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Pripni na profil"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Spremeni, kdo vas lahko citira"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Prekliči"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Deli"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopiraj povezavo"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Kdorkoli"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Povrni zvok pogovora"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Odpni s profila"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Uredi"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Uredi objavo"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Izbriši"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Tega dejanja ni mogoče razveljaviti."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Shrani"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Dodaj zaznamek"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Slike objave se ohranijo."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Menija za deljenje ni bilo mogoče odpreti."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Odstrani zaznamek"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Utišaj pogovor"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Samo sledilci"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Samo jaz"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Objava izbrisana"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Povezava kopirana"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Izbrišem to objavo?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Kdo lahko citira to objavo?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Za to potrebujete internetno povezavo."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Ta objava ne obstaja več ali ni vaša."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Vaš strežnik ne dovoli spreminjanja, kdo lahko citira to objavo."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Vidnost"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Javno"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Neuvrščeno"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Zasebna omemba"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Kdo lahko citira"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citati: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Opozorilo o vsebini"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Tukaj napišite opozorilo"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Opis slike"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Opišite sliko za tiste, ki je ne vidijo."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Prevajalska storitev strežnika ni na voljo."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Strežnik je za obdelavo slike potreboval predolgo."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Objava ne sme biti prazna."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Te objave ni mogoče prevesti (samo javne objave)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Slika je večja od 16 MB in je strežnik ne sprejme."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Za prijavo potrebujete internetno povezavo."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Za nalaganje slik potrebujete internetno povezavo."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Za prevajanje potrebujete internetno povezavo."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Uporabniški račun ni znan."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Odnosa s tem računom ni bilo mogoče najti."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Izbrane slike ni bilo mogoče prebrati."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Dodaj račun"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Računi"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "Seja je potekla: tapnite za ponovno prijavo"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Avtorizacijske kode ni bilo mogoče prebrati. Poskusite znova."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Nekatere datoteke niso podprte slike (JPG, PNG, GIF ali WebP) in so bile izpuščene."

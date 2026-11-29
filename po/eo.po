@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 diskonigis vian afiŝon"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 interagis kun vi"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 stelumis vian afiŝon"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 eksekvis vin"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 mencis vin"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Serĉi homojn, kradvortojn, afiŝojn…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Ŝargante…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Elsaluti"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Daŭrigi"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Skribu vian Mastodon-servilon por ensaluti."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Esplori"
 
 msgid "Hashtags"
 msgstr "Kradvortoj"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Bildo"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Ensaluti"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Hejmo"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Neniuj afiŝoj por montri."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Vi ne havas sciigojn."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Sciigoj"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Nova afiŝo"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profilo"
 
-msgid "Personas"
+msgid "People"
 msgstr "Homoj"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Afiŝi"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Respondi"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Neniuj rezultoj."
 
 msgid "Toots"
 msgstr "Afiŝoj"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Balotenketo finiĝis"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "nun"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "signoj restas"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "antaŭ %1 t"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "antaŭ %1 h"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "antaŭ %1 min"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "sekvantoj"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "sekvatoj"
 
 msgid "toots"
 msgstr "afiŝoj"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Kion vi pensas?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Sekvi"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Ĉesi sekvi"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Senkonekte — atendantaj agoj: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Senkonekte — montrante konservitan enhavon"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Sinkronigante agojn: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Aldoni bildon"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Aldoni alian bildon (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Elekti bildon"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Maksimume %1 bildoj por afiŝo"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Ne eblis malfermi la bildoelektilon."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Alŝutante bildon %1 el %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Traduki"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Tradukante…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Montri originalon"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Tradukita per %1 (originalo: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Tradukita (originalo: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Iu"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Okazis neatendita eraro. Reprovu."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Malfermi en retumilo"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Alpinglita"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Alpingli al profilo"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Ŝanĝi, kiu povas citi vin"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Nuligi"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Kunhavigi"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopii ligilon"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Ĉiu ajn"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Malsilentigi konversacion"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Malpingli de profilo"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Redakti"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Redakti afiŝon"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Forigi"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Ĉi tio ne povas esti malfarita."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Konservi"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Legosigni"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "La bildoj de la afiŝo estas konservataj."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Ne eblis malfermi la kunhavigan menuon."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Forigi legosignon"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Silentigi konversacion"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Nur sekvantoj"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Nur mi"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Afiŝo forigita"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Ligilo kopiita"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Ĉu forigi ĉi tiun afiŝon?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Kiu povas citi ĉi tiun afiŝon?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Vi bezonas interretan konekton por fari tion."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Ĉi tiu afiŝo ne plu ekzistas aŭ ne estas via."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Via servilo ne permesas ŝanĝi, kiu povas citi ĉi tiun afiŝon."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Videbleco"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Publika"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Nelistigita"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Privata mencio"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Kiu povas citi"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citaĵoj: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Enhavaverto"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Skribu la averton ĉi tie"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Priskribo de la bildo"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Priskribu la bildon por tiuj, kiuj ne povas vidi ĝin."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "La traduka servo de la servilo ne disponeblas."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "La servilo bezonis tro da tempo por prilabori la bildon."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "La afiŝo ne povas esti malplena."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Ĉi tiu afiŝo ne povas esti tradukita (nur publikaj afiŝoj)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "La bildo superas 16 MB kaj la servilo ne akceptas ĝin."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Vi bezonas interretan konekton por ensaluti."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Vi bezonas interretan konekton por alŝuti bildojn."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Vi bezonas interretan konekton por traduki."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "La konto de la uzanto estas nekonata."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "La rilato kun tiu konto ne troviĝis."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Ne eblis legi la elektitan bildon."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Aldoni konton"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Kontoj"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "La seanco eksvalidiĝis: tuŝetu por ensaluti denove"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Ne eblis legi la rajtigan kodon. Bonvolu reprovi."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Kelkaj dosieroj ne estas subtenataj bildoj (JPG, PNG, GIF aŭ WebP) kaj estis preterlasitaj."

@@ -20,7 +20,7 @@ MainView {
     // Loads the translations. Clickable compiles the .po files (po/ folder) and
     // installs them in share/locale/<lang>/LC_MESSAGES/<domain>.mo inside the .click.
     // i18n.tr() uses the system language if there is a .mo for it;
-    // otherwise it uses the base text (Spanish).
+    // otherwise it uses the base text (English).
     Component.onCompleted: {
         i18n.domain = "io.github.gpantaleon.mastodon";
     }
@@ -282,7 +282,7 @@ MainView {
 
             listen("toot_deleted", function (statusId) {
                 root.tootDeleted(statusId);
-                root.infoOccurred(i18n.tr("Toot eliminado"));
+                root.infoOccurred(i18n.tr("Post deleted"));
             });
 
             listen("toot_source", function (statusId, text, spoiler) {
@@ -317,7 +317,7 @@ MainView {
         onError: {
             console.log("[pyotherside error] " + traceback);
             // The traceback goes to the log; the user gets a readable message
-            root.errorOccurred(i18n.tr("Ocurrió un error inesperado. Inténtalo de nuevo."));
+            root.errorOccurred(i18n.tr("An unexpected error occurred. Please try again."));
         }
     }
 
@@ -352,7 +352,7 @@ MainView {
     // Helper so pages call Python in a uniform way
     function callPython(fn, args) {
         if (!root.pythonReady) {
-            console.log("Python aún no está listo, ignorando llamada a " + fn);
+            console.log("Python is not ready yet, ignoring call to " + fn);
             return;
         }
         if (fn !== "cache_next_media") root.lastUserCall = Date.now();
@@ -443,9 +443,9 @@ MainView {
             textSize: Label.Small
             text: root.offline
                   ? (root.pendingCount > 0
-                     ? i18n.tr("Sin conexión — %1 acción(es) pendiente(s)").arg(root.pendingCount)
-                     : i18n.tr("Sin conexión — mostrando contenido guardado"))
-                  : i18n.tr("Sincronizando %1 acción(es)…").arg(root.pendingCount)
+                     ? i18n.tr("Offline — %1 action(s) pending").arg(root.pendingCount)
+                     : i18n.tr("Offline — showing saved content"))
+                  : i18n.tr("Syncing %1 action(s)…").arg(root.pendingCount)
         }
 
         MouseArea {

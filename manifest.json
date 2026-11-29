@@ -1,6 +1,6 @@
 {
     "name": "io.github.gpantaleon.mastodon",
-    "description": "Cliente nativo de Mastodon para Ubuntu Touch",
+    "description": "Native Mastodon client for Ubuntu Touch",
     "architecture": "@CLICK_ARCH@",
     "title": "Mastodon",
     "hooks": {

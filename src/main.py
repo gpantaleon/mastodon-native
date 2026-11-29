@@ -129,7 +129,7 @@ def _save_session():
             json.dump(data, f)
         os.replace(tmp, _SESSION_FILE)
     except OSError as e:
-        pyotherside.send("log", "No se pudo guardar la sesión: %s" % e)
+        pyotherside.send("log", "Could not save the session: %s" % e)
 
 
 def _valid_uid(uid):
@@ -267,8 +267,8 @@ def _run_async(fn):
         # The full traceback goes to the log (clickable logs); the user only
         # sees a readable message.
         traceback.print_exc()
-        pyotherside.send("log", "Error interno:\n%s" % traceback.format_exc())
-        pyotherside.send("error", "Ocurrió un error inesperado. Inténtalo de nuevo.")
+        pyotherside.send("log", "Internal error:\n%s" % traceback.format_exc())
+        pyotherside.send("error", "An unexpected error occurred. Please try again.")
 
 
 # --- Functions exposed to QML -----------------------------------------------
@@ -286,13 +286,13 @@ def check_saved_session():
     server responds 401, we end the session and ask for login there.
     """
     def task():
-        pyotherside.send("log", "check_saved_session: inicio")
+        pyotherside.send("log", "check_saved_session: start")
         if not _load_session() or not _state.get("access_token"):
-            pyotherside.send("log", "check_saved_session: sin sesión -> login")
+            pyotherside.send("log", "check_saved_session: no session -> login")
             _send_accounts()
             pyotherside.send("need_login", _state.get("instance") or "")
             return
-        pyotherside.send("log", "check_saved_session: sesión restaurada (sin red)")
+        pyotherside.send("log", "check_saved_session: session restored (no network)")
         _announce_active()
     _run_async(task)
 
@@ -337,7 +337,7 @@ def start_login(instance):
             if _is_network_error(creds["error"]):
                 pyotherside.send(
                     "error",
-                    "Necesitas conexión a internet para iniciar sesión.")
+                    "You need an internet connection to log in.")
                 return
             pyotherside.send("error", creds["error"])
             return
@@ -358,7 +358,7 @@ def finish_login(code):
     """
     def task():
         if not _login.get("instance"):
-            pyotherside.send("error", "Ocurrió un error inesperado. Inténtalo de nuevo.")
+            pyotherside.send("error", "An unexpected error occurred. Please try again.")
             return
         instance = _login["instance"]
         token_resp = api.exchange_code_for_token(
@@ -418,7 +418,7 @@ def load_timeline(max_id=None):
             if not max_id and _is_network_error(result["error"]):
                 cached = store.load_timeline()
                 pyotherside.send("log",
-                                 "load_timeline: sin red, caché con %d toots"
+                                 "load_timeline: offline, cache has %d toots"
                                  % len(cached))
                 if cached:
                     # Replace URLs with the already downloaded local ones
@@ -457,7 +457,7 @@ def load_timeline(max_id=None):
 def _is_network_error(message):
     """Heuristic to tell a network failure apart from an API error."""
     msg = str(message).lower()
-    return ("error de red" in msg
+    return ("network error" in msg
             or "network" in msg
             or "urlopen" in msg
             or "temporary failure" in msg
@@ -519,8 +519,8 @@ def stage_images(urls):
             rechazadas += 1
     if rechazadas:
         pyotherside.send("error",
-                         "Algunos archivos no son imágenes compatibles "
-                         "(JPG, PNG, GIF o WebP) y se omitieron.")
+                         "Some files aren't supported images (JPG, PNG, GIF "
+                         "or WebP) and were skipped.")
     pyotherside.send("images_staged", staged)
 
 
@@ -557,7 +557,7 @@ def post_toot(text, visibility="public", in_reply_to_id=None, image_paths=None,
         descriptions = list(opts.get("descriptions") or [])
         image_paths_ok = [p for p in (image_paths or []) if p][:4]
         if (not text or not text.strip()) and not image_paths_ok:
-            pyotherside.send("error", "El toot no puede estar vacío.")
+            pyotherside.send("error", "The post can't be empty.")
             return
 
         media_ids = []
@@ -571,7 +571,7 @@ def post_toot(text, visibility="public", in_reply_to_id=None, image_paths=None,
                 if _is_network_error(up["error"]):
                     pyotherside.send(
                         "error",
-                        "Necesitas conexión a internet para subir imágenes.")
+                        "You need an internet connection to upload images.")
                 else:
                     pyotherside.send("error", up["error"])
                 return
@@ -663,7 +663,7 @@ def toggle_reblog(status_id, currently_reblogged):
 # These actions are not stored in the offline queue: deleting or editing a
 # toot hours later, once the network returns, would surprise more than help.
 
-_SIN_RED_MENU = "Necesitas conexión a internet para hacer esto."
+_SIN_RED_MENU = "You need an internet connection to do this."
 
 
 def _menu_error(result):
@@ -715,7 +715,7 @@ def edit_toot(status_id, text, media_ids=None, spoiler_text=""):
     """Save an edited toot. Emits 'toot_edited' with the new toot."""
     def task():
         if not (text or "").strip() and not media_ids:
-            pyotherside.send("error", "El toot no puede estar vacío.")
+            pyotherside.send("error", "The post can't be empty.")
             return
         result = api.edit_status(
             _state["instance"], _state["access_token"], status_id, text,
@@ -765,7 +765,7 @@ def load_profile_statuses(max_id=None):
     """
     def task():
         if not _state.get("account_id"):
-            pyotherside.send("error", "No se conoce la cuenta del usuario.")
+            pyotherside.send("error", "Your account is unknown.")
             return
         result = api.get_account_statuses(
             _state["instance"],
@@ -1158,7 +1158,7 @@ def cache_next_media():
                     del _media_queue[:]
                     _media_fails[0] = 0
                     pyotherside.send("log",
-                                     "caché de medios: sin red, se detiene")
+                                     "media cache: offline, stopping")
             break
         pyotherside.send("media_cache_progress", len(_media_queue))
     _run_async(task)
@@ -1208,7 +1208,7 @@ def translate_toot(status_id, lang):
         if "error" in result:
             msg = result["error"]
             if _is_network_error(msg):
-                msg = "Necesitas conexión a internet para traducir."
+                msg = "You need an internet connection to translate."
             pyotherside.send("translation_failed", str(status_id), msg)
             return
         pyotherside.send("toot_translated", str(status_id),

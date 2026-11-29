@@ -10,7 +10,7 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Elegir imagen")
+        title: i18n.tr("Choose image")
     }
 
     // Try Lomiri.Content (24.04) first and, if that module doesn't exist
@@ -50,6 +50,6 @@ Page {
         width: parent.width - units.gu(4)
         wrapMode: Text.WordWrap
         horizontalAlignment: Text.AlignHCenter
-        text: i18n.tr("No se pudo abrir el selector de imágenes.")
+        text: i18n.tr("Could not open the image picker.")
     }
 }

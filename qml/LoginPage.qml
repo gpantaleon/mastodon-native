@@ -27,8 +27,8 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: loginPage.addingAccount ? i18n.tr("Añadir cuenta")
-                                       : i18n.tr("Iniciar sesión")
+        title: loginPage.addingAccount ? i18n.tr("Add account")
+                                       : i18n.tr("Log in")
         // Back from the WebView to the instance form, or (when adding an
         // account) from the form to the page we came from
         leadingActionBar.actions: (webview.visible || loginPage.addingAccount)
@@ -56,7 +56,7 @@ Page {
     Action {
         id: accountsAction
         iconName: "contact"
-        text: i18n.tr("Cuentas")
+        text: i18n.tr("Accounts")
         onTriggered: root.openAccounts()
     }
 
@@ -75,7 +75,7 @@ Page {
         Label {
             width: parent.width
             wrapMode: Text.WordWrap
-            text: i18n.tr("Escribe tu servidor de Mastodon para iniciar sesión.")
+            text: i18n.tr("Enter your Mastodon server to log in.")
             textSize: Label.Large
         }
 
@@ -91,7 +91,7 @@ Page {
         Button {
             id: startLoginButton
             width: parent.width
-            text: i18n.tr("Continuar")
+            text: i18n.tr("Continue")
             color: theme.palette.normal.positive
             enabled: instanceField.text.trim().length > 0 && root.pythonReady
             onClicked: {
@@ -171,9 +171,7 @@ Page {
                         busyIndicator.running = true;
                         root.callPython("finish_login", ["" + code]);
                     } else {
-                        errorLabel.text = i18n.tr(
-                            "No se pudo leer el código de autorización. " +
-                            "Intenta de nuevo.");
+                        errorLabel.text = i18n.tr("Couldn't read the authorization code. Please try again.");
                         errorLabel.visible = true;
                         webview.visible = false;
                         instanceForm.visible = true;

@@ -22,7 +22,7 @@ Page {
         }
 
         Label {
-            text: i18n.tr("Cargando…")
+            text: i18n.tr("Loading…")
             anchors.horizontalCenter: parent.horizontalCenter
             textSize: Label.Large
         }

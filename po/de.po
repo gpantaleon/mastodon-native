@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 hat deinen Beitrag geteilt"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 hat mit dir interagiert"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 hat deinen Beitrag favorisiert"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 folgt dir jetzt"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 hat dich erwähnt"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Personen, Hashtags, Beiträge suchen…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Wird geladen…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Abmelden"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Weiter"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Gib deinen Mastodon-Server ein, um dich anzumelden."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Entdecken"
 
 msgid "Hashtags"
 msgstr "Hashtags"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Bild"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Anmelden"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Startseite"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Keine Beiträge vorhanden."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Du hast keine Benachrichtigungen."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Benachrichtigungen"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Neuer Beitrag"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Personen"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Veröffentlichen"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Antworten"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Keine Ergebnisse."
 
 msgid "Toots"
 msgstr "Beiträge"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Eine Umfrage ist beendet"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "jetzt"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "Zeichen übrig"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "vor %1 T"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "vor %1 Std."
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "vor %1 Min."
 
-msgid "seguidores"
+msgid "followers"
 msgstr "Follower"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "folgt"
 
 msgid "toots"
 msgstr "Beiträge"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Was denkst du gerade?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Folgen"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Entfolgen"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Offline — %1 Aktion(en) ausstehend"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Offline — gespeicherte Inhalte werden angezeigt"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "%1 Aktion(en) werden synchronisiert…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Bild hinzufügen"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Weiteres Bild hinzufügen (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Bild auswählen"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Maximal %1 Bilder pro Beitrag"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Die Bildauswahl konnte nicht geöffnet werden."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Bild %1 von %2 wird hochgeladen…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Übersetzen"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Wird übersetzt…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Original anzeigen"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Übersetzt mit %1 (Original: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Übersetzt (Original: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Jemand"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es erneut."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Im Browser öffnen"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Angeheftet"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Im Profil anheften"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Ändern, wer dich zitieren darf"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Abbrechen"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Teilen"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Link kopieren"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Alle"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Unterhaltung nicht mehr stummschalten"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Vom Profil lösen"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Bearbeiten"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Beitrag bearbeiten"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Löschen"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Das kann nicht rückgängig gemacht werden."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Speichern"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Lesezeichen setzen"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Die Bilder des Beitrags bleiben erhalten."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Das Teilen-Menü konnte nicht geöffnet werden."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Lesezeichen entfernen"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Unterhaltung stummschalten"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Nur Follower"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Nur ich"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Beitrag gelöscht"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Link kopiert"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Diesen Beitrag löschen?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Wer darf diesen Beitrag zitieren?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Dafür brauchst du eine Internetverbindung."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Dieser Beitrag existiert nicht mehr oder gehört dir nicht."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Dein Server erlaubt nicht, zu ändern, wer diesen Beitrag zitieren darf."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Sichtbarkeit"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Öffentlich"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Nicht gelistet"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Private Erwähnung"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Wer darf zitieren"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Zitate: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Inhaltswarnung"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Schreib deine Warnung hier"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Bildbeschreibung"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Beschreibe das Bild für Menschen, die es nicht sehen können."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Der Übersetzungsdienst des Servers ist nicht verfügbar."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Der Server hat zu lange gebraucht, um das Bild zu verarbeiten."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Der Beitrag darf nicht leer sein."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Dieser Beitrag kann nicht übersetzt werden (nur öffentliche Beiträge)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Das Bild ist größer als 16 MB und wird vom Server nicht akzeptiert."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Zum Anmelden brauchst du eine Internetverbindung."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Zum Hochladen von Bildern brauchst du eine Internetverbindung."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Zum Übersetzen brauchst du eine Internetverbindung."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Dein Konto ist unbekannt."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Die Beziehung zu diesem Konto wurde nicht gefunden."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Das ausgewählte Bild konnte nicht gelesen werden."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Konto hinzufügen"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Konten"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "Sitzung abgelaufen: tippen, um dich erneut anzumelden"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Der Autorisierungscode konnte nicht gelesen werden. Bitte versuche es erneut."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Einige Dateien sind keine unterstützten Bilder (JPG, PNG, GIF oder WebP) und wurden übersprungen."

@@ -105,7 +105,7 @@ Page {
                 width: parent.width / 4
                 height: parent.height
                 iconName: "home"
-                label: i18n.tr("Inicio")
+                label: i18n.tr("Home")
                 selected: mainPage.currentTab === 0
                 // Subtle hint that we're still offline
                 dot: root.offline || root.pendingCount > 0
@@ -128,7 +128,7 @@ Page {
                 width: parent.width / 4
                 height: parent.height
                 iconName: "find"
-                label: i18n.tr("Explorar")
+                label: i18n.tr("Explore")
                 selected: mainPage.currentTab === 2
                 onClicked: {
                     if (mainPage.currentTab === 2) {
@@ -145,7 +145,7 @@ Page {
                 width: parent.width / 4
                 height: parent.height
                 iconName: "notification"
-                label: i18n.tr("Notificaciones")
+                label: i18n.tr("Notifications")
                 selected: mainPage.currentTab === 1
                 badge: mainPage.notificationBadge
                 onClicked: {
@@ -162,7 +162,7 @@ Page {
                 width: parent.width / 4
                 height: parent.height
                 iconName: "account"
-                label: i18n.tr("Perfil")
+                label: i18n.tr("Profile")
                 selected: mainPage.currentTab === 3
                 // Long press: switch accounts from anywhere, as in the
                 // official app

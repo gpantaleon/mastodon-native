@@ -99,11 +99,11 @@ Item {
                         textSize: Label.Small
                     }
                     Label {
-                        text: "<b>" + profileView.followingCount + "</b> " + i18n.tr("siguiendo")
+                        text: "<b>" + profileView.followingCount + "</b> " + i18n.tr("following")
                         textSize: Label.Small
                     }
                     Label {
-                        text: "<b>" + profileView.followersCount + "</b> " + i18n.tr("seguidores")
+                        text: "<b>" + profileView.followersCount + "</b> " + i18n.tr("followers")
                         textSize: Label.Small
                     }
                 }
@@ -114,12 +114,12 @@ Item {
                     spacing: units.gu(1)
 
                     Button {
-                        text: i18n.tr("Cuentas")
+                        text: i18n.tr("Accounts")
                         onClicked: root.openAccounts()
                     }
 
                     Button {
-                        text: i18n.tr("Cerrar sesión")
+                        text: i18n.tr("Log out")
                         onClicked: root.callPython("logout", [])
                     }
                 }

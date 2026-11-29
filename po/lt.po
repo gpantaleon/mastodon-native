@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 pasidalino jūsų įrašu"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 sąveikavo su jumis"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 pamėgo jūsų įrašą"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 pradėjo jus sekti"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 paminėjo jus"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Ieškoti žmonių, saitažodžių, įrašų…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Įkeliama…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Atsijungti"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Tęsti"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Įveskite savo Mastodon serverį, kad prisijungtumėte."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Naršyti"
 
 msgid "Hashtags"
 msgstr "Saitažodžiai"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Vaizdas"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Prisijungti"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Pradžia"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Nėra rodomų įrašų."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Neturite pranešimų."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Pranešimai"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Naujas įrašas"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profilis"
 
-msgid "Personas"
+msgid "People"
 msgstr "Žmonės"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Skelbti"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Atsakyti"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Rezultatų nėra."
 
 msgid "Toots"
 msgstr "Įrašai"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Apklausa baigėsi"
 
 msgid "Video"
 msgstr "Vaizdo įrašas"
 
-msgid "ahora"
+msgid "now"
 msgstr "dabar"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "liko simbolių"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "prieš %1 d."
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "prieš %1 val."
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "prieš %1 min."
 
-msgid "seguidores"
+msgid "followers"
 msgstr "sekėjai"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "sekama"
 
 msgid "toots"
 msgstr "įrašai"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Ką galvojate?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Sekti"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Nebesekti"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Neprisijungta — laukiantys veiksmai: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Neprisijungta — rodomas išsaugotas turinys"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Sinchronizuojami veiksmai: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Pridėti vaizdą"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Pridėti dar vieną vaizdą (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Pasirinkti vaizdą"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Daugiausia %1 vaizdai įraše"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Nepavyko atidaryti vaizdų parinkiklio."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Įkeliamas vaizdas %1 iš %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Versti"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Verčiama…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Rodyti originalą"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Išversta naudojant %1 (originalas: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Išversta (originalas: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Kažkas"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Įvyko netikėta klaida. Bandykite dar kartą."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Atidaryti naršyklėje"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Prisegta"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Prisegti prie profilio"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Keisti, kas gali jus cituoti"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Atšaukti"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Bendrinti"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopijuoti nuorodą"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Bet kas"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Atšaukti pokalbio nutildymą"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Atsegti nuo profilio"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Redaguoti"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Redaguoti įrašą"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Ištrinti"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Šio veiksmo negalima atšaukti."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Išsaugoti"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Pridėti į žymes"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Įrašo vaizdai išsaugomi."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Nepavyko atidaryti bendrinimo meniu."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Pašalinti iš žymių"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Nutildyti pokalbį"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Tik sekėjai"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Tik aš"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Įrašas ištrintas"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Nuoroda nukopijuota"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Ištrinti šį įrašą?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Kas gali cituoti šį įrašą?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Tam reikia interneto ryšio."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Šis įrašas nebeegzistuoja arba nėra jūsų."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Jūsų serveris neleidžia keisti, kas gali cituoti šį įrašą."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Matomumas"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Viešas"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Neįtrauktas į sąrašus"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Privatus paminėjimas"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Kas gali cituoti"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citatos: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Įspėjimas dėl turinio"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Čia įrašykite įspėjimą"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Vaizdo aprašymas"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Aprašykite vaizdą tiems, kurie jo nemato."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Serverio vertimo paslauga nepasiekiama."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Serveris per ilgai apdorojo vaizdą."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Įrašas negali būti tuščias."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Šio įrašo negalima išversti (tik vieši įrašai)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Vaizdas didesnis nei 16 MB ir serveris jo nepriima."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Norint prisijungti, reikia interneto ryšio."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Norint įkelti vaizdus, reikia interneto ryšio."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Norint versti, reikia interneto ryšio."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Naudotojo paskyra nežinoma."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Ryšys su šia paskyra nerastas."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Nepavyko nuskaityti pasirinkto vaizdo."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "Pridėti paskyrą"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "Paskyros"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "Seansas baigėsi: bakstelėkite, kad prisijungtumėte iš naujo"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Nepavyko nuskaityti autorizacijos kodo. Bandykite dar kartą."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Kai kurie failai nėra palaikomi vaizdai (JPG, PNG, GIF arba WebP) ir buvo praleisti."

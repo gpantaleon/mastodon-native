@@ -48,8 +48,8 @@ Page {
 
             Button {
                 text: hashtagPage.following
-                      ? i18n.tr("Dejar de seguir")
-                      : i18n.tr("Seguir")
+                      ? i18n.tr("Unfollow")
+                      : i18n.tr("Follow")
                 color: hashtagPage.following
                        ? theme.palette.normal.base
                        : theme.palette.normal.positive

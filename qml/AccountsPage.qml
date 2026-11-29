@@ -12,7 +12,7 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Cuentas")
+        title: i18n.tr("Accounts")
     }
 
     ListView {
@@ -87,7 +87,7 @@ Page {
                     Label {
                         width: parent.width
                         visible: !modelData.logged_in
-                        text: i18n.tr("La sesión caducó: toca para iniciar sesión de nuevo")
+                        text: i18n.tr("Session expired: tap to log in again")
                         textSize: Label.Small
                         color: theme.palette.normal.negative
                         wrapMode: Text.WordWrap
@@ -126,7 +126,7 @@ Page {
             bottom: parent.bottom
             margins: units.gu(2)
         }
-        text: i18n.tr("Añadir cuenta")
+        text: i18n.tr("Add account")
         color: theme.palette.normal.positive
         onClicked: root.addAccount()
     }

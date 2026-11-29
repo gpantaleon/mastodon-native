@@ -1,0 +1,334 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: io.github.gpantaleon.mastodon\n"
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1 boosted your toot"
+msgstr "%1 impulsó tu toot"
+
+msgid "%1 interacted with you"
+msgstr "%1 interactuó contigo"
+
+msgid "%1 favourited your toot"
+msgstr "%1 marcó tu toot como favorito"
+
+msgid "%1 followed you"
+msgstr "%1 te empezó a seguir"
+
+msgid "%1 mentioned you"
+msgstr "%1 te mencionó"
+
+msgid "Search people, hashtags, toots…"
+msgstr "Buscar personas, hashtags, toots…"
+
+msgid "Loading…"
+msgstr "Cargando…"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Enter your Mastodon server to log in."
+msgstr "Escribe tu servidor de Mastodon para iniciar sesión."
+
+msgid "Explore"
+msgstr "Explorar"
+
+msgid "Hashtags"
+msgstr "Hashtags"
+
+msgid "Image"
+msgstr "Imagen"
+
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "No toots to show."
+msgstr "No hay toots que mostrar."
+
+msgid "You have no notifications."
+msgstr "No tienes notificaciones."
+
+msgid "Notifications"
+msgstr "Notificaciones"
+
+msgid "New toot"
+msgstr "Nuevo toot"
+
+msgid "Profile"
+msgstr "Perfil"
+
+msgid "People"
+msgstr "Personas"
+
+msgid "Publish"
+msgstr "Publicar"
+
+msgid "Reply"
+msgstr "Responder"
+
+msgid "No results."
+msgstr "Sin resultados."
+
+msgid "Toots"
+msgstr "Toots"
+
+msgid "A poll has ended"
+msgstr "Una encuesta terminó"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "now"
+msgstr "ahora"
+
+msgid "characters remaining"
+msgstr "caracteres restantes"
+
+msgid "%1 d ago"
+msgstr "hace %1 d"
+
+msgid "%1 h ago"
+msgstr "hace %1 h"
+
+msgid "%1 min ago"
+msgstr "hace %1 min"
+
+msgid "followers"
+msgstr "seguidores"
+
+msgid "following"
+msgstr "siguiendo"
+
+msgid "toots"
+msgstr "toots"
+
+msgid "What's on your mind?"
+msgstr "¿Qué estás pensando?"
+
+msgid "Follow"
+msgstr "Seguir"
+
+msgid "Unfollow"
+msgstr "Dejar de seguir"
+
+msgid "Offline — %1 action(s) pending"
+msgstr "Sin conexión — %1 acción(es) pendiente(s)"
+
+msgid "Offline — showing saved content"
+msgstr "Sin conexión — mostrando contenido guardado"
+
+msgid "Syncing %1 action(s)…"
+msgstr "Sincronizando %1 acción(es)…"
+
+msgid "Add image"
+msgstr "Añadir imagen"
+
+msgid "Add another image (%1/%2)"
+msgstr "Añadir otra imagen (%1/%2)"
+
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+msgid "Maximum %1 images per toot"
+msgstr "Máximo %1 imágenes por toot"
+
+msgid "Could not open the image picker."
+msgstr "No se pudo abrir el selector de imágenes."
+
+msgid "Uploading image %1 of %2…"
+msgstr "Subiendo imagen %1 de %2…"
+
+msgid "Translate"
+msgstr "Traducir"
+
+msgid "Translating…"
+msgstr "Traduciendo…"
+
+msgid "Show original"
+msgstr "Ver original"
+
+msgid "Translated with %1 (original: %2)"
+msgstr "Traducido con %1 (original: %2)"
+
+msgid "Translated (original: %1)"
+msgstr "Traducido (original: %1)"
+
+msgid "Someone"
+msgstr "Alguien"
+
+msgid "An unexpected error occurred. Please try again."
+msgstr "Ocurrió un error inesperado. Inténtalo de nuevo."
+
+msgid "Open in browser"
+msgstr "Abrir en el navegador"
+
+msgid "Pinned"
+msgstr "Anclado"
+
+msgid "Pin on profile"
+msgstr "Anclar en el perfil"
+
+msgid "Change who can quote you"
+msgstr "Cambiar quién puede citarte"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Copy link"
+msgstr "Copiar vínculo"
+
+msgid "Anyone"
+msgstr "Cualquiera"
+
+msgid "Unmute conversation"
+msgstr "Dejar de silenciar conversación"
+
+msgid "Unpin from profile"
+msgstr "Desanclar del perfil"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit post"
+msgstr "Editar toot"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "This can't be undone."
+msgstr "Esta acción no se puede deshacer."
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Bookmark"
+msgstr "Guardar marcador"
+
+msgid "The post's images are kept."
+msgstr "Las imágenes del toot se conservan."
+
+msgid "Couldn't open the share menu."
+msgstr "No se pudo abrir el menú para compartir."
+
+msgid "Remove bookmark"
+msgstr "Quitar marcador"
+
+msgid "Mute conversation"
+msgstr "Silenciar conversación"
+
+msgid "Followers only"
+msgstr "Solo seguidores"
+
+msgid "Just me"
+msgstr "Solo yo"
+
+msgid "Post deleted"
+msgstr "Toot eliminado"
+
+msgid "Link copied"
+msgstr "Vínculo copiado"
+
+msgid "Delete this post?"
+msgstr "¿Eliminar este toot?"
+
+msgid "Who can quote this post?"
+msgstr "¿Quién puede citar este toot?"
+
+msgid "You need an internet connection to do this."
+msgstr "Necesitas conexión a internet para hacer esto."
+
+msgid "This post no longer exists or isn't yours."
+msgstr "Este toot ya no existe o no es tuyo."
+
+msgid "Your server doesn't allow changing who can quote this post."
+msgstr "Tu servidor no permite cambiar quién puede citar este toot."
+
+msgid "Visibility"
+msgstr "Visibilidad"
+
+msgid "Public"
+msgstr "Pública"
+
+msgid "Unlisted"
+msgstr "No listada"
+
+msgid "Private mention"
+msgstr "Mención privada"
+
+msgid "Who can quote"
+msgstr "Quién puede citar"
+
+msgid "Quotes: %1"
+msgstr "Citas: %1"
+
+msgid "Content warning"
+msgstr "Advertencia de contenido"
+
+msgid "Write your warning here"
+msgstr "Escribe la advertencia aquí"
+
+msgid "Image description"
+msgstr "Descripción de la imagen"
+
+msgid "Describe the image for people who can't see it."
+msgstr "Describe la imagen para quien no puede verla."
+
+msgid "The server's translation service isn't available."
+msgstr "El servicio de traducción del servidor no está disponible."
+
+msgid "The server took too long to process the image."
+msgstr "El servidor tardó demasiado en procesar la imagen."
+
+msgid "The post can't be empty."
+msgstr "El toot no puede estar vacío."
+
+msgid "This post can't be translated (public posts only)."
+msgstr "Este toot no se puede traducir (solo públicos)."
+
+msgid "The image is larger than 16 MB and the server won't accept it."
+msgstr "La imagen supera los 16 MB y el servidor no la acepta."
+
+msgid "You need an internet connection to log in."
+msgstr "Necesitas conexión a internet para iniciar sesión."
+
+msgid "You need an internet connection to upload images."
+msgstr "Necesitas conexión a internet para subir imágenes."
+
+msgid "You need an internet connection to translate."
+msgstr "Necesitas conexión a internet para traducir."
+
+msgid "Your account is unknown."
+msgstr "No se conoce la cuenta del usuario."
+
+msgid "The relationship with that account wasn't found."
+msgstr "No se encontró la relación con esa cuenta."
+
+msgid "The selected image couldn't be read."
+msgstr "No se pudo leer la imagen seleccionada."
+
+msgid "Add account"
+msgstr "Añadir cuenta"
+
+msgid "Accounts"
+msgstr "Cuentas"
+
+msgid "Session expired: tap to log in again"
+msgstr "La sesión caducó: toca para iniciar sesión de nuevo"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "No se pudo leer el código de autorización. Intenta de nuevo."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Algunos archivos no son imágenes compatibles (JPG, PNG, GIF o WebP) y se omitieron."

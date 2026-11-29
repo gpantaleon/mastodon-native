@@ -184,7 +184,7 @@ Item {
         id: emptyLabel
         anchors.centerIn: parent
         visible: false
-        text: i18n.tr("No tienes notificaciones.")
+        text: i18n.tr("You have no notifications.")
         textSize: Label.Large
     }
 
@@ -235,7 +235,7 @@ Item {
         var who = n.account
                   ? Fmt.richName(n.account.display_name || n.account.username,
                                  n.account.emojis, notifView.emojiPx)
-                  : Fmt.escapeText(i18n.tr("Alguien"));
+                  : Fmt.escapeText(i18n.tr("Someone"));
         var preview = "";
         if (n.status && n.status.content) {
             preview = Fmt.emojify(Fmt.escapeText(stripHtml(n.status.content)),
@@ -244,27 +244,27 @@ Item {
         switch (n.type) {
         case "favourite":
             return { "icon": "starred", "color": "#E95420",
-                     "text": i18n.tr("%1 marcó tu toot como favorito").arg(who),
+                     "text": i18n.tr("%1 favourited your toot").arg(who),
                      "preview": preview };
         case "reblog":
             return { "icon": "media-playlist-repeat", "color": "#3EB34F",
-                     "text": i18n.tr("%1 impulsó tu toot").arg(who),
+                     "text": i18n.tr("%1 boosted your toot").arg(who),
                      "preview": preview };
         case "follow":
             return { "icon": "account", "color": "#19B6EE",
-                     "text": i18n.tr("%1 te empezó a seguir").arg(who),
+                     "text": i18n.tr("%1 followed you").arg(who),
                      "preview": "" };
         case "mention":
             return { "icon": "mail-reply", "color": "#19B6EE",
-                     "text": i18n.tr("%1 te mencionó").arg(who),
+                     "text": i18n.tr("%1 mentioned you").arg(who),
                      "preview": preview };
         case "poll":
             return { "icon": "view-list-symbolic", "color": "#762572",
-                     "text": i18n.tr("Una encuesta terminó"),
+                     "text": i18n.tr("A poll has ended"),
                      "preview": preview };
         default:
             return { "icon": "notification", "color": "#19B6EE",
-                     "text": i18n.tr("%1 interactuó contigo").arg(who),
+                     "text": i18n.tr("%1 interacted with you").arg(who),
                      "preview": preview };
         }
     }

@@ -6,323 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 님이 내 게시물을 부스트했습니다"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 님이 나와 상호작용했습니다"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 님이 내 게시물을 좋아합니다"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 님이 나를 팔로우했습니다"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 님이 나를 멘션했습니다"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "사람, 해시태그, 게시물 검색…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "불러오는 중…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "로그아웃"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "계속"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "로그인할 마스토돈 서버를 입력하세요."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "탐색"
 
 msgid "Hashtags"
 msgstr "해시태그"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "이미지"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "로그인"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "홈"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "표시할 게시물이 없습니다."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "알림이 없습니다."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "알림"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "새 게시물"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "프로필"
 
-msgid "Personas"
+msgid "People"
 msgstr "사람"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "게시"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "답글"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "결과가 없습니다."
 
 msgid "Toots"
 msgstr "게시물"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "투표가 종료되었습니다"
 
 msgid "Video"
 msgstr "동영상"
 
-msgid "ahora"
+msgid "now"
 msgstr "방금"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "남은 글자 수"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1일 전"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1시간 전"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1분 전"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "팔로워"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "팔로잉"
 
 msgid "toots"
 msgstr "게시물"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "무슨 생각을 하고 있나요?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "팔로우"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "언팔로우"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "오프라인 — 대기 중인 작업: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "오프라인 — 저장된 콘텐츠 표시 중"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "작업 %1개 동기화 중…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "이미지 추가"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "이미지 하나 더 추가 (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "이미지 선택"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "게시물당 최대 %1장"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "이미지 선택기를 열 수 없습니다."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "이미지 업로드 중 (%1/%2)…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "번역"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "번역 중…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "원문 보기"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "%1(으)로 번역됨 (원문: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "번역됨 (원문: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "누군가"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "예기치 않은 오류가 발생했습니다. 다시 시도하세요."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "브라우저에서 열기"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "고정됨"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "프로필에 고정"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "나를 인용할 수 있는 사람 변경"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "취소"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "공유"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "링크 복사"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "누구나"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "대화 뮤트 해제"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "프로필에서 고정 해제"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "수정"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "게시물 수정"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "삭제"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "이 작업은 되돌릴 수 없습니다."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "저장"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "북마크"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "게시물의 이미지는 유지됩니다."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "공유 메뉴를 열 수 없습니다."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "북마크 해제"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "대화 뮤트"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "팔로워만"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "나만"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "게시물이 삭제되었습니다"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "링크가 복사되었습니다"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "이 게시물을 삭제할까요?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "이 게시물을 인용할 수 있는 사람은?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "이 작업을 하려면 인터넷 연결이 필요합니다."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "이 게시물은 더 이상 존재하지 않거나 내 게시물이 아닙니다."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "서버에서 이 게시물을 인용할 수 있는 사람을 변경할 수 없습니다."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "공개 범위"
 
-msgid "Pública"
+msgid "Public"
 msgstr "공개"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "조용한 공개"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "개인 멘션"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "인용할 수 있는 사람"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "인용: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "열람 주의"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "여기에 경고 문구 입력"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "이미지 설명"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "이미지를 볼 수 없는 사람을 위해 설명해 주세요."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "서버의 번역 서비스를 사용할 수 없습니다."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "서버가 이미지를 처리하는 데 너무 오래 걸렸습니다."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "게시물은 비워 둘 수 없습니다."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "이 게시물은 번역할 수 없습니다(공개 게시물만 가능)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "이미지가 16MB를 넘어 서버에서 받지 않습니다."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "로그인하려면 인터넷 연결이 필요합니다."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "이미지를 업로드하려면 인터넷 연결이 필요합니다."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "번역하려면 인터넷 연결이 필요합니다."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "사용자 계정을 알 수 없습니다."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "해당 계정과의 관계를 찾을 수 없습니다."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "선택한 이미지를 읽을 수 없습니다."
 
-msgid "Añadir cuenta"
+msgid "Add account"
 msgstr "계정 추가"
 
-msgid "Cuentas"
+msgid "Accounts"
 msgstr "계정"
 
-msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgid "Session expired: tap to log in again"
 msgstr "세션이 만료되었습니다: 탭하여 다시 로그인하세요"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "인증 코드를 읽을 수 없습니다. 다시 시도해 주세요."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "일부 파일은 지원되는 이미지(JPG, PNG, GIF 또는 WebP)가 아니어서 건너뛰었습니다."
