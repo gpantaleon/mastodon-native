@@ -1,5 +1,5 @@
 /*
- * Página para compartir el enlace de un toot con otra app.
+ * Page for sharing a toot's link with another app.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -12,7 +12,7 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Compartir")
+        title: i18n.tr("Share")
     }
 
     Loader {
@@ -47,6 +47,6 @@ Page {
         width: parent.width - units.gu(4)
         wrapMode: Text.WordWrap
         horizontalAlignment: Text.AlignHCenter
-        text: i18n.tr("No se pudo abrir el menú para compartir.")
+        text: i18n.tr("Couldn't open the share menu.")
     }
 }

@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 boostade ditt inlägg"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 interagerade med dig"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 favoritmarkerade ditt inlägg"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 började följa dig"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 nämnde dig"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Sök personer, hashtaggar, inlägg…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Laddar…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Logga ut"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Fortsätt"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Ange din Mastodon-server för att logga in."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Utforska"
 
 msgid "Hashtags"
 msgstr "Hashtaggar"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Bild"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Logga in"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Hem"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Inga inlägg att visa."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Du har inga aviseringar."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Aviseringar"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Nytt inlägg"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Personer"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Publicera"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Svara"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Inga resultat."
 
 msgid "Toots"
 msgstr "Inlägg"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "En omröstning har avslutats"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "nu"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "tecken kvar"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "för %1 d sedan"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "för %1 h sedan"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "för %1 min sedan"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "följare"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "följer"
 
 msgid "toots"
 msgstr "inlägg"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Vad tänker du på?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Följ"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Sluta följa"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Offline — %1 åtgärd(er) väntar"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Offline — visar sparat innehåll"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Synkroniserar %1 åtgärd(er)…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Lägg till bild"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Lägg till en bild till (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Välj bild"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Högst %1 bilder per inlägg"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Kunde inte öppna bildväljaren."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Laddar upp bild %1 av %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Översätt"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Översätter…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Visa original"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Översatt med %1 (original: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Översatt (original: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Någon"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Ett oväntat fel inträffade. Försök igen."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Öppna i webbläsaren"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Fäst"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Fäst på profilen"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Ändra vem som får citera dig"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Avbryt"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Dela"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopiera länk"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Alla"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Sluta tysta konversationen"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Lossa från profilen"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Redigera"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Redigera inlägg"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Radera"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Det här kan inte ångras."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Spara"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Bokmärk"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Inläggets bilder behålls."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Kunde inte öppna delningsmenyn."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Ta bort bokmärke"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Tysta konversationen"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Endast följare"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Bara jag"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Inlägget raderades"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Länken kopierades"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Radera det här inlägget?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Vem får citera det här inlägget?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Du behöver en internetanslutning för att göra detta."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Inlägget finns inte längre eller är inte ditt."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Din server tillåter inte att du ändrar vem som får citera det här inlägget."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Synlighet"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Offentlig"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Olistad"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Privat omnämnande"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Vem får citera"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citat: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Innehållsvarning"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Skriv din varning här"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Bildbeskrivning"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Beskriv bilden för den som inte kan se den."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Serverns översättningstjänst är inte tillgänglig."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Servern tog för lång tid att bearbeta bilden."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Inlägget får inte vara tomt."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Det här inlägget kan inte översättas (endast offentliga inlägg)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Bilden är större än 16 MB och servern accepterar den inte."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Du behöver en internetanslutning för att logga in."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Du behöver en internetanslutning för att ladda upp bilder."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Du behöver en internetanslutning för att översätta."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Ditt konto är okänt."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Relationen till det kontot hittades inte."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Den valda bilden kunde inte läsas."
+
+msgid "Add account"
+msgstr "Lägg till konto"
+
+msgid "Accounts"
+msgstr "Konton"
+
+msgid "Session expired: tap to log in again"
+msgstr "Sessionen har gått ut: tryck för att logga in igen"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Det gick inte att läsa auktoriseringskoden. Försök igen."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Vissa filer är inte bilder som stöds (JPG, PNG, GIF eller WebP) och hoppades över."

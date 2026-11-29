@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 tehosti julkaisuasi"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 oli vuorovaikutuksessa kanssasi"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 lisäsi julkaisusi suosikkeihin"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 alkoi seurata sinua"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 mainitsi sinut"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Hae ihmisiä, aihetunnisteita, julkaisuja…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Ladataan…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Kirjaudu ulos"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Jatka"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Kirjoita Mastodon-palvelimesi kirjautuaksesi sisään."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Tutki"
 
 msgid "Hashtags"
 msgstr "Aihetunnisteet"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Kuva"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Kirjaudu sisään"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Koti"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Ei näytettäviä julkaisuja."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Sinulla ei ole ilmoituksia."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Ilmoitukset"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Uusi julkaisu"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profiili"
 
-msgid "Personas"
+msgid "People"
 msgstr "Ihmiset"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Julkaise"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Vastaa"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Ei tuloksia."
 
 msgid "Toots"
 msgstr "Julkaisut"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Äänestys päättyi"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "nyt"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "merkkiä jäljellä"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 pv sitten"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 t sitten"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 min sitten"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "seuraajaa"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "seurattua"
 
 msgid "toots"
 msgstr "julkaisua"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Mitä mietit?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Seuraa"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Lopeta seuraaminen"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Ei yhteyttä — %1 toiminto(a) odottaa"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Ei yhteyttä — näytetään tallennettu sisältö"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Synkronoidaan %1 toiminto(a)…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Lisää kuva"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Lisää toinen kuva (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Valitse kuva"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Enintään %1 kuvaa julkaisua kohden"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Kuvavalitsinta ei voitu avata."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Lähetetään kuvaa %1/%2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Käännä"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Käännetään…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Näytä alkuperäinen"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Käännetty palvelulla %1 (alkuperäinen: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Käännetty (alkuperäinen: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Joku"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Tapahtui odottamaton virhe. Yritä uudelleen."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Avaa selaimessa"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Kiinnitetty"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Kiinnitä profiiliin"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Muuta, kuka voi lainata sinua"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Peruuta"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Jaa"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopioi linkki"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Kuka tahansa"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Poista keskustelun mykistys"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Irrota profiilista"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Muokkaa"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Muokkaa julkaisua"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Poista"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Tätä ei voi kumota."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Tallenna"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Lisää kirjanmerkki"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Julkaisun kuvat säilytetään."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Jakovalikkoa ei voitu avata."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Poista kirjanmerkki"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Mykistä keskustelu"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Vain seuraajat"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Vain minä"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Julkaisu poistettu"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Linkki kopioitu"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Poistetaanko tämä julkaisu?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Kuka voi lainata tätä julkaisua?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Tarvitset tähän internetyhteyden."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Tätä julkaisua ei enää ole tai se ei ole sinun."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Palvelimesi ei salli muuttaa, kuka voi lainata tätä julkaisua."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Näkyvyys"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Julkinen"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Listaamaton"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Yksityinen maininta"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Kuka voi lainata"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Lainaukset: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Sisältövaroitus"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Kirjoita varoitus tähän"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Kuvan kuvaus"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Kuvaile kuva niille, jotka eivät näe sitä."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Palvelimen käännöspalvelu ei ole käytettävissä."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Palvelimella kesti liian kauan käsitellä kuvaa."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Julkaisu ei voi olla tyhjä."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Tätä julkaisua ei voi kääntää (vain julkiset julkaisut)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Kuva on yli 16 Mt, eikä palvelin hyväksy sitä."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Tarvitset internetyhteyden kirjautuaksesi."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Tarvitset internetyhteyden kuvien lähettämiseen."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Tarvitset internetyhteyden kääntämiseen."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Tiliäsi ei tunneta."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Suhdetta kyseiseen tiliin ei löytynyt."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Valittua kuvaa ei voitu lukea."
+
+msgid "Add account"
+msgstr "Lisää tili"
+
+msgid "Accounts"
+msgstr "Tilit"
+
+msgid "Session expired: tap to log in again"
+msgstr "Istunto vanheni: kirjaudu uudelleen napauttamalla"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Valtuutuskoodia ei voitu lukea. Yritä uudelleen."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Jotkin tiedostot eivät ole tuettuja kuvia (JPG, PNG, GIF tai WebP), ja ne ohitettiin."

@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 zdieľal(a) váš príspevok"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 s vami interagoval(a)"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 si obľúbil(a) váš príspevok"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 vás začal(a) sledovať"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 vás spomenul(a)"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Hľadať ľudí, hashtagy, príspevky…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Načítava sa…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Odhlásiť sa"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Pokračovať"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Zadajte svoj server Mastodonu na prihlásenie."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Preskúmať"
 
 msgid "Hashtags"
 msgstr "Hashtagy"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Obrázok"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Prihlásiť sa"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Domov"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Žiadne príspevky na zobrazenie."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Nemáte žiadne upozornenia."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Upozornenia"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Nový príspevok"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Ľudia"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Uverejniť"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Odpovedať"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Žiadne výsledky."
 
 msgid "Toots"
 msgstr "Príspevky"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Anketa sa skončila"
 
 msgid "Video"
 msgstr "Video"
 
-msgid "ahora"
+msgid "now"
 msgstr "teraz"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "zostávajúcich znakov"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "pred %1 d"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "pred %1 h"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "pred %1 min"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "sledujúcich"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "sledovaných"
 
 msgid "toots"
 msgstr "príspevkov"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Čo máte na mysli?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Sledovať"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Prestať sledovať"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Offline — čakajúce akcie: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Offline — zobrazuje sa uložený obsah"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Synchronizujú sa akcie: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Pridať obrázok"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Pridať ďalší obrázok (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Vybrať obrázok"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Najviac %1 obrázky na príspevok"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Výber obrázkov sa nepodarilo otvoriť."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Nahráva sa obrázok %1 z %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Preložiť"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Prekladá sa…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Zobraziť originál"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Preložené pomocou %1 (originál: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Preložené (originál: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Niekto"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Vyskytla sa neočakávaná chyba. Skúste to znova."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Otvoriť v prehliadači"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Pripnuté"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Pripnúť na profil"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Zmeniť, kto vás môže citovať"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Zrušiť"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Zdieľať"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopírovať odkaz"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Ktokoľvek"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Zrušiť stlmenie konverzácie"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Odopnúť z profilu"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Upraviť"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Upraviť príspevok"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Vymazať"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Túto akciu nie je možné vrátiť späť."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Uložiť"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Pridať do záložiek"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Obrázky príspevku zostanú zachované."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Ponuku zdieľania sa nepodarilo otvoriť."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Odstrániť zo záložiek"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Stlmiť konverzáciu"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Len sledujúci"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Len ja"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Príspevok vymazaný"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Odkaz skopírovaný"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Vymazať tento príspevok?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Kto môže citovať tento príspevok?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Na toto potrebujete pripojenie k internetu."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Tento príspevok už neexistuje alebo nie je váš."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Váš server neumožňuje zmeniť, kto môže citovať tento príspevok."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Viditeľnosť"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Verejné"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Nezaradené"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Súkromná zmienka"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Kto môže citovať"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Citácie: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Varovanie o obsahu"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Sem napíšte varovanie"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Popis obrázka"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Opíšte obrázok pre tých, ktorí ho nevidia."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Prekladová služba servera nie je dostupná."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Serveru trvalo spracovanie obrázka príliš dlho."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Príspevok nemôže byť prázdny."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Tento príspevok nie je možné preložiť (len verejné príspevky)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Obrázok má viac ako 16 MB a server ho neprijme."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Na prihlásenie potrebujete pripojenie k internetu."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Na nahrávanie obrázkov potrebujete pripojenie k internetu."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Na preklad potrebujete pripojenie k internetu."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Účet používateľa nie je známy."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Vzťah s týmto účtom sa nenašiel."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Vybraný obrázok sa nepodarilo načítať."
+
+msgid "Add account"
+msgstr "Pridať účet"
+
+msgid "Accounts"
+msgstr "Účty"
+
+msgid "Session expired: tap to log in again"
+msgstr "Platnosť relácie vypršala: ťuknutím sa znova prihláste"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Autorizačný kód sa nepodarilo prečítať. Skúste to znova."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Niektoré súbory nie sú podporované obrázky (JPG, PNG, GIF alebo WebP) a boli vynechané."

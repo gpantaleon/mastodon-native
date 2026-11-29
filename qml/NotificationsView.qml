@@ -1,6 +1,6 @@
 /*
- * Vista de notificaciones: favoritos, boosts, seguimientos y menciones.
- * Cada tipo de notificación se muestra con un icono y texto descriptivo.
+ * Notifications view: favourites, boosts, follows and mentions.
+ * Each notification type is shown with an icon and descriptive text.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -28,7 +28,7 @@ Item {
     function refresh() {
         if (loading) return;
         loading = true;
-        // Siempre desde el hilo gráfico (evita el aviso de Qt sobre timers)
+        // Always from the GUI thread (avoids Qt's warning about timers)
         Qt.callLater(function () { loadTimeout.restart(); });
         emptyLabel.visible = false;
         oldestId = "";
@@ -41,7 +41,7 @@ Item {
         root.callPython("load_notifications", [oldestId]);
     }
 
-    // Sube al tope con animación suave; si ya está arriba, no hace nada.
+    // Scroll to the top with a smooth animation; does nothing if already there.
     function scrollToTop() {
         if (listView.contentY > listView.originY + units.gu(1)) {
             listView.positionViewAtBeginning();
@@ -59,8 +59,8 @@ Item {
         model: notifModel
         cacheBuffer: units.gu(50)
 
-        // Gesto propio de "tirar para refrescar" (el PullToRefresh de Lomiri
-        // deja un hueco muerto arriba al recargar el modelo).
+        // Custom pull-to-refresh gesture (Lomiri's PullToRefresh
+        // leaves a dead gap at the top when the model reloads).
         property real pullThreshold: units.gu(8)
 
         onDragEnded: {
@@ -89,7 +89,7 @@ Item {
                 }
                 spacing: units.gu(1.5)
 
-                // Icono según el tipo de notificación
+                // Icon depending on the notification type
                 Icon {
                     width: units.gu(3)
                     height: units.gu(3)
@@ -134,7 +134,7 @@ Item {
         }
     }
 
-    // Indicador de refresco flotante (no ocupa espacio en el layout)
+    // Floating refresh indicator (takes no space in the layout)
     Rectangle {
         anchors {
             top: parent.top
@@ -148,7 +148,7 @@ Item {
         border.width: units.dp(1)
         border.color: theme.palette.normal.base
         z: 10
-        // No se muestra en la carga inicial (ahí va el spinner central)
+        // Not shown on initial load (the central spinner is used there)
         opacity: (notifModel.count > 0
                   && (notifView.loading
                       || listView.contentY < listView.originY - units.gu(2)))
@@ -184,7 +184,7 @@ Item {
         id: emptyLabel
         anchors.centerIn: parent
         visible: false
-        text: i18n.tr("No tienes notificaciones.")
+        text: i18n.tr("You have no notifications.")
         textSize: Label.Large
     }
 
@@ -213,7 +213,7 @@ Item {
                 notifView.oldestId = "" + n.id;
             }
 
-            // Evita el hueco que deja el gesto de pull-to-refresh
+            // Avoids the gap left by the pull-to-refresh gesture
             if (!isPagination) {
                 Qt.callLater(function () {
                     listView.returnToBounds();
@@ -227,15 +227,15 @@ Item {
         }
     }
 
-    // Traduce una notificación de la API a icono + texto legible.
-    // Los colores se devuelven como strings hex para que se guarden bien
-    // en el ListModel (guardar objetos color da "Unable to assign QJSValue").
+    // Turns an API notification into an icon + readable text.
+    // Colors are returned as hex strings so they're stored correctly
+    // in the ListModel (storing color objects gives "Unable to assign QJSValue").
     function describeNotification(n) {
-        // Textos ya preparados para StyledText (escapados y con emojis)
+        // Texts already prepared for StyledText (escaped and with emojis)
         var who = n.account
                   ? Fmt.richName(n.account.display_name || n.account.username,
                                  n.account.emojis, notifView.emojiPx)
-                  : Fmt.escapeText(i18n.tr("Alguien"));
+                  : Fmt.escapeText(i18n.tr("Someone"));
         var preview = "";
         if (n.status && n.status.content) {
             preview = Fmt.emojify(Fmt.escapeText(stripHtml(n.status.content)),
@@ -244,27 +244,27 @@ Item {
         switch (n.type) {
         case "favourite":
             return { "icon": "starred", "color": "#E95420",
-                     "text": i18n.tr("%1 marcó tu toot como favorito").arg(who),
+                     "text": i18n.tr("%1 favourited your toot").arg(who),
                      "preview": preview };
         case "reblog":
             return { "icon": "media-playlist-repeat", "color": "#3EB34F",
-                     "text": i18n.tr("%1 impulsó tu toot").arg(who),
+                     "text": i18n.tr("%1 boosted your toot").arg(who),
                      "preview": preview };
         case "follow":
             return { "icon": "account", "color": "#19B6EE",
-                     "text": i18n.tr("%1 te empezó a seguir").arg(who),
+                     "text": i18n.tr("%1 followed you").arg(who),
                      "preview": "" };
         case "mention":
             return { "icon": "mail-reply", "color": "#19B6EE",
-                     "text": i18n.tr("%1 te mencionó").arg(who),
+                     "text": i18n.tr("%1 mentioned you").arg(who),
                      "preview": preview };
         case "poll":
             return { "icon": "view-list-symbolic", "color": "#762572",
-                     "text": i18n.tr("Una encuesta terminó"),
+                     "text": i18n.tr("A poll has ended"),
                      "preview": preview };
         default:
             return { "icon": "notification", "color": "#19B6EE",
-                     "text": i18n.tr("%1 interactuó contigo").arg(who),
+                     "text": i18n.tr("%1 interacted with you").arg(who),
                      "preview": preview };
         }
     }

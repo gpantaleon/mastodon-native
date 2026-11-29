@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 megtolta a bejegyzésedet"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 interakcióba lépett veled"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 kedvencnek jelölte a bejegyzésedet"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 követni kezdett"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 megemlített"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Emberek, hashtagek, bejegyzések keresése…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Betöltés…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Kijelentkezés"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Folytatás"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "A bejelentkezéshez add meg a Mastodon-kiszolgálódat."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Felfedezés"
 
 msgid "Hashtags"
 msgstr "Hashtagek"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Kép"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Bejelentkezés"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Kezdőlap"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Nincs megjeleníthető bejegyzés."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Nincsenek értesítéseid."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Értesítések"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Új bejegyzés"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profil"
 
-msgid "Personas"
+msgid "People"
 msgstr "Emberek"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Közzététel"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Válasz"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Nincs találat."
 
 msgid "Toots"
 msgstr "Bejegyzések"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Egy szavazás véget ért"
 
 msgid "Video"
 msgstr "Videó"
 
-msgid "ahora"
+msgid "now"
 msgstr "most"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "karakter maradt"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 napja"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 órája"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 perce"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "követő"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "követett"
 
 msgid "toots"
 msgstr "bejegyzés"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Mi jár a fejedben?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Követés"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Követés megszüntetése"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Offline — %1 függő művelet"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Offline — mentett tartalom megjelenítése"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "%1 művelet szinkronizálása…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Kép hozzáadása"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Újabb kép hozzáadása (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Kép kiválasztása"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Legfeljebb %1 kép bejegyzésenként"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Nem sikerült megnyitni a képválasztót."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Kép feltöltése: %1/%2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Fordítás"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Fordítás folyamatban…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Eredeti megjelenítése"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Lefordítva ezzel: %1 (eredeti: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Lefordítva (eredeti: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Valaki"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Váratlan hiba történt. Próbáld újra."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Megnyitás böngészőben"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Kitűzve"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Kitűzés a profilra"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Annak módosítása, hogy ki idézhet"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Mégse"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Megosztás"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Hivatkozás másolása"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Bárki"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Beszélgetés némításának feloldása"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Levétel a profilról"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Szerkesztés"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Bejegyzés szerkesztése"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Törlés"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Ez a művelet nem vonható vissza."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Mentés"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Könyvjelzőzés"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "A bejegyzés képei megmaradnak."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Nem sikerült megnyitni a megosztás menüt."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Könyvjelző eltávolítása"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Beszélgetés némítása"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Csak követők"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Csak én"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Bejegyzés törölve"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Hivatkozás másolva"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Törlöd ezt a bejegyzést?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Ki idézheti ezt a bejegyzést?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Ehhez internetkapcsolat szükséges."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Ez a bejegyzés már nem létezik, vagy nem a tiéd."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "A kiszolgálód nem engedi módosítani, hogy ki idézheti ezt a bejegyzést."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Láthatóság"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Nyilvános"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Listázatlan"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Privát említés"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Ki idézhet"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Idézések: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Tartalmi figyelmeztetés"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Írd ide a figyelmeztetést"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Képleírás"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Írd le a képet azoknak, akik nem látják."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "A kiszolgáló fordítási szolgáltatása nem érhető el."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "A kiszolgáló túl sokáig dolgozta fel a képet."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "A bejegyzés nem lehet üres."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Ez a bejegyzés nem fordítható le (csak nyilvános bejegyzések)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "A kép nagyobb 16 MB-nál, a kiszolgáló nem fogadja el."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "A bejelentkezéshez internetkapcsolat szükséges."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "A képek feltöltéséhez internetkapcsolat szükséges."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "A fordításhoz internetkapcsolat szükséges."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "A fiókod ismeretlen."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Nem található kapcsolat ezzel a fiókkal."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "A kiválasztott képet nem sikerült beolvasni."
+
+msgid "Add account"
+msgstr "Fiók hozzáadása"
+
+msgid "Accounts"
+msgstr "Fiókok"
+
+msgid "Session expired: tap to log in again"
+msgstr "A munkamenet lejárt: koppints az újbóli bejelentkezéshez"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Nem sikerült beolvasni az engedélyezési kódot. Próbáld újra."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Néhány fájl nem támogatott kép (JPG, PNG, GIF vagy WebP), ezért kimaradt."

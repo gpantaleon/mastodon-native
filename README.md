@@ -1,52 +1,53 @@
 # Mastodon Native
 
-Cliente **nativo** de Mastodon para Ubuntu Touch, construido con Python + QML (Lomiri) y empaquetado con Clickable.
+A **native** Mastodon client for Ubuntu Touch, built with Python + QML (Lomiri) and packaged with Clickable.
 
-A diferencia de clientes basados en WebView, esta app consume directamente la **API REST de Mastodon** y renderiza todo con componentes nativos de Lomiri, por lo que no depende del frontend web de Mastodon (que dejó de funcionar en el navegador embebido de Ubuntu Touch).
+Unlike WebView-based clients, this app talks directly to the **Mastodon REST API** and renders everything with native Lomiri components, so it does not depend on Mastodon's web frontend (which stopped working in Ubuntu Touch's embedded browser).
 
-## Características
+## Features
 
-- Inicio de sesión mediante OAuth
-- Timeline de inicio con scroll infinito y pull-to-refresh
-- Publicar toots y responder
-- Favoritos y boosts
-- Búsqueda de personas, hashtags y toots
-- Ver perfiles y timelines de hashtags
-- Imágenes con visor a pantalla completa (zoom)
-- Reproducción de video y GIF
-- Notificaciones (favoritos, boosts, menciones, seguidores)
-- Enlaces, hashtags y menciones clicables
-- Persistencia de sesión entre reinicios
+- OAuth login
+- Home timeline with infinite scroll and pull-to-refresh
+- Posting toots and replies
+- Favourites and boosts
+- Search for people, hashtags and toots
+- View profiles and hashtag timelines
+- Images with a full-screen viewer (zoom)
+- Video and GIF playback
+- Notifications (favourites, boosts, mentions, followers)
+- Clickable links, hashtags and mentions
+- Session persists across restarts
+- Multiple accounts on the same or different servers
 
-## Tecnología
+## Technology
 
-- **Python 3** (solo biblioteca estándar: `urllib`, `json`, `ssl` — sin dependencias externas)
-- **PyOtherSide** como puente Python ↔ QML
-- **QML / Lomiri** para la interfaz
-- **Clickable** para build y empaquetado
+- **Python 3** (standard library only: `urllib`, `json`, `ssl` — no external dependencies)
+- **PyOtherSide** as the Python ↔ QML bridge
+- **QML / Lomiri** for the user interface
+- **Clickable** for building and packaging
 
-## Compilar
+## Building
 
-Requiere [Clickable](https://clickable-ut.dev/).
+Requires [Clickable](https://clickable-ut.dev/).
 
 ```bash
-# Probar en escritorio
+# Test on the desktop
 clickable desktop
 
-# Desplegar en dispositivo (conectado por ADB)
+# Deploy to a device (connected via ADB)
 clickable
 
-# Ver logs
+# View logs
 clickable logs
 
-# Construir el .click
+# Build the .click package
 clickable build
 ```
 
-## Créditos
+## Credits
 
-Basado en el proyecto original [ubtouch-mastodon](https://github.com/bendingthemrules/ubtouch-mastodon) de bendingthemrules, reescrito por completo de forma nativa con Python y PyOtherSide.
+Based on the original [ubtouch-mastodon](https://github.com/bendingthemrules/ubtouch-mastodon) project by bendingthemrules, completely rewritten natively with Python and PyOtherSide.
 
-## Licencia
+## License
 
 GNU GPL v3

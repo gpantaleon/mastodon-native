@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1-ը տարածեց ձեր գրառումը"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1-ը փոխազդեց ձեզ հետ"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1-ը հավանեց ձեր գրառումը"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1-ը սկսեց հետևել ձեզ"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1-ը նշեց ձեզ"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Որոնել մարդկանց, պիտակներ, գրառումներ…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Բեռնվում է…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Դուրս գալ"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Շարունակել"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Մուտքագրեք ձեր Mastodon սերվերը՝ մուտք գործելու համար։"
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Բացահայտել"
 
 msgid "Hashtags"
 msgstr "Պիտակներ"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Պատկեր"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Մուտք գործել"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Գլխավոր"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Ցուցադրելու գրառումներ չկան։"
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Ծանուցումներ չունեք։"
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Ծանուցումներ"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Նոր գրառում"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Պրոֆիլ"
 
-msgid "Personas"
+msgid "People"
 msgstr "Մարդիկ"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Հրապարակել"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Պատասխանել"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Արդյունքներ չկան։"
 
 msgid "Toots"
 msgstr "Գրառումներ"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Հարցումն ավարտվեց"
 
 msgid "Video"
 msgstr "Տեսանյութ"
 
-msgid "ahora"
+msgid "now"
 msgstr "հիմա"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "մնացած նիշեր"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 օր առաջ"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 ժ առաջ"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 ր առաջ"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "հետևորդ"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "հետևում է"
 
 msgid "toots"
 msgstr "գրառում"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Ի՞նչ եք մտածում"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Հետևել"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Չհետևել"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Անցանց — սպասող գործողություններ՝ %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Անցանց — ցուցադրվում է պահված բովանդակությունը"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "Գործողությունների համաժամեցում՝ %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Ավելացնել պատկեր"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Ավելացնել ևս մեկ պատկեր (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Ընտրել պատկեր"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Առավելագույնը %1 պատկեր մեկ գրառման համար"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Չհաջողվեց բացել պատկերների ընտրիչը։"
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Պատկերի վերբեռնում՝ %1/%2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Թարգմանել"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Թարգմանվում է…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Ցույց տալ բնօրինակը"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "Թարգմանված է %1-ով (բնօրինակ՝ %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Թարգմանված է (բնօրինակ՝ %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Ինչ-որ մեկը"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Անսպասելի սխալ տեղի ունեցավ։ Փորձեք կրկին։"
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Բացել դիտարկիչում"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Ամրացված"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Ամրացնել պրոֆիլում"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Փոխել, թե ով կարող է մեջբերել ձեզ"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Չեղարկել"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Կիսվել"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Պատճենել հղումը"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Ցանկացածը"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Միացնել զրույցի ձայնը"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Ապամրացնել պրոֆիլից"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Խմբագրել"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Խմբագրել գրառումը"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Ջնջել"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Այս գործողությունը հնարավոր չէ հետարկել։"
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Պահել"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Ավելացնել էջանիշներում"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Գրառման պատկերները պահպանվում են։"
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Չհաջողվեց բացել կիսվելու ընտրացանկը։"
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Հեռացնել էջանիշներից"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Լռեցնել զրույցը"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Միայն հետևորդները"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Միայն ես"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Գրառումը ջնջվեց"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Հղումը պատճենվեց"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Ջնջե՞լ այս գրառումը"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Ո՞վ կարող է մեջբերել այս գրառումը"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Դրա համար անհրաժեշտ է ինտերնետ կապ։"
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Այս գրառումն այլևս գոյություն չունի կամ ձերը չէ։"
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Ձեր սերվերը թույլ չի տալիս փոխել, թե ով կարող է մեջբերել այս գրառումը։"
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Տեսանելիություն"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Հրապարակային"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Ցանկից դուրս"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Մասնավոր նշում"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Ով կարող է մեջբերել"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Մեջբերումներ՝ %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Բովանդակության զգուշացում"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Գրեք զգուշացումն այստեղ"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Պատկերի նկարագրություն"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Նկարագրեք պատկերը նրանց համար, ովքեր չեն կարող տեսնել այն։"
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Սերվերի թարգմանության ծառայությունը հասանելի չէ։"
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Սերվերը չափազանց երկար մշակեց պատկերը։"
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Գրառումը չի կարող դատարկ լինել։"
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Այս գրառումը հնարավոր չէ թարգմանել (միայն հրապարակային գրառումներ)։"
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Պատկերը 16 ՄԲ-ից մեծ է, և սերվերը չի ընդունում այն։"
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Մուտք գործելու համար անհրաժեշտ է ինտերնետ կապ։"
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Պատկերներ վերբեռնելու համար անհրաժեշտ է ինտերնետ կապ։"
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Թարգմանելու համար անհրաժեշտ է ինտերնետ կապ։"
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Օգտատիրոջ հաշիվն անհայտ է։"
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Այդ հաշվի հետ կապը չի գտնվել։"
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Չհաջողվեց կարդալ ընտրված պատկերը։"
+
+msgid "Add account"
+msgstr "Ավելացնել հաշիվ"
+
+msgid "Accounts"
+msgstr "Հաշիվներ"
+
+msgid "Session expired: tap to log in again"
+msgstr "Աշխատաշրջանն ավարտվել է. հպեք՝ կրկին մուտք գործելու համար"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Չհաջողվեց կարդալ թույլտվության կոդը։ Փորձեք կրկին։"
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Որոշ ֆայլեր աջակցվող պատկերներ չեն (JPG, PNG, GIF կամ WebP) և բաց են թողնվել։"

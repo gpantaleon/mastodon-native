@@ -1,6 +1,6 @@
 /*
- * Página de perfil de una cuenta ajena (abierta desde búsqueda).
- * Muestra cabecera (avatar, nombre, bio, stats) y sus toots.
+ * Profile page for another account (opened from search).
+ * Shows the header (avatar, name, bio, stats) and their toots.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -11,7 +11,7 @@ Page {
 
     property string accountId: ""
     property var account: null
-    // Estado de la relación con esta cuenta
+    // Relationship state with this account
     property bool following: false
     property bool isSelf: false
     property bool relationshipLoaded: false
@@ -19,17 +19,17 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        // El título no admite imágenes: se quitan los :emojis: del nombre
+        // The title doesn't support images: strip :emojis: from the name
         title: accountPage.account
                ? Fmt.plainName(accountPage.account.display_name || accountPage.account.username,
                                accountPage.account.emojis)
-               : i18n.tr("Perfil")
+               : i18n.tr("Profile")
     }
 
     Component.onCompleted: {
         root.callPython("load_account_profile", [accountId]);
         root.callPython("load_relationship", [accountId]);
-        // Los toots los pide el AccountTimeline cuando esté listo
+        // The AccountTimeline requests the toots when it's ready
     }
 
     Column {
@@ -40,7 +40,7 @@ Page {
             bottom: parent.bottom
         }
 
-        // Cabecera del perfil
+        // Profile header
         Rectangle {
             id: profileHeader
             width: parent.width
@@ -132,19 +132,19 @@ Page {
                     Label {
                         text: "<b>" + (accountPage.account
                               ? accountPage.account.following_count : 0)
-                              + "</b> " + i18n.tr("siguiendo")
+                              + "</b> " + i18n.tr("following")
                         textSize: Label.Small
                     }
                     Label {
                         text: "<b>" + (accountPage.account
                               ? accountPage.account.followers_count : 0)
-                              + "</b> " + i18n.tr("seguidores")
+                              + "</b> " + i18n.tr("followers")
                         textSize: Label.Small
                     }
                 }
 
-                // Botón Seguir / Dejar de seguir
-                // No se muestra en tu propio perfil.
+                // Follow / Unfollow button
+                // Not shown on your own profile.
                 Row {
                     spacing: units.gu(1)
                     topPadding: units.gu(1)
@@ -152,8 +152,8 @@ Page {
 
                     Button {
                         text: accountPage.following
-                              ? i18n.tr("Dejar de seguir")
-                              : i18n.tr("Seguir")
+                              ? i18n.tr("Unfollow")
+                              : i18n.tr("Follow")
                         color: accountPage.following
                                ? theme.palette.normal.base
                                : theme.palette.normal.positive
@@ -180,7 +180,7 @@ Page {
             }
         }
 
-        // Toots de la cuenta (usa TimelineView en modo "account")
+        // The account's toots (uses TimelineView in "account" mode)
         TimelineView {
             id: accountTimeline
             mode: "account"
@@ -196,9 +196,9 @@ Page {
             accountPage.account = account;
         }
 
-        // Estado de seguimiento (al cargar y tras pulsar el botón)
+        // Follow state (on load and after pressing the button)
         onRelationshipReady: {
-            // Solo nos interesa la relación de ESTA cuenta
+            // Only the relationship with THIS account matters
             if (("" + relationship.id) !== ("" + accountPage.accountId)) return;
             accountPage.following = relationship.following || false;
             accountPage.isSelf = relationship.is_self || false;

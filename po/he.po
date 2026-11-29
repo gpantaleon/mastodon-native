@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 הדהד/ה את הפוסט שלך"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 קיים/ה איתך אינטראקציה"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 חיבב/ה את הפוסט שלך"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 התחיל/ה לעקוב אחריך"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 הזכיר/ה אותך"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "חיפוש אנשים, תגיות, פוסטים…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "בטעינה…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "התנתקות"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "המשך"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "יש להזין את שרת המסטודון שלך כדי להתחבר."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "סיור"
 
 msgid "Hashtags"
 msgstr "תגיות"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "תמונה"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "התחברות"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "בית"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "אין פוסטים להצגה."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "אין לך התראות."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "התראות"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "פוסט חדש"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "פרופיל"
 
-msgid "Personas"
+msgid "People"
 msgstr "אנשים"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "פרסום"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "תגובה"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "אין תוצאות."
 
 msgid "Toots"
 msgstr "פוסטים"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "סקר הסתיים"
 
 msgid "Video"
 msgstr "וידאו"
 
-msgid "ahora"
+msgid "now"
 msgstr "עכשיו"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "תווים נותרו"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "לפני %1 ימים"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "לפני %1 שע׳"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "לפני %1 דק׳"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "עוקבים"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "נעקבים"
 
 msgid "toots"
 msgstr "פוסטים"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "מה עובר לך בראש?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "מעקב"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "הפסקת מעקב"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "לא מקוון — פעולות ממתינות: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "לא מקוון — מוצג תוכן שמור"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "מסנכרן פעולות: %1…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "הוספת תמונה"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "הוספת תמונה נוספת (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "בחירת תמונה"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "עד %1 תמונות לפוסט"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "לא ניתן לפתוח את בוחר התמונות."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "מעלה תמונה %1 מתוך %2…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "תרגום"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "מתרגם…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "הצגת המקור"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "תורגם באמצעות %1 (מקור: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "תורגם (מקור: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "מישהו"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "אירעה שגיאה בלתי צפויה. נא לנסות שוב."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "פתיחה בדפדפן"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "נעוץ"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "נעיצה בפרופיל"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "שינוי מי יכול לצטט אותך"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "ביטול"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "שיתוף"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "העתקת קישור"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "כולם"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "ביטול השתקת השיחה"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "ביטול נעיצה בפרופיל"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "עריכה"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "עריכת פוסט"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "מחיקה"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "לא ניתן לבטל פעולה זו."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "שמירה"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "הוספה לסימניות"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "התמונות בפוסט יישמרו."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "לא ניתן לפתוח את תפריט השיתוף."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "הסרה מהסימניות"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "השתקת השיחה"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "עוקבים בלבד"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "רק אני"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "הפוסט נמחק"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "הקישור הועתק"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "למחוק את הפוסט הזה?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "מי יכול לצטט את הפוסט הזה?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "נדרש חיבור לאינטרנט כדי לעשות זאת."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "הפוסט הזה כבר לא קיים או שאינו שלך."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "השרת שלך אינו מאפשר לשנות מי יכול לצטט את הפוסט הזה."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "נראוּת"
 
-msgid "Pública"
+msgid "Public"
 msgstr "ציבורי"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "לא רשום"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "אזכור פרטי"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "מי יכול לצטט"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "ציטוטים: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "אזהרת תוכן"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "כתבו כאן את האזהרה"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "תיאור התמונה"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "תארו את התמונה עבור מי שאינו יכול לראות אותה."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "שירות התרגום של השרת אינו זמין."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "לשרת לקח יותר מדי זמן לעבד את התמונה."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "הפוסט לא יכול להיות ריק."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "לא ניתן לתרגם את הפוסט הזה (פוסטים ציבוריים בלבד)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "התמונה גדולה מ־16 MB והשרת לא מקבל אותה."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "נדרש חיבור לאינטרנט כדי להתחבר."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "נדרש חיבור לאינטרנט כדי להעלות תמונות."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "נדרש חיבור לאינטרנט כדי לתרגם."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "חשבון המשתמש אינו מוכר."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "הקשר עם החשבון הזה לא נמצא."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "לא ניתן לקרוא את התמונה שנבחרה."
+
+msgid "Add account"
+msgstr "הוספת חשבון"
+
+msgid "Accounts"
+msgstr "חשבונות"
+
+msgid "Session expired: tap to log in again"
+msgstr "פג תוקף ההתחברות: יש להקיש כדי להתחבר מחדש"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "לא ניתן היה לקרוא את קוד ההרשאה. נא לנסות שוב."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "חלק מהקבצים אינם תמונות נתמכות (JPG,‏ PNG,‏ GIF או WebP) ודולגו."

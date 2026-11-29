@@ -1,9 +1,9 @@
 /*
- * Página de redacción de toots.
- * Sirve tanto para toots nuevos como para respuestas (si replyToId se pasa).
- * Permite adjuntar hasta 4 imágenes elegidas con Content Hub, cada una con
- * su descripción (texto alternativo), elegir la visibilidad y quién puede
- * citar, y añadir una advertencia de contenido (CW).
+ * Toot compose page.
+ * Used for both new toots and replies (if replyToId is passed).
+ * Lets you attach up to 4 images picked via Content Hub, each with
+ * its description (alt text), choose the visibility and who can
+ * quote, and add a content warning (CW).
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -12,26 +12,26 @@ import Ubuntu.Components.Popups 1.3
 Page {
     id: composePage
 
-    // Si se pasan, esta es una respuesta a otro toot
+    // If set, this is a reply to another toot
     property string replyToId: ""
     property string replyToUser: ""
-    // Visibilidad del toot al que se responde (la respuesta la hereda)
+    // Visibility of the toot being replied to (the reply inherits it)
     property string replyVisibility: ""
 
-    // Visibilidad: public | unlisted | private | direct. Por defecto, la
-    // que el usuario tiene configurada en su cuenta de Mastodon.
+    // Visibility: public | unlisted | private | direct. Defaults to
+    // the one configured in the user's Mastodon account.
     property string tootVisibility: defaultVisibility()
-    // Quién puede citar: public | followers | nobody (Mastodon 4.5+)
+    // Who can quote: public | followers | nobody (Mastodon 4.5+)
     property string quotePolicy: defaultQuotePolicy()
     readonly property bool quotable: tootVisibility === "public" || tootVisibility === "unlisted"
 
-    // Advertencia de contenido (CW)
+    // Content warning (CW)
     property bool cwEnabled: false
 
-    // Descripciones de las imágenes, por ruta (sobreviven a quitar otra)
+    // Image descriptions, keyed by path (survive removing another image)
     property var descriptions: ({})
 
-    // Si se pasa, la página edita ese toot en lugar de crear uno nuevo
+    // If set, the page edits that toot instead of creating a new one
     property string editStatusId: ""
     property var editMediaIds: []
     readonly property bool editing: editStatusId !== ""
@@ -40,15 +40,15 @@ Page {
     property int maxChars: 500
     property int maxImages: 4
 
-    // Rutas locales (en la caché de la app) de las imágenes adjuntas
+    // Local paths (in the app cache) of the attached images
     property var images: []
 
-    // Texto plano del toot. El campo de texto guarda HTML (para colorear
-    // menciones, hashtags y enlaces), así que todo lo demás usa este valor.
+    // Plain text of the toot. The text field holds HTML (to color
+    // mentions, hashtags and links), so everything else uses this value.
     property string plainText: ""
     property bool formatting: false
 
-    // Sugerencias de cuentas o hashtags mientras se escribe @… o #…
+    // Account or hashtag suggestions while typing @… or #…
     property var suggestions: []
     property string suggestQuery: ""
     property int tokenStart: -1
@@ -61,15 +61,15 @@ Page {
     header: PageHeader {
         id: pageHeader
         title: composePage.editing
-               ? i18n.tr("Editar toot")
+               ? i18n.tr("Edit post")
                : (composePage.replyToId !== ""
-                  ? i18n.tr("Responder")
-                  : i18n.tr("Nuevo toot"))
+                  ? i18n.tr("Reply")
+                  : i18n.tr("New toot"))
         trailingActionBar.actions: [
             Action {
                 iconName: composePage.editing ? "ok" : "send"
-                text: composePage.editing ? i18n.tr("Guardar") : i18n.tr("Publicar")
-                // Se puede publicar solo texto, solo imágenes, o ambos
+                text: composePage.editing ? i18n.tr("Save") : i18n.tr("Publish")
+                // You can post text only, images only, or both
                 enabled: (composePage.plainText.trim().length > 0
                           || composePage.images.length > 0
                           || composePage.editMediaIds.length > 0)
@@ -81,7 +81,7 @@ Page {
             },
             Action {
                 iconName: "security-alert"
-                text: i18n.tr("Advertencia de contenido")
+                text: i18n.tr("Content warning")
                 enabled: !composePage.publishing
                 onTriggered: {
                     composePage.cwEnabled = !composePage.cwEnabled;
@@ -91,8 +91,8 @@ Page {
             },
             Action {
                 iconName: "insert-image"
-                text: i18n.tr("Añadir imagen")
-                // Al editar se conservan los adjuntos; no se añaden nuevos
+                text: i18n.tr("Add image")
+                // When editing, attachments are kept; no new ones are added
                 visible: !composePage.editing
                 enabled: composePage.images.length < composePage.maxImages
                          && !composePage.publishing
@@ -108,21 +108,21 @@ Page {
             root.callPython("load_toot_source", [editStatusId]);
             return;
         }
-        // Si es respuesta, prellenamos con la mención al usuario
+        // If it's a reply, prefill with a mention of the user
         if (replyToUser !== "") {
             setPlain(replyToUser + " ", replyToUser.length + 1);
         }
         textArea.forceActiveFocus();
     }
 
-    // Si el usuario sale sin publicar, borramos las copias temporales
+    // If the user leaves without posting, delete the temporary copies
     Component.onDestruction: {
         if (!composePage.publishing && composePage.images.length > 0) {
             root.callPython("discard_images", [composePage.images]);
         }
     }
 
-    // Mastodon cuenta la advertencia junto con el texto
+    // Mastodon counts the warning together with the text
     readonly property int usedChars: plainText.length
                                      + (cwEnabled ? cwField.text.length : 0)
 
@@ -130,7 +130,7 @@ Page {
         var order = ["direct", "private", "unlisted", "public"];
         var src = (root.currentAccount && root.currentAccount.source) || {};
         var mine = order.indexOf(src.privacy) !== -1 ? src.privacy : "public";
-        // Una respuesta nunca es más pública que el toot original
+        // A reply is never more public than the original toot
         if (order.indexOf(replyVisibility) !== -1
                 && order.indexOf(replyVisibility) < order.indexOf(mine)) {
             return replyVisibility;
@@ -145,10 +145,10 @@ Page {
     }
 
     function visibilityLabel(v) {
-        if (v === "unlisted") return i18n.tr("No listada");
-        if (v === "private") return i18n.tr("Solo seguidores");
-        if (v === "direct") return i18n.tr("Mención privada");
-        return i18n.tr("Pública");
+        if (v === "unlisted") return i18n.tr("Unlisted");
+        if (v === "private") return i18n.tr("Followers only");
+        if (v === "direct") return i18n.tr("Private mention");
+        return i18n.tr("Public");
     }
 
     function visibilityIcon(v) {
@@ -159,21 +159,21 @@ Page {
     }
 
     function quoteLabel(q) {
-        if (q === "followers") return i18n.tr("Solo seguidores");
-        if (q === "nobody") return i18n.tr("Solo yo");
-        return i18n.tr("Cualquiera");
+        if (q === "followers") return i18n.tr("Followers only");
+        if (q === "nobody") return i18n.tr("Just me");
+        return i18n.tr("Anyone");
     }
 
-    // Menú de visibilidad y citas (mismo menú que el ⋮ de los toots)
+    // Visibility and quote menu (same menu as the toots' ⋮)
     function openVisibilityMenu(caller) {
-        var e = [{ "header": true, "text": i18n.tr("Visibilidad") }];
+        var e = [{ "header": true, "text": i18n.tr("Visibility") }];
         ["public", "unlisted", "private", "direct"].forEach(function (v) {
             e.push({ "icon": visibilityIcon(v), "text": visibilityLabel(v),
                      "checked": composePage.tootVisibility === v,
                      "action": function () { composePage.tootVisibility = v; } });
         });
         if (quotable) {
-            e.push({ "header": true, "text": i18n.tr("Quién puede citar") });
+            e.push({ "header": true, "text": i18n.tr("Who can quote") });
             ["public", "followers", "nobody"].forEach(function (q) {
                 e.push({ "icon": "", "text": quoteLabel(q),
                          "checked": composePage.quotePolicy === q,
@@ -194,7 +194,7 @@ Page {
         var copia = {};
         for (var k in composePage.descriptions) copia[k] = composePage.descriptions[k];
         copia[path] = text.trim();
-        composePage.descriptions = copia;   // reasignar para notificar el cambio
+        composePage.descriptions = copia;   // reassign to notify the change
     }
 
     function openPicker() {
@@ -202,14 +202,14 @@ Page {
         pageStack.push(Qt.resolvedUrl("ImagePickerPage.qml"));
     }
 
-    // Solo esta página atiende al selector que ella misma abrió
+    // Only this page handles the picker it opened itself
     property bool waitingPicker: false
 
     function handleImagesChosen(urls) {
         var libres = composePage.maxImages - composePage.images.length;
         if (urls.length > libres) {
             root.errorOccurred(
-                i18n.tr("Máximo %1 imágenes por toot").arg(composePage.maxImages));
+                i18n.tr("Maximum %1 images per toot").arg(composePage.maxImages));
             urls = urls.slice(0, libres);
         }
         if (urls.length > 0) {
@@ -226,20 +226,20 @@ Page {
         root.callPython("discard_images", [quitada]);
     }
 
-    // --- Resaltado de @menciones, #hashtags y enlaces -----------------------
-    // Qt no tiene resaltado de sintaxis en QML, así que el campo trabaja en
-    // texto enriquecido: tras cada cambio se lee el texto plano, se vuelve a
-    // escribir con los trozos coloreados y se deja el cursor donde estaba.
-    // (Probado en Qt 5.15: se conservan saltos de línea, espacios y cursor.)
+    // --- Highlighting of @mentions, #hashtags and links -------------------
+    // Qt has no syntax highlighting in QML, so the field works in
+    // rich text: after each change the plain text is read, rewritten
+    // with the colored pieces, and the cursor is left where it was.
+    // (Tested on Qt 5.15: line breaks, spaces and cursor are preserved.)
 
-    // (Una función y no una propiedad: Qt 5 convierte las expresiones
-    // regulares guardadas en propiedades y se pierde su .source)
+    // (A function rather than a property: Qt 5 converts regular
+    // expressions stored in properties and their .source is lost)
     function highlightRe() {
         return /(@[A-Za-z0-9_]+(?:@[A-Za-z0-9.\-]+[A-Za-z0-9])?|#+[^\s#@.,;:!?¿¡()\[\]{}"'<>]+|https?:\/\/[^\s<>"]+)/g;
     }
 
     function readPlain() {
-        // Los saltos de línea del texto enriquecido son U+2028/U+2029
+        // Line breaks in rich text are U+2028/U+2029
         var seps = new RegExp("[" + String.fromCharCode(0x2028, 0x2029) + "]", "g");
         return textArea.getText(0, textArea.length).replace(seps, "\n");
     }
@@ -261,10 +261,10 @@ Page {
         return '<div style="white-space:pre-wrap">' + out + escapeHtml(p.slice(last)) + '</div>';
     }
 
-    // Escribe texto plano en el campo (ya coloreado) y coloca el cursor
+    // Writes plain text into the field (colored) and places the cursor
     function setPlain(p, cursor) {
         formatting = true;
-        // Vacío de verdad para que se vea el texto de ayuda
+        // Truly empty so the placeholder text shows
         textArea.text = p === "" ? "" : toRich(p);
         plainText = p;
         textArea.cursorPosition = Math.max(0, Math.min(cursor, textArea.length));
@@ -273,7 +273,7 @@ Page {
 
     function handleTextEdited() {
         if (formatting) return;
-        // Mientras el teclado compone una palabra no tocamos el texto
+        // While the keyboard is composing a word, don't touch the text
         if (textArea.inputMethodComposing === true) return;
         var cursor = textArea.cursorPosition;
         var p = readPlain();
@@ -281,7 +281,7 @@ Page {
         detectToken();
     }
 
-    // ¿El cursor está al final de una @mención o un #hashtag a medio escribir?
+    // Is the cursor at the end of a partially typed @mention or #hashtag?
     function detectToken() {
         var p = plainText;
         var end = textArea.cursorPosition;
@@ -300,7 +300,7 @@ Page {
         tokenStart = start;
         tokenEnd = end;
         if (kind === "hashtags") {
-            // "##ubports" se trata como "#ubports"
+            // "##ubports" is treated as "#ubports"
             while (token.charAt(1) === "#") { token = token.slice(1); tokenStart++; }
         }
         suggestQuery = token;
@@ -317,7 +317,7 @@ Page {
         textArea.forceActiveFocus();
     }
 
-    // Espera a que el usuario deje de escribir antes de preguntar al servidor
+    // Waits for the user to stop typing before querying the server
     Timer {
         id: suggestTimer
         interval: 300
@@ -341,7 +341,7 @@ Page {
         root.callPython("post_toot", [
             composePage.plainText,
             composePage.tootVisibility,
-            // "" en vez de null: PyOtherSide no sabe convertir null
+            // "" instead of null: PyOtherSide can't convert null
             // ("Cannot convert: QVariant(std::nullptr_t)")
             composePage.replyToId,
             composePage.images,
@@ -373,8 +373,8 @@ Page {
             }
             spacing: units.gu(1)
 
-            // Visibilidad y citas: un "chip" como en la app oficial.
-            // Al editar no se muestra: Mastodon no deja cambiar la visibilidad.
+            // Visibility and quotes: a "chip" like in the official app.
+            // Hidden when editing: Mastodon doesn't allow changing visibility.
             AbstractButton {
                 id: visChip
                 visible: !composePage.editing
@@ -412,7 +412,7 @@ Page {
                         text: composePage.quotable
                               ? composePage.visibilityLabel(composePage.tootVisibility)
                                 + " · "
-                                + i18n.tr("Citas: %1").arg(
+                                + i18n.tr("Quotes: %1").arg(
                                       composePage.quoteLabel(composePage.quotePolicy))
                               : composePage.visibilityLabel(composePage.tootVisibility)
                     }
@@ -427,19 +427,19 @@ Page {
                 }
             }
 
-            // Advertencia de contenido (CW)
+            // Content warning (CW)
             TextField {
                 id: cwField
                 width: parent.width
                 visible: composePage.cwEnabled
-                placeholderText: i18n.tr("Escribe la advertencia aquí")
+                placeholderText: i18n.tr("Write your warning here")
             }
 
             TextArea {
                 id: textArea
                 width: parent.width
                 height: units.gu(20)
-                placeholderText: i18n.tr("¿Qué estás pensando?")
+                placeholderText: i18n.tr("What's on your mind?")
                 autoSize: false
                 textFormat: TextEdit.RichText
                 onTextChanged: composePage.handleTextEdited()
@@ -448,7 +448,7 @@ Page {
                 }
             }
 
-            // Sugerencias de @cuentas y #hashtags
+            // Suggestions for @accounts and #hashtags
             Rectangle {
                 width: parent.width
                 height: suggestCol.height
@@ -529,16 +529,16 @@ Page {
             }
 
             Label {
-                // Caracteres restantes
+                // Remaining characters
                 text: (composePage.maxChars - composePage.usedChars) + " " +
-                      i18n.tr("caracteres restantes")
+                      i18n.tr("characters remaining")
                 textSize: Label.Small
                 color: composePage.usedChars > composePage.maxChars
                        ? theme.palette.normal.negative
                        : theme.palette.normal.backgroundSecondaryText
             }
 
-            // Miniaturas de las imágenes adjuntas
+            // Thumbnails of the attached images
             Grid {
                 id: thumbs
                 width: parent.width
@@ -564,7 +564,7 @@ Page {
                             sourceSize.width: 512
                         }
 
-                        // Botón para quitar la imagen
+                        // Button to remove the image
                         Rectangle {
                             visible: !composePage.publishing
                             anchors {
@@ -572,7 +572,7 @@ Page {
                                 right: parent.right
                                 margins: units.gu(0.75)
                             }
-                            // 5 gu: objetivo táctil cómodo sobre la miniatura
+                            // 5 gu: comfortable touch target over the thumbnail
                             width: units.gu(5)
                             height: units.gu(5)
                             radius: width / 2
@@ -592,7 +592,7 @@ Page {
                             }
                         }
 
-                        // Descripción (texto alternativo) de la imagen
+                        // Image description (alt text)
                         AbstractButton {
                             visible: !composePage.publishing
                             anchors {
@@ -623,14 +623,14 @@ Page {
                 }
             }
 
-            // Botón grande de adjuntar (además de la acción del encabezado)
+            // Large attach button (in addition to the header action)
             Label {
                 width: parent.width
                 visible: composePage.editing && composePage.editMediaIds.length > 0
                 wrapMode: Text.WordWrap
                 textSize: Label.Small
                 color: theme.palette.normal.backgroundSecondaryText
-                text: i18n.tr("Las imágenes del toot se conservan.")
+                text: i18n.tr("The post's images are kept.")
             }
 
             Button {
@@ -639,8 +639,8 @@ Page {
                          && !composePage.publishing && !composePage.editing
                 enabled: !composePage.staging
                 text: composePage.images.length === 0
-                      ? i18n.tr("Añadir imagen")
-                      : i18n.tr("Añadir otra imagen (%1/%2)")
+                      ? i18n.tr("Add image")
+                      : i18n.tr("Add another image (%1/%2)")
                             .arg(composePage.images.length)
                             .arg(composePage.maxImages)
                 iconName: "insert-image"
@@ -668,15 +668,15 @@ Page {
         }
     }
 
-    // Diálogo para escribir la descripción de una imagen
+    // Dialog for writing an image description
     Component {
         id: altDialog
         Dialog {
             id: altDlg
             property string path: ""
             property string initial: ""
-            title: i18n.tr("Descripción de la imagen")
-            text: i18n.tr("Describe la imagen para quien no puede verla.")
+            title: i18n.tr("Image description")
+            text: i18n.tr("Describe the image for people who can't see it.")
 
             TextArea {
                 id: altText
@@ -689,13 +689,13 @@ Page {
                 }
             }
             Label {
-                text: (1500 - altText.text.length) + " " + i18n.tr("caracteres restantes")
+                text: (1500 - altText.text.length) + " " + i18n.tr("characters remaining")
                 textSize: Label.Small
                 color: altText.text.length > 1500 ? theme.palette.normal.negative
                                                   : theme.palette.normal.backgroundSecondaryText
             }
             Button {
-                text: i18n.tr("Guardar")
+                text: i18n.tr("Save")
                 color: theme.palette.normal.positive
                 enabled: altText.text.length <= 1500
                 onClicked: {
@@ -704,13 +704,13 @@ Page {
                 }
             }
             Button {
-                text: i18n.tr("Cancelar")
+                text: i18n.tr("Cancel")
                 onClicked: PopupUtils.close(altDlg)
             }
         }
     }
 
-    // Escucha las respuestas de Python
+    // Listens for responses from Python
     Connections {
         target: root
 
@@ -728,7 +728,7 @@ Page {
 
         onUploadProgress: {
             composePage.progressText =
-                i18n.tr("Subiendo imagen %1 de %2…").arg(current).arg(total);
+                i18n.tr("Uploading image %1 of %2…").arg(current).arg(total);
         }
 
         onTootSourceLoaded: {
@@ -749,19 +749,19 @@ Page {
         }
 
         onAutocompleteReady: {
-            // Solo vale la respuesta a lo último que se escribió
+            // Only the response to the latest input counts
             if (query !== composePage.suggestQuery) return;
             composePage.suggestions = items;
         }
 
         onTootPosted: {
             composePage.publishing = false;
-            composePage.images = [];   // Python ya borró las copias
-            pageStack.pop();  // Vuelve al timeline (que ya insertó el toot)
+            composePage.images = [];   // Python already deleted the copies
+            pageStack.pop();  // Back to the timeline (which already inserted the toot)
         }
 
-        // Si no hay red, el toot queda en cola: cerramos igual y el aviso
-        // lo da la barra de estado offline.
+        // Without network, the toot is queued: close anyway; the notice
+        // comes from the offline status bar.
         onActionQueued: {
             if (action !== "post") return;
             composePage.publishing = false;

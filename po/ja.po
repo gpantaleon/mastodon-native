@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1さんがあなたの投稿をブーストしました"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1さんがあなたとやり取りしました"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1さんがあなたの投稿をお気に入りに登録しました"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1さんにフォローされました"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1さんがあなたをメンションしました"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "ユーザー、ハッシュタグ、投稿を検索…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "読み込み中…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "ログアウト"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "続ける"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "ログインするMastodonサーバーを入力してください。"
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "探索"
 
 msgid "Hashtags"
 msgstr "ハッシュタグ"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "画像"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "ログイン"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "ホーム"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "表示する投稿がありません。"
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "通知はありません。"
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "通知"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "新規投稿"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "プロフィール"
 
-msgid "Personas"
+msgid "People"
 msgstr "ユーザー"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "投稿する"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "返信"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "結果がありません。"
 
 msgid "Toots"
 msgstr "投稿"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "アンケートが終了しました"
 
 msgid "Video"
 msgstr "動画"
 
-msgid "ahora"
+msgid "now"
 msgstr "たった今"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "残り文字数"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1日前"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1時間前"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1分前"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "フォロワー"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "フォロー"
 
 msgid "toots"
 msgstr "投稿"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "今なにしてる？"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "フォロー"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "フォロー解除"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "オフライン — 保留中の操作: %1"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "オフライン — 保存済みのコンテンツを表示中"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "%1件の操作を同期中…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "画像を追加"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "別の画像を追加 (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "画像を選択"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "1投稿あたり最大%1枚"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "画像の選択画面を開けませんでした。"
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "画像をアップロード中 (%1/%2)…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "翻訳"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "翻訳中…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "原文を表示"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "%1で翻訳 (原文: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "翻訳済み (原文: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "誰か"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "予期しないエラーが発生しました。もう一度お試しください。"
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "ブラウザで開く"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "固定済み"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "プロフィールに固定"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "引用できるユーザーを変更"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "キャンセル"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "共有"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "リンクをコピー"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "全員"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "会話のミュートを解除"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "プロフィールから固定解除"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "編集"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "投稿を編集"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "削除"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "この操作は取り消せません。"
 
-msgid "Guardar"
+msgid "Save"
 msgstr "保存"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "ブックマーク"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "投稿の画像はそのまま残ります。"
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "共有メニューを開けませんでした。"
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "ブックマークを解除"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "会話をミュート"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "フォロワーのみ"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "自分のみ"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "投稿を削除しました"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "リンクをコピーしました"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "この投稿を削除しますか？"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "この投稿を引用できるのは？"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "この操作にはインターネット接続が必要です。"
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "この投稿は存在しないか、あなたの投稿ではありません。"
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "このサーバーでは、この投稿を引用できるユーザーを変更できません。"
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "公開範囲"
 
-msgid "Pública"
+msgid "Public"
 msgstr "公開"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "未収載"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "非公開の返信"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "引用できるユーザー"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "引用: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "閲覧注意"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "ここに注意書きを入力"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "画像の説明"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "画像が見えない人のために内容を説明してください。"
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "サーバーの翻訳サービスを利用できません。"
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "サーバーで画像の処理に時間がかかりすぎました。"
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "投稿を空にすることはできません。"
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "この投稿は翻訳できません（公開投稿のみ）。"
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "画像が16 MBを超えているため、サーバーが受け付けません。"
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "ログインにはインターネット接続が必要です。"
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "画像のアップロードにはインターネット接続が必要です。"
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "翻訳にはインターネット接続が必要です。"
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "ユーザーのアカウントが不明です。"
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "そのアカウントとの関係が見つかりません。"
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "選択した画像を読み込めませんでした。"
+
+msgid "Add account"
+msgstr "アカウントを追加"
+
+msgid "Accounts"
+msgstr "アカウント"
+
+msgid "Session expired: tap to log in again"
+msgstr "セッションの有効期限が切れました：タップして再ログイン"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "認証コードを読み取れませんでした。もう一度お試しください。"
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "一部のファイルは対応している画像形式（JPG、PNG、GIF、WebP）ではないため、スキップされました。"

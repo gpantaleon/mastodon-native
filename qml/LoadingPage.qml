@@ -1,6 +1,6 @@
 /*
- * Pantalla de carga inicial. Se muestra mientras Python arranca y comprueba
- * si hay una sesión guardada.
+ * Initial loading screen. Shown while Python starts up and checks
+ * whether there is a saved session.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -22,7 +22,7 @@ Page {
         }
 
         Label {
-            text: i18n.tr("Cargando…")
+            text: i18n.tr("Loading…")
             anchors.horizontalCenter: parent.horizontalCenter
             textSize: Label.Large
         }

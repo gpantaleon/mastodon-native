@@ -1,6 +1,6 @@
 /*
- * Visor de imágenes a pantalla completa.
- * Permite ver una imagen adjunta ampliada, con zoom por pellizco.
+ * Full-screen image viewer.
+ * Shows an attached image enlarged, with pinch-to-zoom.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -12,10 +12,10 @@ Page {
 
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Imagen")
+        title: i18n.tr("Image")
     }
 
-    // Fondo oscuro para ver mejor la imagen
+    // Dark background so the image stands out
     Rectangle {
         anchors.fill: parent
         color: "#000000"
@@ -47,7 +47,7 @@ Page {
                 height: flick.height
                 asynchronous: true
 
-                // Zoom por pellizco
+                // Pinch-to-zoom
                 PinchArea {
                     anchors.fill: parent
                     pinch.target: fullImage

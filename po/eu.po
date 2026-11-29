@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1(e)k zure bidalketa bultzatu du"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1(e)k zurekin elkarreragin du"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1(e)k zure bidalketa gogoko egin du"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 jarraitzen hasi zaizu"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1(e)k aipatu zaitu"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "Bilatu pertsonak, traolak, bidalketak…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "Kargatzen…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "Amaitu saioa"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "Aurrera"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "Idatzi zure Mastodon zerbitzaria saioa hasteko."
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "Arakatu"
 
 msgid "Hashtags"
 msgstr "Traolak"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "Irudia"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "Hasi saioa"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "Hasiera"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "Ez dago bidalketarik erakusteko."
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "Ez duzu jakinarazpenik."
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "Jakinarazpenak"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "Bidalketa berria"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "Profila"
 
-msgid "Personas"
+msgid "People"
 msgstr "Pertsonak"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "Argitaratu"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "Erantzun"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "Emaitzarik ez."
 
 msgid "Toots"
 msgstr "Bidalketak"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "Inkesta bat amaitu da"
 
 msgid "Video"
 msgstr "Bideoa"
 
-msgid "ahora"
+msgid "now"
 msgstr "orain"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "karaktere geratzen dira"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "duela %1 e"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "duela %1 o"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "duela %1 min"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "jarraitzaile"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "jarraitzen"
 
 msgid "toots"
 msgstr "bidalketa"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "Zer duzu buruan?"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "Jarraitu"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "Utzi jarraitzeari"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "Konexiorik gabe — %1 ekintza zain"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "Konexiorik gabe — gordetako edukia erakusten"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "%1 ekintza sinkronizatzen…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "Gehitu irudia"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "Gehitu beste irudi bat (%1/%2)"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "Aukeratu irudia"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "Gehienez %1 irudi bidalketa bakoitzeko"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "Ezin izan da irudi-hautatzailea ireki."
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "Irudia igotzen (%1/%2)…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "Itzuli"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "Itzultzen…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "Ikusi jatorrizkoa"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "%1(e)kin itzulia (jatorrizkoa: %2)"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "Itzulia (jatorrizkoa: %1)"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "Norbait"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "Ustekabeko errore bat gertatu da. Saiatu berriro."
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "Ireki nabigatzailean"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "Finkatua"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "Finkatu profilean"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "Aldatu nork aipa zaitzakeen"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "Utzi"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "Partekatu"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "Kopiatu esteka"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "Edonork"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "Utzi elkarrizketa isilarazteari"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "Kendu profiletik"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "Editatu"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "Editatu bidalketa"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "Ezabatu"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "Ekintza hau ezin da desegin."
 
-msgid "Guardar"
+msgid "Save"
 msgstr "Gorde"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "Gorde laster-marketan"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "Bidalketaren irudiak mantentzen dira."
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "Ezin izan da partekatzeko menua ireki."
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "Kendu laster-marketatik"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "Isilarazi elkarrizketa"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "Jarraitzaileak soilik"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "Ni bakarrik"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "Bidalketa ezabatu da"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "Esteka kopiatu da"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "Bidalketa hau ezabatu?"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "Nork aipa dezake bidalketa hau?"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "Interneteko konexioa behar duzu hau egiteko."
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "Bidalketa hau jada ez dago edo ez da zurea."
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "Zure zerbitzariak ez du uzten bidalketa hau nork aipa dezakeen aldatzen."
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "Ikusgarritasuna"
 
-msgid "Pública"
+msgid "Public"
 msgstr "Publikoa"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "Zerrendatu gabea"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "Aipamen pribatua"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "Nork aipa dezake"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "Aipuak: %1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "Edukiari buruzko abisua"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "Idatzi abisua hemen"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "Irudiaren deskribapena"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "Deskribatu irudia ikusi ezin duenarentzat."
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "Zerbitzariaren itzulpen-zerbitzua ez dago erabilgarri."
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "Zerbitzariak denbora gehiegi behar izan du irudia prozesatzeko."
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "Bidalketa ezin da hutsik egon."
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "Bidalketa hau ezin da itzuli (publikoak soilik)."
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "Irudiak 16 MB baino gehiago ditu eta zerbitzariak ez du onartzen."
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "Interneteko konexioa behar duzu saioa hasteko."
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "Interneteko konexioa behar duzu irudiak igotzeko."
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "Interneteko konexioa behar duzu itzultzeko."
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "Erabiltzailearen kontua ez da ezagutzen."
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "Ez da aurkitu kontu horrekiko harremana."
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "Ezin izan da hautatutako irudia irakurri."
+
+msgid "Add account"
+msgstr "Gehitu kontua"
+
+msgid "Accounts"
+msgstr "Kontuak"
+
+msgid "Session expired: tap to log in again"
+msgstr "Saioa iraungi da: sakatu berriro saioa hasteko"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "Ezin izan da baimen-kodea irakurri. Saiatu berriro."
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "Fitxategi batzuk ez dira irudi bateragarriak (JPG, PNG, GIF edo WebP) eta baztertu egin dira."

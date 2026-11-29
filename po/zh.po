@@ -6,314 +6,329 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "%1 impulsó tu toot"
+msgid "%1 boosted your toot"
 msgstr "%1 转发了你的嘟文"
 
-msgid "%1 interactuó contigo"
+msgid "%1 interacted with you"
 msgstr "%1 与你互动了"
 
-msgid "%1 marcó tu toot como favorito"
+msgid "%1 favourited your toot"
 msgstr "%1 收藏了你的嘟文"
 
-msgid "%1 te empezó a seguir"
+msgid "%1 followed you"
 msgstr "%1 关注了你"
 
-msgid "%1 te mencionó"
+msgid "%1 mentioned you"
 msgstr "%1 提到了你"
 
-msgid "Buscar personas, hashtags, toots…"
+msgid "Search people, hashtags, toots…"
 msgstr "搜索用户、话题标签、嘟文…"
 
-msgid "Cargando…"
+msgid "Loading…"
 msgstr "加载中…"
 
-msgid "Cerrar sesión"
+msgid "Log out"
 msgstr "退出登录"
 
-msgid "Continuar"
+msgid "Continue"
 msgstr "继续"
 
-msgid "Escribe tu servidor de Mastodon para iniciar sesión."
+msgid "Enter your Mastodon server to log in."
 msgstr "输入你的 Mastodon 服务器以登录。"
 
-msgid "Explorar"
+msgid "Explore"
 msgstr "探索"
 
 msgid "Hashtags"
 msgstr "话题标签"
 
-msgid "Imagen"
+msgid "Image"
 msgstr "图片"
 
-msgid "Iniciar sesión"
+msgid "Log in"
 msgstr "登录"
 
-msgid "Inicio"
+msgid "Home"
 msgstr "主页"
 
-msgid "No hay toots que mostrar."
+msgid "No toots to show."
 msgstr "没有可显示的嘟文。"
 
-msgid "No tienes notificaciones."
+msgid "You have no notifications."
 msgstr "你没有通知。"
 
-msgid "Notificaciones"
+msgid "Notifications"
 msgstr "通知"
 
-msgid "Nuevo toot"
+msgid "New toot"
 msgstr "新嘟文"
 
-msgid "Perfil"
+msgid "Profile"
 msgstr "个人资料"
 
-msgid "Personas"
+msgid "People"
 msgstr "用户"
 
-msgid "Publicar"
+msgid "Publish"
 msgstr "发布"
 
-msgid "Responder"
+msgid "Reply"
 msgstr "回复"
 
-msgid "Sin resultados."
+msgid "No results."
 msgstr "无结果。"
 
 msgid "Toots"
 msgstr "嘟文"
 
-msgid "Una encuesta terminó"
+msgid "A poll has ended"
 msgstr "一个投票已结束"
 
 msgid "Video"
 msgstr "视频"
 
-msgid "ahora"
+msgid "now"
 msgstr "刚刚"
 
-msgid "caracteres restantes"
+msgid "characters remaining"
 msgstr "剩余字符"
 
-msgid "hace %1 d"
+msgid "%1 d ago"
 msgstr "%1 天前"
 
-msgid "hace %1 h"
+msgid "%1 h ago"
 msgstr "%1 小时前"
 
-msgid "hace %1 min"
+msgid "%1 min ago"
 msgstr "%1 分钟前"
 
-msgid "seguidores"
+msgid "followers"
 msgstr "关注者"
 
-msgid "siguiendo"
+msgid "following"
 msgstr "正在关注"
 
 msgid "toots"
 msgstr "嘟文"
 
-msgid "¿Qué estás pensando?"
+msgid "What's on your mind?"
 msgstr "你在想什么？"
 
-msgid "Seguir"
+msgid "Follow"
 msgstr "关注"
 
-msgid "Dejar de seguir"
+msgid "Unfollow"
 msgstr "取消关注"
 
-msgid "Sin conexión — %1 acción(es) pendiente(s)"
+msgid "Offline — %1 action(s) pending"
 msgstr "离线 — %1 个操作待处理"
 
-msgid "Sin conexión — mostrando contenido guardado"
+msgid "Offline — showing saved content"
 msgstr "离线 — 显示已保存的内容"
 
-msgid "Sincronizando %1 acción(es)…"
+msgid "Syncing %1 action(s)…"
 msgstr "正在同步 %1 个操作…"
 
-msgid "Añadir imagen"
+msgid "Add image"
 msgstr "添加图片"
 
-msgid "Añadir otra imagen (%1/%2)"
+msgid "Add another image (%1/%2)"
 msgstr "再添加一张图片（%1/%2）"
 
-msgid "Elegir imagen"
+msgid "Choose image"
 msgstr "选择图片"
 
-msgid "Máximo %1 imágenes por toot"
+msgid "Maximum %1 images per toot"
 msgstr "每条嘟文最多 %1 张图片"
 
-msgid "No se pudo abrir el selector de imágenes."
+msgid "Could not open the image picker."
 msgstr "无法打开图片选择器。"
 
-msgid "Subiendo imagen %1 de %2…"
+msgid "Uploading image %1 of %2…"
 msgstr "正在上传第 %1 张图片，共 %2 张…"
 
-msgid "Traducir"
+msgid "Translate"
 msgstr "翻译"
 
-msgid "Traduciendo…"
+msgid "Translating…"
 msgstr "正在翻译…"
 
-msgid "Ver original"
+msgid "Show original"
 msgstr "查看原文"
 
-msgid "Traducido con %1 (original: %2)"
+msgid "Translated with %1 (original: %2)"
 msgstr "由 %1 翻译（原文：%2）"
 
-msgid "Traducido (original: %1)"
+msgid "Translated (original: %1)"
 msgstr "已翻译（原文：%1）"
 
-msgid "Alguien"
+msgid "Someone"
 msgstr "某人"
 
-msgid "Ocurrió un error inesperado. Inténtalo de nuevo."
+msgid "An unexpected error occurred. Please try again."
 msgstr "发生意外错误，请重试。"
 
-msgid "Abrir en el navegador"
+msgid "Open in browser"
 msgstr "在浏览器中打开"
 
-msgid "Anclado"
+msgid "Pinned"
 msgstr "已置顶"
 
-msgid "Anclar en el perfil"
+msgid "Pin on profile"
 msgstr "置顶到个人资料"
 
-msgid "Cambiar quién puede citarte"
+msgid "Change who can quote you"
 msgstr "更改谁可以引用你"
 
-msgid "Cancelar"
+msgid "Cancel"
 msgstr "取消"
 
-msgid "Compartir"
+msgid "Share"
 msgstr "分享"
 
-msgid "Copiar vínculo"
+msgid "Copy link"
 msgstr "复制链接"
 
-msgid "Cualquiera"
+msgid "Anyone"
 msgstr "任何人"
 
-msgid "Dejar de silenciar conversación"
+msgid "Unmute conversation"
 msgstr "取消静音对话"
 
-msgid "Desanclar del perfil"
+msgid "Unpin from profile"
 msgstr "从个人资料取消置顶"
 
-msgid "Editar"
+msgid "Edit"
 msgstr "编辑"
 
-msgid "Editar toot"
+msgid "Edit post"
 msgstr "编辑嘟文"
 
-msgid "Eliminar"
+msgid "Delete"
 msgstr "删除"
 
-msgid "Esta acción no se puede deshacer."
+msgid "This can't be undone."
 msgstr "此操作无法撤销。"
 
-msgid "Guardar"
+msgid "Save"
 msgstr "保存"
 
-msgid "Guardar marcador"
+msgid "Bookmark"
 msgstr "添加书签"
 
-msgid "Las imágenes del toot se conservan."
+msgid "The post's images are kept."
 msgstr "嘟文中的图片将保留。"
 
-msgid "No se pudo abrir el menú para compartir."
+msgid "Couldn't open the share menu."
 msgstr "无法打开分享菜单。"
 
-msgid "Quitar marcador"
+msgid "Remove bookmark"
 msgstr "移除书签"
 
-msgid "Silenciar conversación"
+msgid "Mute conversation"
 msgstr "静音对话"
 
-msgid "Solo seguidores"
+msgid "Followers only"
 msgstr "仅关注者"
 
-msgid "Solo yo"
+msgid "Just me"
 msgstr "仅自己"
 
-msgid "Toot eliminado"
+msgid "Post deleted"
 msgstr "嘟文已删除"
 
-msgid "Vínculo copiado"
+msgid "Link copied"
 msgstr "链接已复制"
 
-msgid "¿Eliminar este toot?"
+msgid "Delete this post?"
 msgstr "删除这条嘟文？"
 
-msgid "¿Quién puede citar este toot?"
+msgid "Who can quote this post?"
 msgstr "谁可以引用这条嘟文？"
 
-msgid "Necesitas conexión a internet para hacer esto."
+msgid "You need an internet connection to do this."
 msgstr "需要网络连接才能执行此操作。"
 
-msgid "Este toot ya no existe o no es tuyo."
+msgid "This post no longer exists or isn't yours."
 msgstr "这条嘟文已不存在或不属于你。"
 
-msgid "Tu servidor no permite cambiar quién puede citar este toot."
+msgid "Your server doesn't allow changing who can quote this post."
 msgstr "你的服务器不支持更改谁可以引用这条嘟文。"
 
-msgid "Visibilidad"
+msgid "Visibility"
 msgstr "可见性"
 
-msgid "Pública"
+msgid "Public"
 msgstr "公开"
 
-msgid "No listada"
+msgid "Unlisted"
 msgstr "不公开"
 
-msgid "Mención privada"
+msgid "Private mention"
 msgstr "私下提及"
 
-msgid "Quién puede citar"
+msgid "Who can quote"
 msgstr "谁可以引用"
 
-msgid "Citas: %1"
+msgid "Quotes: %1"
 msgstr "引用：%1"
 
-msgid "Advertencia de contenido"
+msgid "Content warning"
 msgstr "内容警告"
 
-msgid "Escribe la advertencia aquí"
+msgid "Write your warning here"
 msgstr "在此输入警告"
 
-msgid "Descripción de la imagen"
+msgid "Image description"
 msgstr "图片描述"
 
-msgid "Describe la imagen para quien no puede verla."
+msgid "Describe the image for people who can't see it."
 msgstr "为看不到图片的人描述这张图片。"
 
-msgid "El servicio de traducción del servidor no está disponible."
+msgid "The server's translation service isn't available."
 msgstr "服务器的翻译服务不可用。"
 
-msgid "El servidor tardó demasiado en procesar la imagen."
+msgid "The server took too long to process the image."
 msgstr "服务器处理图片的时间过长。"
 
-msgid "El toot no puede estar vacío."
+msgid "The post can't be empty."
 msgstr "嘟文不能为空。"
 
-msgid "Este toot no se puede traducir (solo públicos)."
+msgid "This post can't be translated (public posts only)."
 msgstr "这条嘟文无法翻译（仅限公开嘟文）。"
 
-msgid "La imagen supera los 16 MB y el servidor no la acepta."
+msgid "The image is larger than 16 MB and the server won't accept it."
 msgstr "图片超过 16 MB，服务器不接受。"
 
-msgid "Necesitas conexión a internet para iniciar sesión."
+msgid "You need an internet connection to log in."
 msgstr "需要网络连接才能登录。"
 
-msgid "Necesitas conexión a internet para subir imágenes."
+msgid "You need an internet connection to upload images."
 msgstr "需要网络连接才能上传图片。"
 
-msgid "Necesitas conexión a internet para traducir."
+msgid "You need an internet connection to translate."
 msgstr "需要网络连接才能翻译。"
 
-msgid "No se conoce la cuenta del usuario."
+msgid "Your account is unknown."
 msgstr "未知的账户。"
 
-msgid "No se encontró la relación con esa cuenta."
+msgid "The relationship with that account wasn't found."
 msgstr "找不到与该账户的关系。"
 
-msgid "No se pudo leer la imagen seleccionada."
+msgid "The selected image couldn't be read."
 msgstr "无法读取所选图片。"
+
+msgid "Add account"
+msgstr "添加账号"
+
+msgid "Accounts"
+msgstr "账号"
+
+msgid "Session expired: tap to log in again"
+msgstr "会话已过期：点按以重新登录"
+
+msgid "Couldn't read the authorization code. Please try again."
+msgstr "无法读取授权码，请重试。"
+
+msgid "Some files aren't supported images (JPG, PNG, GIF or WebP) and were skipped."
+msgstr "部分文件不是受支持的图片（JPG、PNG、GIF 或 WebP），已跳过。"

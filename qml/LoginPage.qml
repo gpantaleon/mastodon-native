@@ -1,13 +1,17 @@
 /*
- * Página de login.
+ * Login page.
  *
- * Paso 1: el usuario escribe su instancia (por defecto mastodon.social).
- * Paso 2: se abre un WebView SOLO con la página de autorización OAuth de
- *         Mastodon (que es HTML/JS simple y sí corre en el Chromium de UT,
- *         a diferencia del frontend completo del timeline).
- * Paso 3: tras autorizar, Mastodon muestra el código OOB. Lo capturamos
- *         automáticamente del DOM/título y se lo pasamos a Python para
- *         intercambiarlo por un token.
+ * Step 1: the user enters their instance (mastodon.social by default).
+ * Step 2: a WebView opens ONLY with Mastodon's OAuth authorization page
+ *         (which is simple HTML/JS and does run in UT's Chromium,
+ *         unlike the full timeline frontend).
+ * Step 3: after authorizing, Mastodon shows the OOB code. We capture it
+ *         automatically from the DOM/title and pass it to Python to
+ *         exchange it for a token.
+ *
+ * Also used to add another account (addingAccount: pushed on top of the
+ * main page, which it returns to on "back") and to log in again when an
+ * account's token expired (instance: prefilled server).
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -16,24 +20,47 @@ import QtWebEngine 1.7
 Page {
     id: loginPage
 
+    // Server to prefill (e.g. that of an account whose token expired)
+    property string instance: ""
+    // True when logging in with an extra account from the main page
+    property bool addingAccount: false
+
     header: PageHeader {
         id: pageHeader
-        title: i18n.tr("Iniciar sesión")
-        // Botón para volver del WebView al formulario de instancia
-        leadingActionBar.actions: webview.visible ? [backAction] : []
+        title: loginPage.addingAccount ? i18n.tr("Add account")
+                                       : i18n.tr("Log in")
+        // Back from the WebView to the instance form, or (when adding an
+        // account) from the form to the page we came from
+        leadingActionBar.actions: (webview.visible || loginPage.addingAccount)
+                                  ? [backAction] : []
+        // After a token expired, the other accounts are still usable
+        trailingActionBar.actions: (!loginPage.addingAccount && root.loggedInCount > 0)
+                                   ? [accountsAction] : []
     }
 
     Action {
         id: backAction
         iconName: "back"
         onTriggered: {
-            webview.visible = false;
-            webview.url = "about:blank";
-            instanceForm.visible = true;
+            if (webview.visible) {
+                webview.visible = false;
+                webview.url = "about:blank";
+                instanceForm.visible = true;
+                return;
+            }
+            root.callPython("cancel_login", []);
+            pageStack.pop();
         }
     }
 
-    // --- Formulario de instancia ------------------------------------------
+    Action {
+        id: accountsAction
+        iconName: "contact"
+        text: i18n.tr("Accounts")
+        onTriggered: root.openAccounts()
+    }
+
+    // --- Instance form ----------------------------------------------------
     Column {
         id: instanceForm
         anchors {
@@ -48,7 +75,7 @@ Page {
         Label {
             width: parent.width
             wrapMode: Text.WordWrap
-            text: i18n.tr("Escribe tu servidor de Mastodon para iniciar sesión.")
+            text: i18n.tr("Enter your Mastodon server to log in.")
             textSize: Label.Large
         }
 
@@ -56,7 +83,7 @@ Page {
             id: instanceField
             width: parent.width
             placeholderText: "mastodon.social"
-            text: "mastodon.social"
+            text: loginPage.instance || "mastodon.social"
             inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
             onAccepted: startLoginButton.clicked()
         }
@@ -64,7 +91,7 @@ Page {
         Button {
             id: startLoginButton
             width: parent.width
-            text: i18n.tr("Continuar")
+            text: i18n.tr("Continue")
             color: theme.palette.normal.positive
             enabled: instanceField.text.trim().length > 0 && root.pythonReady
             onClicked: {
@@ -91,7 +118,7 @@ Page {
         }
     }
 
-    // --- WebView OAuth (oculto hasta tener la authorize_url) ---------------
+    // --- OAuth WebView (hidden until we have the authorize_url) -----------
     WebEngineView {
         id: webview
         anchors {
@@ -102,18 +129,21 @@ Page {
         }
         visible: false
 
-        // Escala el contenido al DPI del teléfono para que no se vea diminuto.
+        // Scale content to the phone's DPI so it doesn't look tiny.
         zoomFactor: units.gu(1) / 8 * 1
 
-        // User-agent móvil para que Mastodon sirva su versión móvil.
+        // Mobile user agent so Mastodon serves its mobile version.
+        // Off the record: no cookies are kept between logins, so adding a
+        // second account doesn't reuse the first one's browser session.
         profile: WebEngineProfile {
+            offTheRecord: true
             httpUserAgent: "Mozilla/5.0 (Linux; Android 11; Mobile) " +
                            "AppleWebKit/537.36 (KHTML, like Gecko) " +
                            "Chrome/87.0.4280.141 Mobile Safari/537.36"
         }
 
-        // El código OOB se muestra en /oauth/authorize/native.
-        // Vigilamos cada cambio de carga para capturarlo.
+        // The OOB code is shown at /oauth/authorize/native.
+        // Watch every load change to capture it.
         onLoadingChanged: {
             if (loadRequest.status === WebEngineView.LoadSucceededStatus) {
                 if (url.toString().indexOf("/oauth/authorize/native") !== -1) {
@@ -123,8 +153,8 @@ Page {
         }
 
         function extractOobCode() {
-            // Mastodon pone el código en un <input> de solo lectura y también
-            // en el título de la página. Intentamos el input primero.
+            // Mastodon puts the code in a read-only <input> and also
+            // in the page title. Try the input first.
             runJavaScript(
                 "(function(){" +
                 "  var el = document.querySelector('input[readonly]');" +
@@ -141,9 +171,7 @@ Page {
                         busyIndicator.running = true;
                         root.callPython("finish_login", ["" + code]);
                     } else {
-                        errorLabel.text = i18n.tr(
-                            "No se pudo leer el código de autorización. " +
-                            "Intenta de nuevo.");
+                        errorLabel.text = i18n.tr("Couldn't read the authorization code. Please try again.");
                         errorLabel.visible = true;
                         webview.visible = false;
                         instanceForm.visible = true;
@@ -153,7 +181,7 @@ Page {
         }
     }
 
-    // --- Conexiones con las señales globales de Main.qml ------------------
+    // --- Connections to Main.qml's global signals ------------------------
     Connections {
         target: root
 

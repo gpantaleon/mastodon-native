@@ -1,7 +1,7 @@
 /*
- * Compartir un enlace con otra app (Mensajes, Telegram, correo…) mediante
- * Content Hub (variante Ubuntu.Content). SharePage carga la variante Lomiri y,
- * si el import falla, la Ubuntu.
+ * Share a link with another app (Messages, Telegram, email…) via
+ * Content Hub (Ubuntu.Content variant). SharePage loads the Lomiri variant and,
+ * if the import fails, the Ubuntu one.
  */
 import QtQuick 2.7
 import Ubuntu.Content 1.3
