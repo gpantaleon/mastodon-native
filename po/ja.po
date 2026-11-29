@@ -317,3 +317,12 @@ msgstr "そのアカウントとの関係が見つかりません。"
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "選択した画像を読み込めませんでした。"
+
+msgid "Añadir cuenta"
+msgstr "アカウントを追加"
+
+msgid "Cuentas"
+msgstr "アカウント"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "セッションの有効期限が切れました：タップして再ログイン"

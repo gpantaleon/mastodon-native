@@ -1,7 +1,7 @@
 /*
- * Vista de perfil del usuario actual.
- * Muestra cabecera (avatar, nombre, bio, estadísticas) y sus toots debajo.
- * Incluye el botón de cerrar sesión.
+ * Profile view of the current user.
+ * Shows the header (avatar, name, bio, stats) and their toots below.
+ * Includes the account switcher and log out buttons.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -10,7 +10,7 @@ import "TootFormat.js" as Fmt
 Item {
     id: profileView
 
-    // Sube al tope de los toots del perfil (delegado al TimelineView interno)
+    // Scroll to the top of the profile's toots (delegated to the inner TimelineView)
     function scrollToTop() {
         if (profileTimeline && profileTimeline.scrollToTop) {
             profileTimeline.scrollToTop();
@@ -20,7 +20,7 @@ Item {
     Column {
         anchors.fill: parent
 
-        // --- Cabecera del perfil ------------------------------------------
+        // --- Profile header ------------------------------------------------
         Rectangle {
             id: profileHeader
             width: parent.width
@@ -89,7 +89,7 @@ Item {
                     visible: text.length > 0
                 }
 
-                // Estadísticas
+                // Stats
                 Row {
                     spacing: units.gu(3)
                     topPadding: units.gu(0.5)
@@ -108,10 +108,20 @@ Item {
                     }
                 }
 
-                // Botón cerrar sesión
-                Button {
-                    text: i18n.tr("Cerrar sesión")
-                    onClicked: root.callPython("logout", [])
+                // Switch/add accounts, and log out of this one (if other
+                // accounts remain, the app switches to one of them)
+                Row {
+                    spacing: units.gu(1)
+
+                    Button {
+                        text: i18n.tr("Cuentas")
+                        onClicked: root.openAccounts()
+                    }
+
+                    Button {
+                        text: i18n.tr("Cerrar sesión")
+                        onClicked: root.callPython("logout", [])
+                    }
                 }
             }
 
@@ -123,7 +133,7 @@ Item {
             }
         }
 
-        // --- Toots del usuario --------------------------------------------
+        // --- User's toots --------------------------------------------------
         TimelineView {
             id: profileTimeline
             mode: "profile"
@@ -132,7 +142,7 @@ Item {
         }
     }
 
-    // Datos del perfil (poblados desde la cuenta del usuario)
+    // Profile data (populated from the user's account)
     property string displayName: root.currentAccount
         ? Fmt.richName(root.currentAccount.display_name || root.currentAccount.username,
                        root.currentAccount.emojis, Math.round(units.gu(3)))

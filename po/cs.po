@@ -317,3 +317,12 @@ msgstr "Vztah s tímto účtem nebyl nalezen."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Vybraný obrázek se nepodařilo načíst."
+
+msgid "Añadir cuenta"
+msgstr "Přidat účet"
+
+msgid "Cuentas"
+msgstr "Účty"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Platnost relace vypršela: klepnutím se znovu přihlaste"

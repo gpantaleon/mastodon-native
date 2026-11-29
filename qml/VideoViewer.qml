@@ -1,7 +1,7 @@
 /*
- * Reproductor de video a pantalla completa, nativo con QtMultimedia.
- * Usa el tipo Video (MediaPlayer + VideoOutput combinados).
- * Controles: tocar para play/pausa, barra de progreso.
+ * Full-screen video player, native with QtMultimedia.
+ * Uses the Video type (MediaPlayer + VideoOutput combined).
+ * Controls: tap to play/pause, progress bar.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -17,7 +17,7 @@ Page {
         title: i18n.tr("Video")
     }
 
-    // Fondo negro
+    // Black background
     Rectangle {
         anchors.fill: parent
         color: "#000000"
@@ -33,11 +33,11 @@ Page {
         }
         source: videoViewer.videoUrl
         autoPlay: true
-        // Los gifv de Mastodon van en bucle; para videos normales, una vez.
+        // Mastodon gifv files loop; regular videos play once.
         loops: MediaPlayer.Infinite
         fillMode: VideoOutput.PreserveAspectFit
 
-        // Tocar el video alterna play/pausa
+        // Tapping the video toggles play/pause
         MouseArea {
             anchors.fill: parent
             onClicked: {
@@ -49,14 +49,14 @@ Page {
             }
         }
 
-        // Indicador de carga
+        // Loading indicator
         ActivityIndicator {
             anchors.centerIn: parent
             running: videoPlayer.status === MediaPlayer.Loading
                      || videoPlayer.status === MediaPlayer.Buffering
         }
 
-        // Icono grande de play cuando está en pausa
+        // Large play icon when paused
         Rectangle {
             visible: videoPlayer.playbackState === MediaPlayer.PausedState
             anchors.centerIn: parent
@@ -74,7 +74,7 @@ Page {
         }
     }
 
-    // --- Controles de reproducción ----------------------------------------
+    // --- Playback controls -----------------------------------------------
     Rectangle {
         id: controls
         anchors {
@@ -92,7 +92,7 @@ Page {
             }
             spacing: units.gu(1.5)
 
-            // Botón play/pausa
+            // Play/pause button
             AbstractButton {
                 width: units.gu(4)
                 height: units.gu(4)
@@ -115,7 +115,7 @@ Page {
                 }
             }
 
-            // Barra de progreso
+            // Progress bar
             Item {
                 width: parent.width - units.gu(6)
                 height: parent.height
@@ -152,6 +152,6 @@ Page {
         }
     }
 
-    // Detiene la reproducción al salir de la página
+    // Stop playback when leaving the page
     Component.onDestruction: videoPlayer.stop()
 }

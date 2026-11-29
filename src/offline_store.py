@@ -1,12 +1,14 @@
 """
 Local storage for offline mode.
 
-Stores two things in the app's data directory:
-  - timeline_cache.json : the latest toots from the home timeline, so they
-                          can be read without a connection.
-  - pending_queue.json  : queue of actions (post, favourite, boost, follow)
-                          performed without network that are waiting to be
-                          sent once the connection is back.
+Stores, per account, in the app's data directory:
+  - timeline_cache_<uid>.json : the latest toots from the home timeline, so
+                                they can be read without a connection.
+  - pending_queue_<uid>.json  : queue of actions (post, favourite, boost,
+                                follow) performed without network that are
+                                waiting to be sent once the connection is back.
+
+plus a media cache (media/) shared by all accounts.
 
 Uses only the standard library (json, os), like the rest of the project.
 """
@@ -38,8 +40,57 @@ def _data_dir():
     return path
 
 
-_CACHE_FILE = os.path.join(_data_dir(), "timeline_cache.json")
-_QUEUE_FILE = os.path.join(_data_dir(), "pending_queue.json")
+# The timeline cache and the pending queue belong to one account, so each
+# account gets its own pair of files. The media cache is shared: it is keyed
+# by URL and only holds downloaded copies of public resources.
+_LEGACY_CACHE_FILE = os.path.join(_data_dir(), "timeline_cache.json")
+_LEGACY_QUEUE_FILE = os.path.join(_data_dir(), "pending_queue.json")
+
+_CACHE_FILE = _LEGACY_CACHE_FILE
+_QUEUE_FILE = _LEGACY_QUEUE_FILE
+
+
+def _account_files(uid):
+    return (os.path.join(_data_dir(), "timeline_cache_%s.json" % uid),
+            os.path.join(_data_dir(), "pending_queue_%s.json" % uid))
+
+
+def set_account(uid):
+    """
+    Point the timeline cache and pending queue at the files of account
+    `uid` (a filesystem-safe identifier). None means no account is active.
+    """
+    global _CACHE_FILE, _QUEUE_FILE
+    if uid:
+        _CACHE_FILE, _QUEUE_FILE = _account_files(uid)
+    else:
+        _CACHE_FILE, _QUEUE_FILE = _LEGACY_CACHE_FILE, _LEGACY_QUEUE_FILE
+
+
+def adopt_legacy_files(uid):
+    """
+    Move the files of a single-account install (from before multi-account
+    support) over to account `uid`, so its cache and pending actions survive
+    the upgrade.
+    """
+    for old, new in zip((_LEGACY_CACHE_FILE, _LEGACY_QUEUE_FILE),
+                        _account_files(uid)):
+        if os.path.exists(old) and not os.path.exists(new):
+            try:
+                os.replace(old, new)
+            except OSError:
+                pass
+
+
+def delete_account_data(uid):
+    """Delete the timeline cache and pending queue of account `uid`."""
+    if not uid:
+        return
+    for path in _account_files(uid):
+        try:
+            os.remove(path)
+        except OSError:
+            pass
 
 
 # --- Timeline cache -----------------------------------------------------

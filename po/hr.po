@@ -317,3 +317,12 @@ msgstr "Odnos s tim računom nije pronađen."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Odabranu sliku nije moguće pročitati."
+
+msgid "Añadir cuenta"
+msgstr "Dodaj račun"
+
+msgid "Cuentas"
+msgstr "Računi"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Sesija je istekla: dodirni za ponovnu prijavu"

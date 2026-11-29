@@ -317,3 +317,12 @@ msgstr "Relationen till det kontot hittades inte."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Den valda bilden kunde inte läsas."
+
+msgid "Añadir cuenta"
+msgstr "Lägg till konto"
+
+msgid "Cuentas"
+msgstr "Konton"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Sessionen har gått ut: tryck för att logga in igen"

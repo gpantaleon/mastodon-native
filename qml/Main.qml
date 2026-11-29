@@ -1,7 +1,7 @@
 /*
- * Mastodon nativo para Ubuntu Touch — v0.1
- * Login OAuth + timeline de solo lectura.
- * Python (API) <-> QML vía PyOtherSide.
+ * Native Mastodon for Ubuntu Touch — v0.1
+ * OAuth login + read-only timeline.
+ * Python (API) <-> QML via PyOtherSide.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -16,48 +16,59 @@ MainView {
     width: units.gu(45)
     height: units.gu(75)
 
-    // --- Internacionalización -------------------------------------------
-    // Carga las traducciones. Clickable compila los .po (carpeta po/) y los
-    // instala en share/locale/<lang>/LC_MESSAGES/<dominio>.mo dentro del .click.
-    // i18n.tr() usará el idioma del sistema si hay un .mo para ese idioma;
-    // si no, usa el texto base (español).
+    // --- Internationalization -------------------------------------------
+    // Loads the translations. Clickable compiles the .po files (po/ folder) and
+    // installs them in share/locale/<lang>/LC_MESSAGES/<domain>.mo inside the .click.
+    // i18n.tr() uses the system language if there is a .mo for it;
+    // otherwise it uses the base text (Spanish).
     Component.onCompleted: {
         i18n.domain = "io.github.gpantaleon.mastodon";
     }
 
-    // Estado global compartido entre páginas
+    // Global state shared between pages
     property string currentInstance: ""
     property var currentAccount: null
-    // Alto de la barra inferior de la página visible (0 si no tiene)
+    // Every account the user is logged in with (see main._account_summary):
+    // [{uid, instance, acct, display_name, emojis, avatar, active, logged_in}]
+    property var accounts: []
+    // Number of accounts that can be switched to without logging in again
+    readonly property int loggedInCount: {
+        var n = 0;
+        for (var i = 0; i < accounts.length; i++) {
+            if (accounts[i].logged_in) n++;
+        }
+        return n;
+    }
+    // Height of the visible page's bottom bar (0 if it has none)
     readonly property real bottomInset: (pageStack.currentPage
                                          && pageStack.currentPage.bottomInset !== undefined)
                                         ? pageStack.currentPage.bottomInset : 0
-    // Espacio que ocupa el aviso mientras se ve: el botón ＋ sube para
-    // dejarle sitio, como en Android.
+    // Space taken by the notice while shown: the ＋ button moves up to
+    // make room for it, as on Android.
     readonly property real toastSpace: errorToast.opacity > 0
                                        ? errorToast.height + units.gu(1) : 0
     property bool pythonReady: false
-    // Estado de conexión y cola de acciones pendientes
+    // Connection state and queue of pending actions
     property bool offline: false
     property int pendingCount: 0
-    // Traducción: el servidor la soporta, y el idioma del dispositivo
+    // Translation: whether the server supports it, and the device language
     // ("es_MX" -> "es", "zh_CN" -> "zh").
     property bool translationEnabled: false
-    // Si el sistema devuelve una locale genérica ("C", "POSIX"), usamos
-    // inglés para no pedir traducciones a un idioma que no existe.
+    // If the system returns a generic locale ("C", "POSIX"), we use
+    // English so we don't request translations into a nonexistent language.
     readonly property string deviceLang: {
         var l = Qt.locale().name.split("_")[0].toLowerCase();
         return (l.length >= 2 && l.length <= 3 && l !== "c") ? l : "en";
     }
-    // Caché de imágenes/videos para el modo offline
+    // Image/video cache for offline mode
     property int mediaPending: 0
     property real mediaCacheMb: 0
-    // Momento de la última acción del usuario que llama a Python. Mientras
-    // sea reciente, las descargas en segundo plano esperan su turno.
+    // Time of the user's last action that called Python. While
+    // it is recent, background downloads wait their turn.
     property double lastUserCall: 0
 
-    // Va descargando los medios por lotes, con una pausa entre lotes para
-    // no saturar la red ni bloquear la app.
+    // Downloads media in batches, pausing between batches so as
+    // not to saturate the network or block the app.
     Timer {
         id: mediaCacheTimer
         interval: 300
@@ -65,8 +76,8 @@ MainView {
         onTriggered: {
             if (root.mediaPending > 0 && !root.offline && root.pythonReady
                     && Qt.application.state === Qt.ApplicationActive) {
-                // El usuario acaba de pedir algo: dejamos libre el hilo de
-                // Python un momento y lo volvemos a intentar después.
+                // The user just requested something: leave the Python thread
+                // free for a moment and try again later.
                 if (Date.now() - root.lastUserCall < 1500) {
                     mediaCacheTimer.restart();
                     return;
@@ -76,9 +87,9 @@ MainView {
         }
     }
 
-    // Si la app pasa a segundo plano o se está cerrando, paramos de descargar.
-    // Una descarga en curso puede impedir que el proceso termine, y entonces
-    // la app no vuelve a abrirse hasta reiniciar el teléfono.
+    // If the app goes to the background or is closing, stop downloading.
+    // A running download can keep the process from exiting, and then
+    // the app won't open again until the phone is rebooted.
     Connections {
         target: Qt.application
         onStateChanged: {
@@ -88,15 +99,15 @@ MainView {
         }
     }
 
-    // --- Puente Python vía PyOtherSide -------------------------------------
+    // --- Python bridge via PyOtherSide -------------------------------------
     Python {
         id: python
 
-        // Registra un manejador de una señal de Python que se ejecuta en el
-        // hilo gráfico. PyOtherSide puede invocar los manejadores desde su
-        // propio hilo; si ahí se crean páginas o cambian propiedades que
-        // arrancan animaciones o timers, Qt avisa con "Timers cannot be
-        // started from another thread" y a la larga puede cerrar la app.
+        // Registers a handler for a Python signal that runs on the
+        // GUI thread. PyOtherSide may invoke handlers from its
+        // own thread; if pages are created there or properties changed that
+        // start animations or timers, Qt warns "Timers cannot be
+        // started from another thread" and may eventually crash the app.
         function listen(name, fn) {
             python.setHandler(name, function () {
                 var args = arguments;
@@ -108,37 +119,51 @@ MainView {
             addImportPath(Qt.resolvedUrl("../src"));
             importModule("main", function () {
                 root.pythonReady = true;
-                // Al arrancar, comprobamos si hay sesión guardada
+                // On startup, check whether there is a saved session
                 python.call("main.check_saved_session", []);
-                // Y cuántas acciones quedaron pendientes de sincronizar
+                // And how many actions are still pending sync
                 python.call("main.get_pending_count", []);
             });
 
-            // --- Señales que Python emite hacia QML ---
+            // --- Signals Python emits to QML ---
 
-            listen("need_login", function () {
+            // instance: the server of the account whose token expired, to
+            // prefill the form ("" when there are no accounts)
+            listen("need_login", function (instance) {
+                root.currentAccount = null;
                 pageStack.clear();
-                pageStack.push(Qt.resolvedUrl("LoginPage.qml"));
+                pageStack.push(Qt.resolvedUrl("LoginPage.qml"),
+                               { instance: instance || "" });
             });
 
+            // On startup and when switching accounts: the main page is
+            // rebuilt from scratch so every view loads the new account.
             listen("session_restored", function (account) {
                 root.currentAccount = account;
+                root.offline = false;
+                root.mediaPending = 0;
                 pageStack.clear();
                 pageStack.push(Qt.resolvedUrl("MainPage.qml"));
             });
 
-            // Datos de la cuenta actualizados cuando ya hay conexión
+            listen("accounts_changed", function (accounts) {
+                root.accounts = accounts;
+            });
+
+            // Account data refreshed once we are online
             listen("account_refreshed", function (account) {
                 root.currentAccount = account;
             });
 
             listen("authorize_url", function (url) {
-                // LoginPage escucha esto a través de su propia conexión
+                // LoginPage listens to this through its own connection
                 root.authorizeUrlReady(url);
             });
 
             listen("login_success", function (account) {
                 root.currentAccount = account;
+                root.offline = false;
+                root.mediaPending = 0;
                 pageStack.clear();
                 pageStack.push(Qt.resolvedUrl("MainPage.qml"));
             });
@@ -179,7 +204,7 @@ MainView {
                 root.tagInfoReady(tag);
             });
 
-            // --- Imágenes al publicar ---
+            // --- Images when posting ---
             listen("images_staged", function (paths) {
                 root.imagesStaged(paths);
             });
@@ -188,7 +213,7 @@ MainView {
                 root.uploadProgress(current, total);
             });
 
-            // --- Traducción de toots ---
+            // --- Toot translation ---
             listen("translation_support", function (enabled) {
                 root.translationEnabled = enabled;
             });
@@ -202,10 +227,10 @@ MainView {
                 root.errorOccurred(i18n.tr(message));
             });
 
-            // --- Modo offline ---
+            // --- Offline mode ---
             listen("offline_mode", function (isOffline) {
                 root.offline = isOffline;
-                // Al recuperar la conexión, intentamos enviar lo pendiente
+                // When the connection is back, try to send pending items
                 if (!isOffline && root.pendingCount > 0) {
                     python.call("main.sync_pending", []);
                 }
@@ -225,14 +250,14 @@ MainView {
                 if (sent > 0) root.syncFinished(sent, remaining);
             });
 
-            // --- Caché de imágenes y videos ---
-            // Descargamos los medios por lotes mientras haya pendientes y
-            // estemos en línea, para poder verlos luego sin conexión.
+            // --- Image and video cache ---
+            // Download media in batches while there are pending items and
+            // we are online, so they can be viewed offline later.
             listen("media_cache_progress", function (remaining) {
                 root.mediaPending = remaining;
                 if (remaining > 0 && !root.offline) {
-                    // El timer se arranca desde el hilo gráfico, nunca desde
-                    // el hilo de Python (provoca "Timers cannot be started
+                    // The timer is started from the GUI thread, never from
+                    // the Python thread (that causes "Timers cannot be started
                     // from another thread").
                     Qt.callLater(function () { mediaCacheTimer.restart(); });
                 }
@@ -279,8 +304,8 @@ MainView {
             });
 
             listen("error", function (message) {
-                // Si el texto está en el catálogo se muestra traducido;
-                // si no (mensajes con datos variables), queda tal cual.
+                // If the text is in the catalog it is shown translated;
+                // otherwise (messages with variable data) it stays as is.
                 root.errorOccurred(i18n.tr(message));
             });
 
@@ -291,12 +316,12 @@ MainView {
 
         onError: {
             console.log("[pyotherside error] " + traceback);
-            // La traza va al log; al usuario, un mensaje entendible
+            // The traceback goes to the log; the user gets a readable message
             root.errorOccurred(i18n.tr("Ocurrió un error inesperado. Inténtalo de nuevo."));
         }
     }
 
-    // Señales globales que las páginas pueden escuchar
+    // Global signals pages can listen to
     signal authorizeUrlReady(string url)
     signal timelineReady(var toots, bool isPagination)
     signal notificationsReady(var notifications, bool isPagination)
@@ -317,14 +342,14 @@ MainView {
     signal statusUpdated(var status)
     signal tootPosted(var status)
     signal errorOccurred(string message)
-    // Avisos que no son errores ("Vínculo copiado", "Toot eliminado")
+    // Non-error notices ("Link copied", "Toot deleted")
     signal infoOccurred(string message)
     signal tootDeleted(string statusId)
     signal autocompleteReady(string query, string kind, var items)
     signal tootSourceLoaded(string statusId, string text, string spoiler)
     signal tootEdited(var status)
 
-    // Helper para que las páginas llamen a Python de forma uniforme
+    // Helper so pages call Python in a uniform way
     function callPython(fn, args) {
         if (!root.pythonReady) {
             console.log("Python aún no está listo, ignorando llamada a " + fn);
@@ -344,21 +369,36 @@ MainView {
         }
 
         Component.onCompleted: {
-            // Pantalla de carga inicial mientras Python arranca
+            // Initial loading screen while Python starts
             push(Qt.resolvedUrl("LoadingPage.qml"));
         }
     }
 
-    // Exponemos pageStack globalmente para las páginas
+    // Expose pageStack globally for the pages
     property alias stack: pageStack
 
-    // --- Barra de aviso de modo offline -----------------------------------
-    // Aparece arriba cuando cambia el estado de conexión o hay acciones sin
-    // sincronizar, y se retira sola a los pocos segundos para no comerse
-    // espacio de lectura de forma permanente.
+    // --- Accounts ---------------------------------------------------------
+    function openAccounts() {
+        pageStack.push(Qt.resolvedUrl("AccountsPage.qml"));
+    }
+
+    // Log in with another account on top of the current one; going back
+    // from the login page returns to where the user was.
+    function addAccount() {
+        pageStack.push(Qt.resolvedUrl("LoginPage.qml"), { addingAccount: true });
+    }
+
+    function switchAccount(uid) {
+        root.callPython("switch_account", [uid]);
+    }
+
+    // --- Offline mode notice bar -----------------------------------------
+    // Appears at the top when the connection state changes or there are
+    // unsynced actions, and hides itself after a few seconds so it doesn't
+    // permanently eat into reading space.
     property bool offlineBarShown: false
 
-    // Cada vez que la barra se muestra, programamos su ocultado automático.
+    // Each time the bar is shown, schedule it to hide automatically.
     onOfflineBarShownChanged: {
         if (offlineBarShown) {
             Qt.callLater(function () { offlineBarTimer.restart(); });
@@ -410,7 +450,7 @@ MainView {
 
         MouseArea {
             anchors.fill: parent
-            // Tocar la barra reintenta la sincronización
+            // Tapping the bar retries the sync
             onClicked: {
                 if (root.pendingCount > 0) {
                     root.callPython("sync_pending", []);
@@ -419,7 +459,7 @@ MainView {
         }
     }
 
-    // --- Menú ⋮ de los toots (encima de todo, incluida la barra inferior) ---
+    // --- Toot ⋮ menu (above everything, including the bottom bar) ---------
     TootMenu {
         id: tootMenu
         anchors.fill: parent
@@ -429,9 +469,9 @@ MainView {
         tootMenu.open(caller, items);
     }
 
-    // --- Toast de error global --------------------------------------------
-    // Cualquier error emitido por Python se muestra brevemente aquí, para que
-    // los fallos de la API no pasen desapercibidos.
+    // --- Global error toast -----------------------------------------------
+    // Any error emitted by Python is shown briefly here, so that
+    // API failures don't go unnoticed.
     Rectangle {
         id: errorToast
         anchors {
@@ -439,8 +479,8 @@ MainView {
             left: parent.left
             right: parent.right
             margins: units.gu(2)
-            // Por encima de la barra inferior (Inicio, Explorar…) cuando la
-            // página actual tiene una; así el aviso nunca la tapa.
+            // Above the bottom bar (Home, Explore…) when the
+            // current page has one, so the notice never covers it.
             bottomMargin: units.gu(1) + root.bottomInset
         }
         height: errorToastLabel.paintedHeight + units.gu(3)
@@ -484,9 +524,9 @@ MainView {
             errorToastLabel.text = message;
             errorToastTimer.interval = Math.min(10000, 3000 + message.length * 50);
             opacity = 1;
-            // El timer se arranca siempre desde el hilo gráfico: si se hace
-            // desde el hilo de Python, Qt avisa ("Timers cannot be started
-            // from another thread") y puede desestabilizar la app.
+            // The timer is always started from the GUI thread: if it is
+            // started from the Python thread, Qt warns ("Timers cannot be started
+            // from another thread") and it can destabilize the app.
             Qt.callLater(function () { errorToastTimer.restart(); });
         }
     }

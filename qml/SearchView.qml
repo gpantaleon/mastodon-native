@@ -1,8 +1,8 @@
 /*
- * Vista de búsqueda ("Explorar").
- * Campo de texto arriba; resultados agrupados en Cuentas, Hashtags y Toots.
- * - Tocar una cuenta abre su perfil (AccountPage).
- * - Tocar un hashtag abre su timeline (HashtagPage).
+ * Search view ("Explore").
+ * Text field at the top; results grouped into Accounts, Hashtags and Toots.
+ * - Tapping an account opens its profile (AccountPage).
+ * - Tapping a hashtag opens its timeline (HashtagPage).
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -13,12 +13,12 @@ Item {
 
     property bool searching: false
 
-    // Llamado desde la barra cuando ya estás en Explorar (enfoca el campo)
+    // Called from the bar when you're already in Explore (focuses the field)
     function focusSearch() {
         searchField.forceActiveFocus();
     }
 
-    // Campo de búsqueda
+    // Search field
     Rectangle {
         id: searchBar
         anchors {
@@ -59,7 +59,7 @@ Item {
         root.callPython("do_search", [searchField.text, ""]);
     }
 
-    // Modelos separados por tipo
+    // Separate models per type
     ListModel { id: accountsModel }
     ListModel { id: hashtagsModel }
     ListModel { id: statusesModel }
@@ -79,7 +79,7 @@ Item {
             id: resultsColumn
             width: parent.width
 
-            // Indicador de carga
+            // Loading indicator
             ActivityIndicator {
                 running: searchView.searching
                 visible: searchView.searching
@@ -87,7 +87,7 @@ Item {
                 height: running ? units.gu(6) : 0
             }
 
-            // --- Cuentas ---
+            // --- Accounts ---
             Rectangle {
                 width: parent.width
                 height: accountsModel.count > 0 ? units.gu(4) : 0
@@ -262,7 +262,7 @@ Item {
                 }
             }
 
-            // Mensaje si no hay resultados
+            // Message when there are no results
             Item {
                 width: 1
                 height: units.gu(4)
@@ -283,7 +283,7 @@ Item {
         }
     }
 
-    // --- Recibe los resultados de Python ----------------------------------
+    // --- Receive results from Python --------------------------------------
     Connections {
         target: root
 

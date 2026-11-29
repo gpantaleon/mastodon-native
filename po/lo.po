@@ -317,3 +317,12 @@ msgstr "ບໍ່ພົບຄວາມສຳພັນກັບບັນຊີນ
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "ບໍ່ສາມາດອ່ານຮູບພາບທີ່ເລືອກໄດ້."
+
+msgid "Añadir cuenta"
+msgstr "ເພີ່ມບັນຊີ"
+
+msgid "Cuentas"
+msgstr "ບັນຊີ"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "ເຊດຊັນໝົດອາຍຸ: ແຕະເພື່ອເຂົ້າສູ່ລະບົບອີກຄັ້ງ"

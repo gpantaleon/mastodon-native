@@ -317,3 +317,12 @@ msgstr "找不到与该账户的关系。"
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "无法读取所选图片。"
+
+msgid "Añadir cuenta"
+msgstr "添加账号"
+
+msgid "Cuentas"
+msgstr "账号"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "会话已过期：点按以重新登录"

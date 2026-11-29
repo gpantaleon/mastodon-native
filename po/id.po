@@ -317,3 +317,12 @@ msgstr "Hubungan dengan akun itu tidak ditemukan."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Gambar yang dipilih tidak dapat dibaca."
+
+msgid "Añadir cuenta"
+msgstr "Tambah akun"
+
+msgid "Cuentas"
+msgstr "Akun"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Sesi kedaluwarsa: ketuk untuk masuk lagi"

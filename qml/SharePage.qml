@@ -1,5 +1,5 @@
 /*
- * Página para compartir el enlace de un toot con otra app.
+ * Page for sharing a toot's link with another app.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3

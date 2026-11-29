@@ -1,9 +1,10 @@
-# Configuración de Clickable — app Mastodon nativa (Python + QML puro).
+# Clickable configuration — native Mastodon app (pure Python + QML).
 #
-# builder: pure  -> Clickable NO compila nada nativo. Copia el árbol del
-# proyecto tal cual al .click. El intérprete de Python y PyOtherSide ya vienen
-# en Ubuntu Touch. Como la lógica usa SOLO la stdlib (urllib, json, ssl), no
-# hay pip install ni extensiones C: el build es limpio y de segundos.
+# builder: pure  -> Clickable compiles NOTHING native. It copies the project
+# tree as-is into the .click. The Python interpreter and PyOtherSide already
+# ship with Ubuntu Touch. Since the logic uses ONLY the stdlib (urllib, json,
+# ssl), there is no pip install and no C extensions: the build is clean and
+# takes seconds.
 
 clickable_minimum_required: "8.0.0"
 
@@ -12,8 +13,26 @@ framework: ubuntu-sdk-20.04
 
 kill: mastodon
 
-# --- Internacionalización (i18n) ---
-# Los .mo compilados están en share/locale/<lang>/LC_MESSAGES/. Como el builder
-# "pure" copia todo el árbol tal cual, acaban en el .click en la ruta que
-# Lomiri espera y las traducciones cargan según el idioma del sistema.
-# Para regenerar los .mo tras editar los .po: bash scripts/compile-translations.sh
+# --- Internationalization (i18n) ---
+# The compiled .mo files live in share/locale/<lang>/LC_MESSAGES/. Since the
+# "pure" builder copies the whole tree as-is, they end up in the .click at the
+# path Lomiri expects, and translations load according to the system language.
+# To regenerate the .mo files after editing the .po files: bash scripts/compile-translations.sh
+
+# --- Files kept out of the .click ---
+# The "pure" builder copies the whole project tree, so anything that only
+# matters for development must be excluded here. Patterns match file and
+# directory names at any depth. Local virtualenvs in particular contain
+# x86_64 binaries, which make the review fail for an "all" architecture app.
+ignore:
+  - .git
+  - .gitignore
+  - .idea
+  - .vscode
+  - .venv
+  - venv
+  - __pycache__
+  - "*.pyc"
+  - "*.pyo"
+  - "*.swp"
+  - .clickable

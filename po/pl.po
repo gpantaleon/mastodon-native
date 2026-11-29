@@ -317,3 +317,12 @@ msgstr "Nie znaleziono relacji z tym kontem."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Nie udało się odczytać wybranego obrazu."
+
+msgid "Añadir cuenta"
+msgstr "Dodaj konto"
+
+msgid "Cuentas"
+msgstr "Konta"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Sesja wygasła: dotknij, aby zalogować się ponownie"

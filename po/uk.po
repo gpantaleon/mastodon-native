@@ -317,3 +317,12 @@ msgstr "Зв'язок із цим обліковим записом не зна�
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Не вдалося прочитати вибране зображення."
+
+msgid "Añadir cuenta"
+msgstr "Додати обліковий запис"
+
+msgid "Cuentas"
+msgstr "Облікові записи"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Сеанс завершився: торкніться, щоб увійти знову"

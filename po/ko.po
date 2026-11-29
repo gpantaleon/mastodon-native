@@ -317,3 +317,12 @@ msgstr "해당 계정과의 관계를 찾을 수 없습니다."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "선택한 이미지를 읽을 수 없습니다."
+
+msgid "Añadir cuenta"
+msgstr "계정 추가"
+
+msgid "Cuentas"
+msgstr "계정"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "세션이 만료되었습니다: 탭하여 다시 로그인하세요"

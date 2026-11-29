@@ -1,7 +1,7 @@
 /*
- * Representación visual de un toot individual en el timeline.
- * Componentes 100% nativos de Lomiri — sin WebView.
- * Los iconos de boost y favorito son interactivos.
+ * Visual representation of a single toot in the timeline.
+ * 100% native Lomiri components — no WebView.
+ * The boost and favourite icons are interactive.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -16,7 +16,7 @@ Item {
     property string avatarUrl: ""
     property string contentText: ""
     property string contentHtml: ""
-    // Contenido ya formateado (StyledText), preparado al cargar el modelo
+    // Pre-formatted content (StyledText), prepared when loading the model
     property string richText: ""
     property string createdAt: ""
     property int reblogsCount: 0
@@ -24,14 +24,14 @@ Item {
     property bool favourited: false
     property bool pinned: false
     property bool reblogged: false
-    property string mediaUrls: ""     // miniaturas para la lista
-    property string mediaFull: ""     // archivos completos para el visor
+    property string mediaUrls: ""     // thumbnails for the list
+    property string mediaFull: ""     // full files for the viewer
     property int mediaCount: 0
     property string mediaTypes: ""
     property string mediaVideos: ""
 
-    // Traducción
-    property string language: ""        // idioma declarado del toot (ISO 639-1)
+    // Translation
+    property string language: ""        // declared language of the toot (ISO 639-1)
     property string visibility: "public"
     property string translatedHtml: ""
     property string translatedFrom: ""
@@ -39,16 +39,16 @@ Item {
     property bool showTranslation: false
     property bool translating: false
 
-    // Se ofrece traducir si el servidor lo soporta, el toot está en otro
-    // idioma que el del dispositivo, y es público o no listado (Mastodon no
-    // traduce toots privados ni mensajes directos).
+    // Offer translation if the server supports it, the toot is in a different
+    // language than the device, and it's public or unlisted (Mastodon doesn't
+    // translate private toots or direct messages).
     readonly property bool canTranslate: root.translationEnabled
         && tootItem.contentHtml !== ""
         && tootItem.language !== ""
         && tootItem.language.split("-")[0] !== root.deviceLang
         && (tootItem.visibility === "public" || tootItem.visibility === "unlisted")
 
-    // Señales que la página escucha para llamar a Python
+    // Signals the page listens to in order to call Python
     signal favouriteToggled(string statusId, bool current)
     signal reblogToggled(string statusId, bool current)
     signal replyRequested(string statusId, string username)
@@ -57,7 +57,7 @@ Item {
     signal linkClicked(string url)
     signal authorTapped(string accountId)
     signal translateRequested(string statusId)
-    // Menú de tres puntos; 'caller' es el botón, para colocar el menú
+    // Three-dot menu; 'caller' is the button, used to position the menu
     signal menuRequested(var caller)
 
     height: layout.height + units.gu(4)
@@ -72,7 +72,7 @@ Item {
         }
         spacing: units.gu(1)
 
-        // Cabecera: avatar + nombre + usuario (clicable -> perfil del autor)
+        // Header: avatar + name + username (clickable -> author's profile)
         Item {
             width: parent.width
             height: headerRow.height
@@ -94,8 +94,8 @@ Item {
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         cache: true
-                        // Se decodifica al tamaño en pantalla (un avatar
-                        // original puede medir 400×400 o más)
+                        // Decoded at on-screen size (an original avatar
+                        // can be 400×400 or larger)
                         sourceSize.width: avatarShape.width
                         sourceSize.height: avatarShape.height
                     }
@@ -109,7 +109,7 @@ Item {
                     anchors.verticalCenter: avatarShape.verticalCenter
 
                     Label {
-                        // Puede llevar emojis personalizados (<img>)
+                        // May contain custom emojis (<img>)
                         text: tootItem.displayName
                         textFormat: Text.StyledText
                         font.weight: Font.DemiBold
@@ -128,7 +128,7 @@ Item {
                 }
             }
 
-            // Tocar el avatar o el nombre abre el perfil del autor
+            // Tapping the avatar or name opens the author's profile
             MouseArea {
                 anchors {
                     left: parent.left
@@ -143,7 +143,7 @@ Item {
                 }
             }
 
-            // Botón de opciones (⋮)
+            // Options button (⋮)
             AbstractButton {
                 id: menuButton
                 anchors {
@@ -153,8 +153,8 @@ Item {
                 }
                 width: units.gu(5)
                 height: units.gu(5)
-                // ⋮ dibujado a mano: el icono "contextual-menu" de Suru
-                // son rayas, no los tres puntos que la gente reconoce
+                // ⋮ drawn by hand: Suru's "contextual-menu" icon
+                // is lines, not the three dots people recognize
                 Column {
                     anchors.centerIn: parent
                     spacing: units.dp(3)
@@ -174,7 +174,7 @@ Item {
             }
         }
 
-        // Marca de toot anclado en el perfil
+        // Pinned-toot marker on the profile
         Label {
             visible: tootItem.pinned
             text: i18n.tr("Anclado")
@@ -183,7 +183,7 @@ Item {
             color: theme.palette.normal.backgroundSecondaryText
         }
 
-        // Contenido del toot (RichText con enlaces, hashtags y menciones)
+        // Toot content (RichText with links, hashtags and mentions)
         Label {
             id: contentLabel
             width: parent.width
@@ -191,7 +191,7 @@ Item {
                   ? tootItem.translatedHtml
                   : (tootItem.richText !== "" ? tootItem.richText
                                               : tootItem.contentText)
-            // StyledText se dibuja mucho más rápido que RichText
+            // StyledText renders much faster than RichText
             textFormat: Text.StyledText
             wrapMode: Text.WordWrap
             textSize: Label.Medium
@@ -201,7 +201,7 @@ Item {
             onLinkActivated: tootItem.linkClicked(link)
         }
 
-        // Traducir / mostrar original
+        // Translate / show original
         Item {
             width: parent.width
             height: Math.max(units.gu(5), translateRow.height)
@@ -242,9 +242,9 @@ Item {
                         if (tootItem.showTranslation && tootItem.translatedHtml !== "") {
                             var desde = tootItem.translatedFrom || tootItem.language;
                             var nombre = Qt.locale(desde).nativeLanguageName || desde;
-                            // nativeLanguageName da el nombre en su propio
-                            // idioma ("français", "Deutsch"), por eso va entre
-                            // paréntesis y no dentro de la frase.
+                            // nativeLanguageName gives the name in its own
+                            // language ("français", "Deutsch"), which is why it goes in
+                            // parentheses and not inside the sentence.
                             var info = tootItem.translatedProvider !== ""
                                 ? i18n.tr("Traducido con %1 (original: %2)")
                                       .arg(tootItem.translatedProvider).arg(nombre)
@@ -263,7 +263,7 @@ Item {
             }
         }
 
-        // Imágenes y videos adjuntos
+        // Attached images and videos
         Grid {
             id: mediaGrid
             width: parent.width
@@ -278,7 +278,7 @@ Item {
 
                 delegate: UbuntuShape {
                     id: mediaShape
-                    // Tipo y URL de video de este adjunto (arrays sincronizados)
+                    // Video type and URL for this attachment (synchronized arrays)
                     property var typesArr: tootItem.mediaTypes.split("|")
                     property var videosArr: tootItem.mediaVideos.split("|")
                     property string mediaType: index < typesArr.length ? typesArr[index] : "image"
@@ -298,28 +298,28 @@ Item {
                     backgroundColor: theme.palette.normal.base
                     sourceFillMode: UbuntuShape.PreserveAspectCrop
                     source: Image {
-                        // Una sola imagen ocupa todo el ancho: usamos el
-                        // archivo completo para que se vea nítida. En la
-                        // cuadrícula basta la miniatura.
+                        // A single image takes the full width: use the
+                        // full file so it looks sharp. In the
+                        // grid the thumbnail is enough.
                         source: (tootItem.mediaCount === 1 && !mediaShape.isVideo)
                                 ? mediaShape.fullUrl : modelData
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         cache: true
-                        // Se decodifica al tamaño del recuadro, no al
-                        // original (una foto de 4000 px ocupa ~60 MB en RAM)
+                        // Decoded at the box size, not the
+                        // original size (a 4000 px photo takes ~60 MB of RAM)
                         sourceSize.width: mediaShape.width
                         sourceSize.height: mediaShape.height
                     }
 
-                    // Botón de play superpuesto (solo para videos/gifv)
+                    // Overlaid play button (only for videos/gifv)
                     Rectangle {
                         visible: mediaShape.isVideo
                         anchors.centerIn: parent
                         width: units.gu(6)
                         height: units.gu(6)
                         radius: width / 2
-                        color: "#99000000"   // negro semi-transparente
+                        color: "#99000000"   // semi-transparent black
                         Icon {
                             anchors.centerIn: parent
                             name: "media-playback-start"
@@ -329,7 +329,7 @@ Item {
                         }
                     }
 
-                    // Etiqueta GIF (esquina inferior izquierda) para gifv
+                    // GIF label (bottom-left corner) for gifv
                     Rectangle {
                         visible: mediaShape.mediaType === "gifv"
                         anchors {
@@ -365,18 +365,18 @@ Item {
             }
         }
 
-        // Fecha
+        // Date
         Label {
             text: tootItem.createdAt
             textSize: Label.Small
             color: theme.palette.normal.backgroundSecondaryText
         }
 
-        // Barra de acciones: responder | boost | favorito
+        // Action bar: reply | boost | favourite
         Row {
             spacing: units.gu(2)
 
-            // Responder
+            // Reply
             AbstractButton {
                 width: units.gu(6)
                 height: units.gu(6)
@@ -418,7 +418,7 @@ Item {
                 onClicked: tootItem.reblogToggled(tootItem.statusId, tootItem.reblogged)
             }
 
-            // Favorito
+            // Favourite
             AbstractButton {
                 width: units.gu(9)
                 height: units.gu(6)
@@ -448,7 +448,7 @@ Item {
         }
     }
 
-    // Separador inferior
+    // Bottom separator
     Rectangle {
         anchors.bottom: parent.bottom
         width: parent.width

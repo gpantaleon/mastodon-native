@@ -9,9 +9,11 @@ and calls the functions exposed here. Network calls run off the GUI thread
 so they don't block the UI; results are returned to QML through signals
 (pyotherside.send) that QML listens to in setHandler().
 
-Persistence: the access_token and instance are stored in the app's data
-directory (XDG_DATA_HOME or ~/.local/share/<appname>) so the session survives
-closing the app (which also fixes the old "session is not kept" bug).
+Persistence: every account the user logged in with (instance, access_token,
+profile data) is stored in session.json in the app's data directory
+(XDG_DATA_HOME or ~/.local/share/<appname>), together with which one is
+active, so the sessions survive closing the app. Only one account is active
+at a time; all API calls use the active account (_state).
 """
 
 import json
@@ -54,39 +56,189 @@ _SESSION_FILE = os.path.join(_config_dir(), "session.json")
 
 # --- In-memory state ---------------------------------------------------------
 
-_state = {
-    "instance": None,
-    "client_id": None,
-    "client_secret": None,
-    "access_token": None,
-    "account_id": None,
+# Fields stored for each account. "uid" is a random identifier that never
+# changes; it names the account's offline files (see offline_store).
+_ACCOUNT_FIELDS = (
+    "uid",
+    "instance",
+    "client_id",
+    "client_secret",
+    "access_token",
+    "account_id",
     # Account data (to show the profile while offline)
-    "account_data": None,
-}
+    "account_data",
+    "translation_enabled",
+)
+
+
+def _new_account():
+    acc = dict.fromkeys(_ACCOUNT_FIELDS)
+    acc["uid"] = uuid.uuid4().hex
+    return acc
+
+
+# All accounts the user has logged in with, in the order they were added.
+_accounts = []
+
+# The active account: always one of _accounts, or a blank dict when there
+# are none. Every API call reads instance/access_token from here, so
+# switching accounts only means pointing _state at another dict.
+_state = dict.fromkeys(_ACCOUNT_FIELDS)
+
+# OAuth app credentials of a login in progress. Kept apart from _state so
+# that adding an account doesn't disturb the active one until it succeeds.
+_login = {}
+
+
+def _activate(acc):
+    """Make `acc` the active account (None: no active account)."""
+    global _state
+    _state = acc if acc is not None else dict.fromkeys(_ACCOUNT_FIELDS)
+    store.set_account(_state.get("uid"))
+    # Pending media downloads belong to the previous account's timeline
+    del _media_queue[:]
+
+
+def _is_active(acc):
+    return acc is _state
+
+
+def _find_account(uid=None, account_id=None, instance=None):
+    for acc in _accounts:
+        if uid is not None and acc.get("uid") == uid:
+            return acc
+        if (account_id is not None
+                and str(acc.get("account_id")) == str(account_id)
+                and acc.get("instance") == instance):
+            return acc
+    return None
 
 
 def _save_session():
+    data = {
+        "version": 2,
+        "active": _state.get("uid") if any(map(_is_active, _accounts)) else None,
+        "accounts": [{k: acc.get(k) for k in _ACCOUNT_FIELDS}
+                     for acc in _accounts],
+    }
+    # Write to a temporary file and rename it, so a crash mid-write can't
+    # lose every account at once.
+    tmp = _SESSION_FILE + ".tmp"
     try:
-        with open(_SESSION_FILE, "w") as f:
-            json.dump(_state, f)
+        with open(tmp, "w") as f:
+            json.dump(data, f)
+        os.replace(tmp, _SESSION_FILE)
     except OSError as e:
         pyotherside.send("log", "No se pudo guardar la sesión: %s" % e)
 
 
+def _valid_uid(uid):
+    return (isinstance(uid, str) and len(uid) == 32
+            and all(c in "0123456789abcdef" for c in uid))
+
+
 def _load_session():
     """
-    Load the saved session. If the file is corrupt or has an unexpected
-    format, ignore it (better to ask for login than to fail to start).
+    Load the saved accounts and activate the last used one. If the file is
+    corrupt or has an unexpected format, ignore it (better to ask for login
+    than to fail to start).
+
+    Sessions from before multi-account support (a single flat dict) are
+    converted to a one-account list, keeping its offline cache and queue.
     """
     try:
         with open(_SESSION_FILE, "r") as f:
             data = json.load(f)
-            if not isinstance(data, dict):
-                return False
-            _state.update(data)
-            return True
     except (OSError, json.JSONDecodeError, ValueError, TypeError):
         return False
+    if not isinstance(data, dict):
+        return False
+
+    legacy = "accounts" not in data
+    if legacy:
+        raw = [data] if data.get("instance") else []
+        active_uid = None
+    else:
+        raw = data.get("accounts")
+        raw = [a for a in raw if isinstance(a, dict)] if isinstance(raw, list) else []
+        active_uid = data.get("active")
+
+    accounts = []
+    for item in raw:
+        acc = _new_account()
+        acc.update({k: item.get(k) for k in _ACCOUNT_FIELDS if k != "uid"})
+        if _valid_uid(item.get("uid")):
+            acc["uid"] = item["uid"]
+        accounts.append(acc)
+    _accounts[:] = accounts
+
+    if legacy and accounts:
+        store.adopt_legacy_files(accounts[0]["uid"])
+
+    active = _find_account(uid=active_uid) if active_uid else None
+    if active is None or not active.get("access_token"):
+        active = next((a for a in accounts if a.get("access_token")),
+                      accounts[0] if accounts else None)
+    _activate(active)
+    if legacy and accounts:
+        _save_session()
+    return bool(accounts)
+
+
+def _account_summary(acc):
+    """What QML needs to list an account in the account switcher."""
+    data = acc.get("account_data") if isinstance(acc.get("account_data"), dict) else {}
+    avatar = data.get("avatar_static") or data.get("avatar") or ""
+    return {
+        "uid": acc.get("uid"),
+        "instance": acc.get("instance") or "",
+        "acct": data.get("acct") or data.get("username") or "",
+        "display_name": data.get("display_name") or "",
+        "emojis": data.get("emojis") or [],
+        # Use the cached avatar when we have it, so it shows offline too
+        "avatar": store.media_local_url(avatar) or avatar,
+        "active": _is_active(acc),
+        "logged_in": bool(acc.get("access_token")),
+    }
+
+
+def _send_accounts():
+    pyotherside.send("accounts_changed", [_account_summary(a) for a in _accounts])
+
+
+def _account_data(acc):
+    saved = acc.get("account_data")
+    if isinstance(saved, dict) and saved:
+        return saved
+    # Session from an older version that did not store this data.
+    return {"id": acc.get("account_id") or "",
+            "username": "", "acct": "", "display_name": "",
+            "note": "", "avatar": "", "avatar_static": "",
+            "statuses_count": 0, "following_count": 0,
+            "followers_count": 0}
+
+
+def _announce_active():
+    """
+    Tell QML which account is active: its profile, whether its server
+    translates, and how many actions it has pending. QML rebuilds the main
+    page from scratch, so every view reloads with the new account.
+    """
+    _send_accounts()
+    if not _state.get("access_token"):
+        pyotherside.send("need_login", _state.get("instance") or "")
+        return
+    pyotherside.send("session_restored", _account_data(_state))
+    pyotherside.send("translation_support", bool(_state.get("translation_enabled")))
+    pyotherside.send("pending_count", store.queue_size())
+
+
+def _token_expired():
+    """The active account's token was rejected: ask to log in again."""
+    _state["access_token"] = None
+    _save_session()
+    _send_accounts()
+    pyotherside.send("need_login", _state.get("instance") or "")
 
 
 # --- Helper to run tasks and report exceptions ------------------------------
@@ -137,21 +289,11 @@ def check_saved_session():
         pyotherside.send("log", "check_saved_session: inicio")
         if not _load_session() or not _state.get("access_token"):
             pyotherside.send("log", "check_saved_session: sin sesión -> login")
-            pyotherside.send("need_login")
+            _send_accounts()
+            pyotherside.send("need_login", _state.get("instance") or "")
             return
-
-        saved = _state.get("account_data")
-        if not isinstance(saved, dict) or not saved:
-            # Session from an older version that did not store this data.
-            saved = {"id": _state.get("account_id") or "",
-                     "username": "", "acct": "", "display_name": "",
-                     "note": "", "avatar": "", "avatar_static": "",
-                     "statuses_count": 0, "following_count": 0,
-                     "followers_count": 0}
         pyotherside.send("log", "check_saved_session: sesión restaurada (sin red)")
-        pyotherside.send("session_restored", saved)
-        if _state.get("translation_enabled") is not None:
-            pyotherside.send("translation_support", _state["translation_enabled"])
+        _announce_active()
     _run_async(task)
 
 
@@ -165,13 +307,12 @@ def refresh_account():
         account = api.verify_credentials(_state["instance"], _state["access_token"])
         if "error" in account:
             if _is_token_error(account["error"]):
-                _state["access_token"] = None
-                _save_session()
-                pyotherside.send("need_login")
+                _token_expired()
             return
         _state["account_id"] = account.get("id")
         _state["account_data"] = account
         _save_session()
+        _send_accounts()
         pyotherside.send("account_refreshed", account)
     _run_async(task)
 
@@ -200,10 +341,11 @@ def start_login(instance):
                 return
             pyotherside.send("error", creds["error"])
             return
-        _state["instance"] = api._normalize_instance(instance)
-        _state["client_id"] = creds["client_id"]
-        _state["client_secret"] = creds["client_secret"]
-        url = api.build_authorize_url(_state["instance"], _state["client_id"])
+        _login.clear()
+        _login["instance"] = api._normalize_instance(instance)
+        _login["client_id"] = creds["client_id"]
+        _login["client_secret"] = creds["client_secret"]
+        url = api.build_authorize_url(_login["instance"], _login["client_id"])
         pyotherside.send("authorize_url", url)
     _run_async(task)
 
@@ -215,24 +357,42 @@ def finish_login(code):
     with the account, or 'error'.
     """
     def task():
+        if not _login.get("instance"):
+            pyotherside.send("error", "Ocurrió un error inesperado. Inténtalo de nuevo.")
+            return
+        instance = _login["instance"]
         token_resp = api.exchange_code_for_token(
-            _state["instance"],
-            _state["client_id"],
-            _state["client_secret"],
+            instance,
+            _login["client_id"],
+            _login["client_secret"],
             code,
         )
         if "error" in token_resp:
             pyotherside.send("error", token_resp["error"])
             return
-        _state["access_token"] = token_resp["access_token"]
-        _save_session()
-        account = api.verify_credentials(_state["instance"], _state["access_token"])
+        token = token_resp["access_token"]
+        account = api.verify_credentials(instance, token)
         if "error" in account:
             pyotherside.send("error", account["error"])
             return
-        _state["account_id"] = account.get("id")
-        _state["account_data"] = account
+        # Logging in again with an account we already have (e.g. after
+        # its token expired) updates it instead of adding a duplicate.
+        acc = _find_account(account_id=account.get("id"), instance=instance)
+        if acc is None:
+            acc = _new_account()
+            _accounts.append(acc)
+        acc["instance"] = instance
+        acc["client_id"] = _login["client_id"]
+        acc["client_secret"] = _login["client_secret"]
+        acc["access_token"] = token
+        acc["account_id"] = account.get("id")
+        acc["account_data"] = account
+        _login.clear()
+        _activate(acc)
         _save_session()
+        _send_accounts()
+        pyotherside.send("translation_support", bool(acc.get("translation_enabled")))
+        pyotherside.send("pending_count", store.queue_size())
         pyotherside.send("login_success", account)
     _run_async(task)
 
@@ -268,9 +428,7 @@ def load_timeline(max_id=None):
                     return
             # Token no longer valid? Then the user must log in again.
             if _is_token_error(result["error"]):
-                _state["access_token"] = None
-                _save_session()
-                pyotherside.send("need_login")
+                _token_expired()
                 return
             pyotherside.send("error", result["error"])
             return
@@ -826,6 +984,10 @@ def get_pending_count():
     pyotherside.send("pending_count", store.queue_size())
 
 
+# Whether sync_pending is running (a list so the task can modify it)
+_syncing = [False]
+
+
 def sync_pending():
     """
     Try to send all pending actions in the queue.
@@ -835,7 +997,7 @@ def sync_pending():
     """
     # Reentrancy guard: sync_pending refreshes the timeline at the end,
     # which re-emits 'offline_mode' and could trigger this function again.
-    if _state.get("_syncing"):
+    if _syncing[0]:
         return
 
     def task():
@@ -844,7 +1006,7 @@ def sync_pending():
             pyotherside.send("sync_finished", 0, 0)
             return
 
-        _state["_syncing"] = True
+        _syncing[0] = True
         try:
             remaining = []
             sent = 0
@@ -868,7 +1030,7 @@ def sync_pending():
             store.replace_queue(remaining)
             pyotherside.send("sync_finished", sent, len(remaining))
         finally:
-            _state["_syncing"] = False
+            _syncing[0] = False
 
         # If anything was sent, refresh the timeline to reflect it
         if sent > 0:
@@ -1057,17 +1219,54 @@ def translate_toot(status_id, lang):
 
 
 def logout():
-    """Clear the saved session, the in-memory state and the offline cache."""
-    _state["access_token"] = None
-    _state["client_id"] = None
-    _state["client_secret"] = None
-    _state["account_id"] = None
-    _state["account_data"] = None
-    _state["translation_enabled"] = None
-    _save_session()
-    # After logout no content from the previous account should remain
-    store.save_timeline([])
-    store.clear_queue()
-    store.clear_media()
-    del _media_queue[:]
-    pyotherside.send("logged_out")
+    """
+    Log out of the active account: forget it along with its offline cache
+    and pending actions, then switch to another account if there is one.
+    The media cache is cleared too, so nothing seen with this account stays
+    on the device.
+    """
+    def task():
+        acc = _state
+        store.delete_account_data(acc.get("uid"))
+        _accounts[:] = [a for a in _accounts if a is not acc]
+        store.clear_media()
+        pyotherside.send("media_cache_cleared", 0)
+        nxt = next((a for a in _accounts if a.get("access_token")),
+                   _accounts[0] if _accounts else None)
+        _activate(nxt)
+        _save_session()
+        if nxt is None:
+            _send_accounts()
+            pyotherside.send("logged_out")
+            return
+        _announce_active()
+    _run_async(task)
+
+
+# --- Multiple accounts -------------------------------------------------------
+
+def get_accounts():
+    """Emit 'accounts_changed' with the list of accounts."""
+    _send_accounts()
+
+
+def switch_account(uid):
+    """
+    Make account `uid` the active one. QML reloads everything for it
+    ('session_restored'), or shows the login page if its token expired
+    ('need_login').
+    """
+    def task():
+        acc = _find_account(uid=uid)
+        if acc is None:
+            return
+        if not _is_active(acc):
+            _activate(acc)
+            _save_session()
+        _announce_active()
+    _run_async(task)
+
+
+def cancel_login():
+    """Forget the credentials of a login that was abandoned."""
+    _login.clear()

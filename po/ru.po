@@ -317,3 +317,12 @@ msgstr "Связь с этим аккаунтом не найдена."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Не удалось прочитать выбранное изображение."
+
+msgid "Añadir cuenta"
+msgstr "Добавить учётную запись"
+
+msgid "Cuentas"
+msgstr "Учётные записи"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Сеанс истёк: нажмите, чтобы войти снова"

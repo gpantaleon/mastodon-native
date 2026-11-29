@@ -317,3 +317,12 @@ msgstr "הקשר עם החשבון הזה לא נמצא."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "לא ניתן לקרוא את התמונה שנבחרה."
+
+msgid "Añadir cuenta"
+msgstr "הוספת חשבון"
+
+msgid "Cuentas"
+msgstr "חשבונות"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "פג תוקף ההתחברות: יש להקיש כדי להתחבר מחדש"

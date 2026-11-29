@@ -317,3 +317,12 @@ msgstr "Ryšys su šia paskyra nerastas."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Nepavyko nuskaityti pasirinkto vaizdo."
+
+msgid "Añadir cuenta"
+msgstr "Pridėti paskyrą"
+
+msgid "Cuentas"
+msgstr "Paskyros"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Seansas baigėsi: bakstelėkite, kad prisijungtumėte iš naujo"

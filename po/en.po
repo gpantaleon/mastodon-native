@@ -317,3 +317,12 @@ msgstr "The relationship with that account wasn't found."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "The selected image couldn't be read."
+
+msgid "Añadir cuenta"
+msgstr "Add account"
+
+msgid "Cuentas"
+msgstr "Accounts"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Session expired: tap to log in again"

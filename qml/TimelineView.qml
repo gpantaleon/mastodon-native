@@ -1,9 +1,9 @@
 /*
- * Vista de timeline reutilizable, renderizada NATIVA con QML.
- * Según 'mode' carga distintas fuentes:
- *   - "home"    -> timeline de inicio (load_timeline / timeline_loaded)
- *   - "profile" -> toots del usuario (load_profile_statuses / profile_statuses_loaded)
- * Soporta pull-to-refresh, scroll infinito, y las acciones de cada toot.
+ * Reusable timeline view, rendered NATIVELY with QML.
+ * Depending on 'mode' it loads different sources:
+ *   - "home"    -> home timeline (load_timeline / timeline_loaded)
+ *   - "profile" -> user's toots (load_profile_statuses / profile_statuses_loaded)
+ * Supports pull-to-refresh, infinite scroll, and per-toot actions.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -13,18 +13,18 @@ import "TootFormat.js" as Fmt
 Item {
     id: timelineView
 
-    // "home", "profile", "account" o "hashtag"
+    // "home", "profile", "account" or "hashtag"
     property string mode: "home"
-    property string accountId: ""      // para mode="account"
-    property string hashtagName: ""    // para mode="hashtag"
+    property string accountId: ""      // for mode="account"
+    property string hashtagName: ""    // for mode="hashtag"
     property string oldestId: ""
     property bool loading: false
     property bool showComposeButton: mode === "home"
 
     Component.onCompleted: refresh()
 
-    // Timeout de seguridad: si una carga no responde en 15s, liberamos el
-    // indicador de "actualizar" para que no se quede colgado invadiendo el feed.
+    // Safety timeout: if a load doesn't respond within 15s, release the
+    // "refresh" indicator so it doesn't get stuck covering the feed.
     Timer {
         id: loadTimeout
         interval: 15000
@@ -38,7 +38,7 @@ Item {
     function refresh() {
         if (loading) return;
         loading = true;
-        // Siempre desde el hilo gráfico (evita el aviso de Qt sobre timers)
+        // Always from the GUI thread (avoids Qt's timer warning)
         Qt.callLater(function () { loadTimeout.restart(); });
         emptyLabel.visible = false;
         oldestId = "";
@@ -67,18 +67,18 @@ Item {
         }
     }
 
-    // Sube el feed hasta arriba con animación suave.
-    // Si ya está arriba, no hace nada (evita saltos molestos).
+    // Scrolls the feed to the top with a smooth animation.
+    // Does nothing if already at the top (avoids annoying jumps).
     function scrollToTop() {
         if (listView.contentY > listView.originY + units.gu(1)) {
             listView.positionViewAtBeginning();
         }
     }
 
-    // Convierte un toot de la API en un elemento del modelo.
-    // Todo el trabajo caro (formatear el HTML, separar los adjuntos) se hace
-    // aquí, una sola vez, y no cada vez que el delegado aparece en pantalla.
-    // Tamaño de los emojis personalizados: un poco más que la letra
+    // Converts an API toot into a model item.
+    // All the expensive work (formatting HTML, splitting attachments) is done
+    // here, once, rather than every time the delegate appears on screen.
+    // Custom emoji size: slightly larger than the text
     readonly property int emojiPx: Math.round(units.gu(2.4))
 
     function toModelItem(t) {
@@ -98,14 +98,14 @@ Item {
             "contentText": "",
             "contentHtml": status.content || "",
             "richText": Fmt.processContent(status.content, status.emojis, emojiPx),
-            // Para aplicar los emojis también a la traducción
+            // So emojis can also be applied to the translation
             "emojisJson": JSON.stringify(status.emojis || []),
             "createdAt": formatDate(status.created_at),
             "reblogsCount": status.reblogs_count || 0,
             "favouritesCount": status.favourites_count || 0,
             "favourited": status.favourited || false,
             "reblogged": status.reblogged || false,
-            // Para el menú de opciones
+            // For the options menu
             "url": status.url || status.uri || "",
             "isOwn": isOwnStatus(status),
             "bookmarked": status.bookmarked || false,
@@ -118,7 +118,7 @@ Item {
             "mediaCount": media.count,
             "mediaTypes": media.types,
             "mediaVideos": media.videos,
-            // Traducción (se rellena bajo demanda)
+            // Translation (filled in on demand)
             "language": (status.language || ""),
             "visibility": (status.visibility || "public"),
             "translatedHtml": "",
@@ -134,8 +134,8 @@ Item {
                   && ("" + status.account.id) === ("" + root.currentAccount.id));
     }
 
-    // Quién puede citar el toot (Mastodon 4.5+). "" si el servidor no lo
-    // informa o el toot no es público: entonces no se ofrece la opción.
+    // Who can quote the toot (Mastodon 4.5+). "" if the server doesn't
+    // report it or the toot isn't public; then the option isn't offered.
     function quotePolicyOf(status) {
         var qa = status.quote_approval;
         if (!qa || (status.visibility !== "public" && status.visibility !== "unlisted"))
@@ -146,8 +146,8 @@ Item {
         return "nobody";
     }
 
-    // Copia de los datos de un toot para el menú (los objetos de ListModel
-    // cambian si el modelo se modifica mientras el menú está abierto).
+    // Copy of a toot's data for the menu (ListModel objects
+    // change if the model is modified while the menu is open).
     function menuData(i) {
         var m = tootModel.get(i);
         return {
@@ -158,16 +158,16 @@ Item {
         };
     }
 
-    // Rellena el modelo con una lista de toots recibida de Python.
+    // Fills the model with a list of toots received from Python.
     function fillModel(toots, isPagination) {
         loading = false;
-        // Los timers se tocan siempre desde el hilo gráfico
+        // Timers are always touched from the GUI thread
         Qt.callLater(function () { loadTimeout.stop(); });
         if (!isPagination) {
             tootModel.clear();
         }
         if (toots.length === 0) {
-            // Sin más toots antiguos: dejamos de pedir páginas
+            // No more older toots: stop requesting pages
             if (isPagination) timelineView.oldestId = "";
             if (tootModel.count === 0) emptyLabel.visible = true;
             return;
@@ -176,8 +176,8 @@ Item {
         for (var i = 0; i < toots.length; i++) {
             items.push(toModelItem(toots[i]));
         }
-        // Un solo append con todo el lote: la lista se recalcula una vez,
-        // no una vez por toot.
+        // A single append with the whole batch: the list is recomputed once,
+        // not once per toot.
         tootModel.append(items);
         timelineView.oldestId = "" + toots[toots.length - 1].id;
 
@@ -197,17 +197,17 @@ Item {
         anchors.fill: parent
         clip: true
         model: tootModel
-        // Se preparan de antemano los toots de pantalla y media por debajo
-        // (y por encima), así sus imágenes ya están cargando antes de verse.
+        // Toots one and a half screens below (and above) are prepared in
+        // advance, so their images are already loading before they're visible.
         cacheBuffer: Math.max(units.gu(60), Math.round(height * 1.5))
-        // Espacio al final para que el botón flotante no tape el último toot
+        // Space at the end so the floating button doesn't cover the last toot
         bottomMargin: timelineView.showComposeButton ? units.gu(11) : 0
 
-        // Gesto propio de "tirar para refrescar".
-        // No usamos PullToRefresh de Lomiri porque deja un hueco muerto en la
-        // parte superior cuando el modelo se vacía y se rellena durante el
-        // gesto. Aquí solo detectamos el arrastre y el indicador va flotando
-        // por encima, así que el contenido nunca se desplaza.
+        // Custom "pull to refresh" gesture.
+        // We don't use Lomiri's PullToRefresh because it leaves a dead gap at the
+        // top when the model is cleared and refilled during the
+        // gesture. Here we only detect the drag, and the indicator floats
+        // on top, so the content never shifts.
         property real pullThreshold: units.gu(8)
 
         onDragEnded: {
@@ -216,9 +216,9 @@ Item {
             }
         }
 
-        // Carga anticipada: pedimos la siguiente página cuando faltan unas
-        // dos pantallas para el final, y no al tocar fondo. Así el scroll
-        // casi nunca se detiene a esperar.
+        // Prefetching: request the next page when about two screens
+        // remain, not when hitting the bottom. That way scrolling
+        // almost never stalls to wait.
         onContentYChanged: {
             if (!timelineView.loading && timelineView.oldestId !== ""
                     && contentHeight > height
@@ -247,7 +247,7 @@ Item {
             reblogsCount: model.reblogsCount
             favouritesCount: model.favouritesCount
             favourited: model.favourited
-            // "Anclado" solo tiene sentido dentro de un perfil
+            // "Pinned" only makes sense within a profile
             pinned: model.pinned && (timelineView.mode === "profile"
                                      || timelineView.mode === "account")
             reblogged: model.reblogged
@@ -265,7 +265,7 @@ Item {
             translating: model.translating
 
             onTranslateRequested: {
-                // Si ya la tenemos, solo alternamos original/traducción
+                // If we already have it, just toggle original/translation
                 if (model.translatedHtml !== "") {
                     tootModel.setProperty(index, "showTranslation",
                                           !model.showTranslation);
@@ -292,9 +292,9 @@ Item {
         }
     }
 
-    // --- Menú de opciones de un toot (⋮) -----------------------------------
-    // Opciones del menú ⋮ de un toot, en el mismo orden que la app oficial.
-    // Las de autor (anclar, editar, eliminar…) solo salen en tus toots.
+    // --- Toot options menu (⋮) --------------------------------------------
+    // Options of a toot's ⋮ menu, in the same order as the official app.
+    // Author options (pin, edit, delete…) only appear on your own toots.
     function menuEntries(i) {
         var t = menuData(i);
         var e = [];
@@ -416,8 +416,8 @@ Item {
         }
     }
 
-    // Indicador de refresco: flota SOBRE la lista, no ocupa espacio en el
-    // layout, así que nunca puede dejar un hueco en blanco.
+    // Refresh indicator: floats ABOVE the list and takes no space in the
+    // layout, so it can never leave a blank gap.
     Rectangle {
         id: refreshBadge
         anchors {
@@ -432,9 +432,9 @@ Item {
         border.width: units.dp(1)
         border.color: theme.palette.normal.base
         z: 10
-        // Visible mientras carga o mientras el usuario tira hacia abajo,
-        // pero NO en la carga inicial: ahí ya se muestra el spinner central
-        // y saldrían dos indicadores a la vez.
+        // Visible while loading or while the user pulls down,
+        // but NOT on the initial load: the central spinner is already shown
+        // there and two indicators would appear at once.
         opacity: (tootModel.count > 0
                   && (timelineView.loading
                       || listView.contentY < listView.originY - units.gu(2)))
@@ -474,7 +474,7 @@ Item {
         textSize: Label.Large
     }
 
-    // Botón flotante para redactar (solo en modo home)
+    // Floating compose button (home mode only)
     Button {
         id: composeFab
         visible: timelineView.showComposeButton
@@ -498,7 +498,7 @@ Item {
         onClicked: pageStack.push(Qt.resolvedUrl("ComposePage.qml"))
     }
 
-    // --- Recibe datos desde Python (según el modo) ------------------------
+    // --- Receive data from Python (depending on mode) ---------------------
     Connections {
         target: root
 
@@ -566,7 +566,7 @@ Item {
                 for (var c = 0; c < campos.length; c++) {
                     tootModel.setProperty(i, campos[c], nuevo[campos[c]]);
                 }
-                // La traducción anterior ya no corresponde al texto nuevo
+                // The previous translation no longer matches the new text
                 tootModel.setProperty(i, "translatedHtml", "");
                 tootModel.setProperty(i, "showTranslation", false);
             }
@@ -601,8 +601,8 @@ Item {
             Qt.callLater(function () { loadTimeout.stop(); });
         }
 
-        // Cuando se resuelve una mención (búsqueda de la URL del perfil),
-        // abrimos la cuenta encontrada.
+        // When a mention is resolved (lookup of the profile URL),
+        // open the account that was found.
         onSearchResultsReady: {
             if (timelineView.pendingMentionUrl === "") return;
             timelineView.pendingMentionUrl = "";
@@ -614,36 +614,36 @@ Item {
         }
     }
 
-    // Enruta un enlace tocado en un toot según su esquema.
+    // Routes a link tapped in a toot according to its scheme.
     function handleLink(url) {
         if (url.indexOf("hashtag://") === 0) {
             var tag = url.substring("hashtag://".length);
             pageStack.push(Qt.resolvedUrl("HashtagPage.qml"), { "hashtag": tag });
         } else if (url.indexOf("mention://") === 0) {
             var profileUrl = decodeURIComponent(url.substring("mention://".length));
-            // Resolvemos la URL del perfil a una cuenta vía búsqueda
+            // Resolve the profile URL to an account via search
             root.callPython("do_search", [profileUrl, "accounts"]);
-            // El resultado se maneja abajo en onSearchResultsReady (modo mención)
+            // The result is handled below in onSearchResultsReady (mention mode)
             pendingMentionUrl = profileUrl;
         } else {
-            // Enlace normal: abrir en el navegador del sistema
+            // Regular link: open in the system browser
             Qt.openUrlExternally(url);
         }
     }
 
     property string pendingMentionUrl: ""
 
-    // --- Utilidades -------------------------------------------------------
-    // Extrae los adjuntos. Guardamos en paralelo:
-    //   - urls:  URL a MOSTRAR (preview para video, imagen directa para foto)
-    //   - types: "image" | "video" | "gifv" por cada adjunto
-    //   - videos: URL del video real (vacío "" si el adjunto es imagen)
-    // Los tres arrays van sincronizados por índice, unidos con "|".
+    // --- Utilities --------------------------------------------------------
+    // Extracts the attachments. We store in parallel:
+    //   - urls:  URL to DISPLAY (preview for video, direct image for photo)
+    //   - types: "image" | "video" | "gifv" for each attachment
+    //   - videos: URL of the actual video (empty "" if the attachment is an image)
+    // The three arrays are aligned by index, joined with "|".
     //
-    // Nota sobre toots federados: cuando el toot viene de otra instancia, el
-    // campo 'url' puede venir vacío porque nuestro servidor aún no ha copiado
-    // el archivo. En ese caso hay que recurrir a 'remote_url' /
-    // 'preview_remote_url', o la imagen no se vería nunca.
+    // Note on federated toots: when the toot comes from another instance, the
+    // 'url' field may be empty because our server hasn't copied
+    // the file yet. In that case we must fall back to 'remote_url' /
+    // 'preview_remote_url', or the image would never show.
     function pickUrl() {
         for (var i = 0; i < arguments.length; i++) {
             var v = arguments[i];
@@ -664,15 +664,15 @@ Item {
             var a = attachments[i];
             if (a.type === "image" || a.type === "gifv" || a.type === "video") {
                 if (a.type === "image") {
-                    // En la lista basta la vista previa (decenas de KB en vez
-                    // de varios MB); el visor abre la imagen completa.
+                    // In the list the preview is enough (tens of KB instead
+                    // of several MB); the viewer opens the full image.
                     urls.push(pickUrl(a.preview_url, a.preview_remote_url,
                                       a.url, a.remote_url));
                     full.push(pickUrl(a.url, a.remote_url,
                                       a.preview_url, a.preview_remote_url));
                     videos.push("");
                 } else {
-                    // video o gifv: mostramos preview, guardamos el video real
+                    // video or gifv: show the preview, store the actual video
                     urls.push(pickUrl(a.preview_url, a.preview_remote_url,
                                       a.url, a.remote_url));
                     videos.push(pickUrl(a.url, a.remote_url));
@@ -696,7 +696,7 @@ Item {
         var now = new Date();
         var diffMs = now - d;
         var diffMin = Math.floor(diffMs / 60000);
-        // Tiempos relativos estilo app de Android
+        // Relative times, Android app style
         if (diffMin < 1) return i18n.tr("ahora");
         if (diffMin < 60) return i18n.tr("hace %1 min").arg(diffMin);
         var diffH = Math.floor(diffMin / 60);

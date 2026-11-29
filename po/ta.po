@@ -317,3 +317,12 @@ msgstr "அந்தக் கணக்குடனான தொடர்பு 
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "தேர்ந்தெடுத்த படத்தைப் படிக்க முடியவில்லை."
+
+msgid "Añadir cuenta"
+msgstr "கணக்கைச் சேர்"
+
+msgid "Cuentas"
+msgstr "கணக்குகள்"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "அமர்வு காலாவதியானது: மீண்டும் உள்நுழைய தட்டவும்"

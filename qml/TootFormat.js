@@ -1,24 +1,24 @@
 .pragma library
 /*
- * Formateo del contenido de los toots.
+ * Formatting of toot content.
  *
- * Se ejecuta UNA vez por toot, al meterlo en el modelo, y no cada vez que
- * su delegado se crea al hacer scroll. El resultado es "StyledText" de Qt:
- * un subconjunto de HTML (a, br, b, i, u, strong, em) que se dibuja mucho
- * más rápido que RichText, porque no crea un documento de texto completo
- * por cada toot.
+ * Runs ONCE per toot, when it's added to the model, not every time its
+ * delegate is created while scrolling. The result is Qt "StyledText":
+ * a subset of HTML (a, br, b, i, u, strong, em) that renders much
+ * faster than RichText, because it doesn't create a full text document
+ * for every toot.
  *
- * Cada tipo de enlace recibe un esquema propio que la vista interpreta:
- *   - hashtag://NOMBRE   -> abrir el timeline del hashtag
- *   - mention://URL      -> abrir el perfil (resolviendo la URL)
- *   - http(s)://...      -> abrir en el navegador
+ * Each link type gets its own scheme, which the view interprets:
+ *   - hashtag://NAME     -> open the hashtag timeline
+ *   - mention://URL      -> open the profile (resolving the URL)
+ *   - http(s)://...      -> open in the browser
  */
 
 function decodeEntities(text) {
     return text
         .replace(/&#(x?)([0-9a-f]+);/gi, function (m, hex, n) {
             var code = parseInt(n, hex ? 16 : 10);
-            // <, > y & se dejan escapados para no crear etiquetas falsas
+            // <, > and & stay escaped so no fake tags are created
             if (isNaN(code) || code === 38 || code === 60 || code === 62) return m;
             return String.fromCodePoint ? String.fromCodePoint(code)
                                         : String.fromCharCode(code);
@@ -26,11 +26,11 @@ function decodeEntities(text) {
         .replace(/&apos;/g, "'");
 }
 
-// --- Emojis personalizados ---------------------------------------------------
-// Cada servidor tiene sus propios emojis (":fedora:", ":blobcat:"…). La API
-// los entrega aparte, en una lista [{shortcode, url, static_url}], y en el
-// texto solo aparece ":shortcode:". Los cambiamos por <img>, que StyledText
-// sabe dibujar (también si la imagen viene de internet).
+// --- Custom emojis -----------------------------------------------------------
+// Each server has its own emojis (":fedora:", ":blobcat:"…). The API
+// delivers them separately, as a list [{shortcode, url, static_url}], and
+// the text only contains ":shortcode:". We replace them with <img>, which
+// StyledText can render (even if the image comes from the internet).
 
 function emojiMap(emojis) {
     var map = {};
@@ -38,14 +38,14 @@ function emojiMap(emojis) {
     for (var i = 0; i < emojis.length; i++) {
         var e = emojis[i];
         if (e && e.shortcode) {
-            // static_url: sin animación (los GIF animados no se mueven en Text)
+            // static_url: not animated (animated GIFs don't move in Text)
             map[e.shortcode] = e.static_url || e.url || "";
         }
     }
     return map;
 }
 
-// Reemplaza :shortcode: por <img> solo en el texto, nunca dentro de etiquetas
+// Replace :shortcode: with <img> only in text, never inside tags
 function emojify(styled, emojis, size) {
     if (!styled || !emojis || emojis.length === 0) return styled || "";
     var map = emojiMap(emojis);
@@ -66,13 +66,13 @@ function escapeText(s) {
                     .replace(/>/g, "&gt;").replace(/\n/g, "<br>");
 }
 
-// Nombre para mostrar (u otro texto plano) listo para StyledText, con emojis
+// Display name (or other plain text) ready for StyledText, with emojis
 function richName(name, emojis, size) {
     return emojify(escapeText(name), emojis, size);
 }
 
-// Para sitios que no admiten imágenes (títulos): quita los :shortcode:
-// conocidos y deja el resto del nombre
+// For places that don't support images (titles): strip known
+// :shortcode:s and keep the rest of the name
 function plainName(name, emojis) {
     var map = emojiMap(emojis);
     var out = (name || "").replace(/:([A-Za-z0-9_]+):/g, function (m, code) {
@@ -92,34 +92,34 @@ function processContent(html, emojis, size) {
             return '<a href="hashtag://' + tag + '">#' + tag + '</a>';
         });
 
-    // 2. Menciones: <a href="URL" class="...mention...">@<span>USER</span></a>
+    // 2. Mentions: <a href="URL" class="...mention...">@<span>USER</span></a>
     out = out.replace(
         /<a href="([^"]+)"[^>]*class="[^"]*mention[^"]*"[^>]*>@?<span>([^<]+)<\/span><\/a>/gi,
         function (match, url, user) {
             return '<a href="mention://' + encodeURIComponent(url) + '">@' + user + '</a>';
         });
 
-    // 3. Enlaces normales: Mastodon parte la URL en spans "invisible" y
-    //    "ellipsis"; dejamos solo la parte legible.
+    // 3. Regular links: Mastodon splits the URL into "invisible" and
+    //    "ellipsis" spans; keep only the readable part.
     out = out.replace(/<span class="invisible">[^<]*<\/span>/gi, "");
     out = out.replace(/<span class="ellipsis">([^<]*)<\/span>/gi, "$1…");
 
-    // 4. Estructura de bloques -> saltos de línea
+    // 4. Block structure -> line breaks
     out = out.replace(/<\/p>/gi, "<br><br>");
     out = out.replace(/<\/blockquote>|<\/pre>|<\/ul>|<\/ol>/gi, "<br>");
     out = out.replace(/<li[^>]*>/gi, "• ");
     out = out.replace(/<\/li>/gi, "<br>");
 
-    // 5. Los enlaces normales: quitamos atributos extra (class, rel, target)
+    // 5. Regular links: strip extra attributes (class, rel, target)
     out = out.replace(/<a\s+[^>]*href="([^"]*)"[^>]*>/gi, '<a href="$1">');
 
-    // 6. Fuera cualquier etiqueta que StyledText no entienda
+    // 6. Drop any tag StyledText doesn't understand
     out = out.replace(/<(?!\/?(a|br|b|i|u|strong|em)[\s>\/])[^>]*>/gi, "");
 
-    // 7. Sin saltos sobrantes al final
+    // 7. No trailing line breaks
     out = out.replace(/(\s*<br\s*\/?>\s*)+$/i, "");
 
-    // 8. Emojis personalizados del servidor
+    // 8. Server custom emojis
     return emojify(decodeEntities(out), emojis, size);
 }
 

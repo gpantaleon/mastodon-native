@@ -1,7 +1,7 @@
 /*
- * Selector de imágenes con Content Hub (variante Ubuntu.Content).
- * Ubuntu Touch 24.04 usa Lomiri.Content; versiones anteriores Ubuntu.Content.
- * ImagePickerPage carga esta variante y, si el import falla, la otra.
+ * Image picker using Content Hub (Ubuntu.Content variant).
+ * Ubuntu Touch 24.04 uses Lomiri.Content; older versions use Ubuntu.Content.
+ * ImagePickerPage loads this variant and, if the import fails, the other one.
  */
 import QtQuick 2.7
 import Ubuntu.Content 1.3
@@ -21,7 +21,7 @@ Item {
         handler: ContentHandler.Source
 
         onPeerSelected: {
-            // Permitimos elegir varias fotos de una vez (máximo 4 por toot)
+            // Allow picking several photos at once (max 4 per toot)
             peer.selectionType = ContentTransfer.Multiple;
             pickerRoot.activeTransfer = peer.request();
         }

@@ -317,3 +317,12 @@ msgstr "Այդ հաշվի հետ կապը չի գտնվել։"
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Չհաջողվեց կարդալ ընտրված պատկերը։"
+
+msgid "Añadir cuenta"
+msgstr "Ավելացնել հաշիվ"
+
+msgid "Cuentas"
+msgstr "Հաշիվներ"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "Աշխատաշրջանն ավարտվել է. հպեք՝ կրկին մուտք գործելու համար"

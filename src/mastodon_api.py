@@ -121,6 +121,9 @@ def build_authorize_url(instance, client_id):
         "scope": SCOPES,
         "redirect_uri": REDIRECT_URI,
         "response_type": "code",
+        # Always show the login form, even if the WebView still has a
+        # browser session: needed to add a second account on the same server.
+        "force_login": "true",
     })
     return "https://%s/oauth/authorize?%s" % (instance, params)
 

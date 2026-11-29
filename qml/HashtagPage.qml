@@ -1,7 +1,7 @@
 /*
- * Página que muestra los toots de un hashtag.
- * Abierta al tocar un hashtag en la búsqueda o dentro de un toot.
- * Incluye botón para seguir / dejar de seguir el hashtag.
+ * Page showing the toots for a hashtag.
+ * Opened by tapping a hashtag in search or inside a toot.
+ * Includes a button to follow / unfollow the hashtag.
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -11,7 +11,7 @@ Page {
 
     property string hashtag: ""
 
-    // Estado de seguimiento del hashtag
+    // Hashtag follow state
     property bool following: false
     property bool tagLoaded: false
     property bool followBusy: false
@@ -25,7 +25,7 @@ Page {
         root.callPython("load_tag_info", [hashtagPage.hashtag]);
     }
 
-    // Barra con el botón de seguir el hashtag
+    // Bar with the follow-hashtag button
     Rectangle {
         id: followBar
         anchors {
@@ -91,7 +91,7 @@ Page {
         target: root
 
         onTagInfoReady: {
-            // Solo nos interesa el tag de ESTA página
+            // Only the tag of THIS page matters
             if (tag.name && tag.name.toLowerCase()
                 !== hashtagPage.hashtag.toLowerCase()) return;
             hashtagPage.following = tag.following || false;

@@ -1,7 +1,7 @@
 /*
- * Un botón de la barra de navegación inferior.
- * Muestra icono + etiqueta, resalta si está seleccionado, y opcionalmente
- * un badge numérico (para notificaciones).
+ * A button in the bottom navigation bar.
+ * Shows icon + label, highlights when selected, and optionally
+ * a numeric badge (for notifications).
  */
 import QtQuick 2.7
 import Ubuntu.Components 1.3
@@ -13,7 +13,7 @@ AbstractButton {
     property string label: ""
     property bool selected: false
     property int badge: 0
-    // Punto de aviso (p. ej. sin conexión). Discreto, no ocupa espacio.
+    // Alert dot (e.g. offline). Subtle, takes up no space.
     property bool dot: false
     property color dotColor: "#B34A00"
 
@@ -36,7 +36,7 @@ AbstractButton {
                        : theme.palette.normal.backgroundSecondaryText
             }
 
-            // Punto de aviso (sin conexión), esquina superior derecha
+            // Alert dot (offline), top-right corner
             Rectangle {
                 visible: navTab.dot && navTab.badge === 0
                 anchors {
@@ -53,7 +53,7 @@ AbstractButton {
                 border.color: theme.palette.normal.background
             }
 
-            // Badge numérico (esquina superior derecha del icono)
+            // Numeric badge (top-right corner of the icon)
             Rectangle {
                 visible: navTab.badge > 0
                 anchors {

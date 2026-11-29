@@ -1,18 +1,22 @@
-# Artefactos de build de Clickable
+# Clickable build artifacts
 build/
 *.click
 .clickable/
 
-# Cache de Python
+# Python cache
 __pycache__/
 *.pyc
 *.pyo
 
-# Sesión del usuario (solo se genera en dispositivo, por si acaso)
+# User session (only generated on the device, just in case)
 session.json
 
-# Editores
+# Editors
 *.swp
 *~
 .vscode/
 .idea/
+
+# Local virtualenvs
+.venv/
+venv/

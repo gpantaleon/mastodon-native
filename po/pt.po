@@ -317,3 +317,12 @@ msgstr "Não foi encontrada a relação com essa conta."
 
 msgid "No se pudo leer la imagen seleccionada."
 msgstr "Não foi possível ler a imagem selecionada."
+
+msgid "Añadir cuenta"
+msgstr "Adicionar conta"
+
+msgid "Cuentas"
+msgstr "Contas"
+
+msgid "La sesión caducó: toca para iniciar sesión de nuevo"
+msgstr "A sessão expirou: toque para iniciar sessão novamente"
