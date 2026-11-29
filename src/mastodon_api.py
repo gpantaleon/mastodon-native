@@ -1,16 +1,16 @@
 """
-Cliente de la API de Mastodon usando SOLO la biblioteca estándar de Python.
-Sin dependencias externas -> build de Clickable limpio y sin extensiones C.
+Mastodon API client using ONLY the Python standard library.
+No external dependencies -> clean Clickable build with no C extensions.
 
-Cubre lo necesario para la v0.1:
-  - Registro de la aplicación (/api/v1/apps)
-  - Flujo OAuth (authorize URL + intercambio de código por token)
-  - Verificación de credenciales
-  - Timeline de inicio (home) y timeline público
+Covers what v0.1 needs:
+  - App registration (/api/v1/apps)
+  - OAuth flow (authorize URL + exchanging the code for a token)
+  - Credential verification
+  - Home timeline and public timeline
 
-Todas las llamadas de red son síncronas y están pensadas para ejecutarse
-en un hilo aparte desde main.py (PyOtherSide corre las funciones fuera del
-hilo de la GUI, así que no bloquean la interfaz).
+All network calls are synchronous and meant to run in a separate thread
+from main.py (PyOtherSide runs the functions off the GUI thread, so they
+don't block the UI).
 """
 
 import json
@@ -23,34 +23,34 @@ import urllib.request
 import urllib.parse
 import urllib.error
 
-# Timeout global de sockets: garantiza que NINGUNA conexión pueda quedarse
-# esperando indefinidamente. Sin esto, al perder la red una petición podía
-# dejar el proceso colgado e impedir que la app volviera a abrirse.
+# Global socket timeout: guarantees that NO connection can be left waiting
+# forever. Without it, losing the network could leave a request hanging the
+# process and prevent the app from opening again.
 socket.setdefaulttimeout(8)
 
-# Constantes de la aplicación cliente
+# Client application constants
 CLIENT_NAME = "Ubuntu Touch Mastodon"
 CLIENT_WEBSITE = "https://open-store.io/app/io.github.gpantaleon.mastodon"
-# redirect_uri "out-of-band": Mastodon muestra el código en pantalla para
-# copiar/pegar. Como usamos un WebView, lo interceptamos automáticamente.
+# "Out-of-band" redirect_uri: Mastodon shows the code on screen to
+# copy/paste. Since we use a WebView, we intercept it automatically.
 REDIRECT_URI = "urn:ietf:wg:oauth:2.0:oob"
 SCOPES = "read write follow push"
 
-# Contexto SSL estándar (verifica certificados; las instancias de Mastodon
-# usan HTTPS con certificados válidos).
+# Standard SSL context (verifies certificates; Mastodon instances use
+# HTTPS with valid certificates).
 _SSL_CTX = ssl.create_default_context()
 
 
 def _request(method, url, data=None, headers=None, timeout=8,
              raw_body=None, content_type=None):
     """
-    Realiza una petición HTTP y devuelve (status_code, cuerpo_parseado_json).
-    Nunca lanza excepción hacia arriba: devuelve (0, {"error": ...}) si algo falla,
-    para que el lado QML siempre reciba una respuesta manejable.
+    Performs an HTTP request and returns (status_code, parsed_json_body).
+    Never raises: returns (0, {"error": ...}) if anything fails, so the QML
+    side always receives a manageable response.
 
-    data puede ser un dict o una lista de pares (clave, valor); la lista permite
-    repetir claves, como 'media_ids[]'. raw_body + content_type envían un cuerpo
-    ya construido (por ejemplo multipart para subir imágenes).
+    data can be a dict or a list of (key, value) pairs; the list allows
+    repeating keys, such as 'media_ids[]'. raw_body + content_type send an
+    already built body (e.g. multipart for image uploads).
     """
     if headers is None:
         headers = {}
@@ -60,7 +60,7 @@ def _request(method, url, data=None, headers=None, timeout=8,
         body = raw_body
         headers["Content-Type"] = content_type
     elif data is not None:
-        # Enviamos como application/x-www-form-urlencoded
+        # Send as application/x-www-form-urlencoded
         body = urllib.parse.urlencode(data).encode("utf-8")
         headers.setdefault("Content-Type", "application/x-www-form-urlencoded")
 
@@ -84,14 +84,14 @@ def _request(method, url, data=None, headers=None, timeout=8,
         return e.code, parsed
     except urllib.error.URLError as e:
         return 0, {"error": "Error de red: %s" % str(e.reason)}
-    except Exception as e:  # noqa: BLE001 - queremos capturar todo hacia QML
+    except Exception as e:  # noqa: BLE001 - we want to catch everything for QML
         return 0, {"error": "Error inesperado: %s" % str(e)}
 
 
 def register_app(instance):
     """
-    Registra la aplicación en la instancia y devuelve las credenciales del cliente.
-    Devuelve dict con client_id y client_secret, o {"error": ...}.
+    Registers the app on the instance and returns the client credentials.
+    Returns a dict with client_id and client_secret, or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/apps" % instance
@@ -112,8 +112,8 @@ def register_app(instance):
 
 def build_authorize_url(instance, client_id):
     """
-    Construye la URL de autorización OAuth que se abre en el WebView.
-    El usuario inicia sesión ahí y autoriza la app.
+    Builds the OAuth authorization URL that is opened in the WebView.
+    The user logs in there and authorizes the app.
     """
     instance = _normalize_instance(instance)
     params = urllib.parse.urlencode({
@@ -127,8 +127,8 @@ def build_authorize_url(instance, client_id):
 
 def exchange_code_for_token(instance, client_id, client_secret, code):
     """
-    Intercambia el código de autorización por un access_token.
-    Devuelve dict con access_token, o {"error": ...}.
+    Exchanges the authorization code for an access_token.
+    Returns a dict with access_token, or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/oauth/token" % instance
@@ -148,8 +148,8 @@ def exchange_code_for_token(instance, client_id, client_secret, code):
 
 def verify_credentials(instance, access_token):
     """
-    Verifica el token y devuelve la cuenta del usuario.
-    Devuelve dict de la cuenta, o {"error": ...}.
+    Verifies the token and returns the user's account.
+    Returns the account dict, or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/accounts/verify_credentials" % instance
@@ -162,8 +162,8 @@ def verify_credentials(instance, access_token):
 
 def get_home_timeline(instance, access_token, limit=20, max_id=None):
     """
-    Obtiene el timeline de inicio del usuario autenticado.
-    Devuelve una lista de estados (toots), o dict {"error": ...}.
+    Fetches the authenticated user's home timeline.
+    Returns a list of statuses (toots), or a dict {"error": ...}.
     """
     instance = _normalize_instance(instance)
     params = {"limit": limit}
@@ -187,20 +187,20 @@ def post_status(instance, access_token, text, visibility="public",
                 in_reply_to_id=None, media_ids=None, spoiler_text="",
                 quote_policy=""):
     """
-    Publica un nuevo toot (o una respuesta si in_reply_to_id se pasa).
+    Publishes a new toot (or a reply if in_reply_to_id is given).
     visibility: public | unlisted | private | direct
-    media_ids: lista de ids devueltos por upload_media (máximo 4).
-    spoiler_text: advertencia de contenido (CW); vacío = sin advertencia.
-    quote_policy: public | followers | nobody (Mastodon 4.5+). Solo se envía
-    en toots públicos o no listados; los servidores anteriores lo ignoran.
-    Devuelve el estado creado, o {"error": ...}.
+    media_ids: list of ids returned by upload_media (at most 4).
+    spoiler_text: content warning (CW); empty = no warning.
+    quote_policy: public | followers | nobody (Mastodon 4.5+). Only sent for
+    public or unlisted toots; older servers ignore it.
+    Returns the created status, or {"error": ...}.
     """
     if visibility not in VISIBILITIES:
         visibility = "public"
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses" % instance
     headers = {"Authorization": "Bearer %s" % access_token}
-    # Lista de pares para poder repetir 'media_ids[]'
+    # List of pairs so 'media_ids[]' can be repeated
     data = [
         ("status", text or ""),
         ("visibility", visibility),
@@ -220,30 +220,30 @@ def post_status(instance, access_token, text, visibility="public",
 
 
 def favourite_status(instance, access_token, status_id):
-    """Marca un toot como favorito. Devuelve el estado actualizado o {"error": ...}."""
+    """Favourites a toot. Returns the updated status or {"error": ...}."""
     return _status_action(instance, access_token, status_id, "favourite")
 
 
 def unfavourite_status(instance, access_token, status_id):
-    """Quita el favorito de un toot."""
+    """Removes the favourite from a toot."""
     return _status_action(instance, access_token, status_id, "unfavourite")
 
 
 def reblog_status(instance, access_token, status_id):
-    """Impulsa (boost) un toot. Devuelve el estado actualizado o {"error": ...}."""
+    """Boosts a toot. Returns the updated status or {"error": ...}."""
     return _status_action(instance, access_token, status_id, "reblog")
 
 
 def unreblog_status(instance, access_token, status_id):
-    """Deshace el boost de un toot."""
+    """Undoes the boost of a toot."""
     return _status_action(instance, access_token, status_id, "unreblog")
 
 
 def _status_action(instance, access_token, status_id, action):
     """
-    Helper genérico para acciones sobre un toot:
+    Generic helper for actions on a toot:
     favourite / unfavourite / reblog / unreblog.
-    Todas son POST a /api/v1/statuses/:id/:action y devuelven el estado.
+    All are POSTs to /api/v1/statuses/:id/:action and return the status.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s/%s" % (instance, status_id, action)
@@ -254,15 +254,15 @@ def _status_action(instance, access_token, status_id, action):
     return {"error": body.get("error", "Acción '%s' falló (HTTP %s)" % (action, status))}
 
 
-# --- Menú de opciones de un toot ------------------------------------------
-# bookmark / unbookmark / pin / unpin / mute / unmute usan _status_action
-# (POST /api/v1/statuses/:id/:accion), igual que favorito e impulso.
+# --- Toot options menu ----------------------------------------------------
+# bookmark / unbookmark / pin / unpin / mute / unmute use _status_action
+# (POST /api/v1/statuses/:id/:action), just like favourite and boost.
 
 STATUS_MENU_ACTIONS = ("bookmark", "unbookmark", "pin", "unpin", "mute", "unmute")
 
 
 def status_menu_action(instance, access_token, status_id, action):
-    """Ejecuta una acción del menú del toot. Devuelve el estado o {"error"}."""
+    """Runs a toot menu action. Returns the status or {"error"}."""
     if action not in STATUS_MENU_ACTIONS:
         return {"error": "Acción desconocida: %s" % action}
     return _status_action(instance, access_token, status_id, action)
@@ -270,8 +270,8 @@ def status_menu_action(instance, access_token, status_id, action):
 
 def delete_status(instance, access_token, status_id):
     """
-    Elimina un toot propio (DELETE /api/v1/statuses/:id).
-    Devuelve el toot borrado o {"error": ...}.
+    Deletes one of your own toots (DELETE /api/v1/statuses/:id).
+    Returns the deleted toot or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s" % (instance, status_id)
@@ -286,8 +286,8 @@ def delete_status(instance, access_token, status_id):
 
 def get_status_source(instance, access_token, status_id):
     """
-    Texto original de un toot, para editarlo
-    (GET /api/v1/statuses/:id/source). Devuelve {"id","text",...}.
+    Original text of a toot, for editing it
+    (GET /api/v1/statuses/:id/source). Returns {"id","text",...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s/source" % (instance, status_id)
@@ -301,14 +301,14 @@ def get_status_source(instance, access_token, status_id):
 def edit_status(instance, access_token, status_id, text, media_ids=None,
                 spoiler_text=""):
     """
-    Edita un toot propio (PUT /api/v1/statuses/:id).
-    Se reenvían los ids de los adjuntos actuales: la documentación no
-    garantiza qué pasa con ellos si se omiten.
+    Edits one of your own toots (PUT /api/v1/statuses/:id).
+    The current attachment ids are sent again: the documentation doesn't
+    guarantee what happens to them if they are omitted.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s" % (instance, status_id)
     headers = {"Authorization": "Bearer %s" % access_token}
-    # spoiler_text se envía siempre: vacío quita una advertencia anterior
+    # spoiler_text is always sent: empty removes a previous warning
     data = [("status", text or ""), ("spoiler_text", (spoiler_text or "").strip())]
     for mid in media_ids or []:
         data.append(("media_ids[]", str(mid)))
@@ -323,7 +323,7 @@ QUOTE_POLICIES = ("public", "followers", "nobody")
 
 def set_quote_policy(instance, access_token, status_id, policy):
     """
-    Cambia quién puede citar un toot propio
+    Changes who can quote one of your own toots
     (PUT /api/v1/statuses/:id/interaction_policy, Mastodon 4.5+).
     policy: public | followers | nobody
     """
@@ -343,8 +343,8 @@ def set_quote_policy(instance, access_token, status_id, policy):
 
 def get_notifications(instance, access_token, limit=20, max_id=None):
     """
-    Obtiene las notificaciones del usuario (favoritos, boosts, follows,
-    menciones). Devuelve lista de notificaciones o {"error": ...}.
+    Fetches the user's notifications (favourites, boosts, follows,
+    mentions). Returns a list of notifications or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     params = {"limit": limit}
@@ -363,8 +363,8 @@ def get_notifications(instance, access_token, limit=20, max_id=None):
 
 def get_account_statuses(instance, access_token, account_id, limit=20, max_id=None):
     """
-    Obtiene los toots publicados por una cuenta (para la pestaña Perfil).
-    Devuelve lista de estados o {"error": ...}.
+    Fetches the toots posted by an account (for the Profile tab).
+    Returns a list of statuses or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     params = {"limit": limit}
@@ -384,14 +384,14 @@ def get_account_statuses(instance, access_token, account_id, limit=20, max_id=No
 def search(instance, access_token, query, search_type=None, limit=20,
            resolve=True):
     """
-    Busca en Mastodon usando /api/v2/search.
-    Devuelve dict con 'accounts', 'hashtags' y 'statuses' (listas),
-    o {"error": ...}.
-    search_type: None (todo), "accounts", "hashtags" o "statuses".
+    Searches Mastodon using /api/v2/search.
+    Returns a dict with 'accounts', 'hashtags' and 'statuses' (lists),
+    or {"error": ...}.
+    search_type: None (everything), "accounts", "hashtags" or "statuses".
     """
     instance = _normalize_instance(instance)
-    # resolve=true busca también en otros servidores (lento); las
-    # sugerencias al escribir usan resolve=false para responder rápido.
+    # resolve=true also searches other servers (slow); suggestions while
+    # typing use resolve=false to respond quickly.
     params = {"q": query, "limit": limit,
               "resolve": "true" if resolve else "false"}
     if search_type:
@@ -409,8 +409,8 @@ def search(instance, access_token, query, search_type=None, limit=20,
 
 def get_account(instance, access_token, account_id):
     """
-    Obtiene los datos de una cuenta por su id (para ver perfiles ajenos).
-    Devuelve el dict de la cuenta o {"error": ...}.
+    Fetches an account's data by its id (for viewing other people's profiles).
+    Returns the account dict or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/accounts/%s" % (instance, account_id)
@@ -423,8 +423,8 @@ def get_account(instance, access_token, account_id):
 
 def get_hashtag_timeline(instance, access_token, hashtag, limit=20, max_id=None):
     """
-    Obtiene los toots de un hashtag (/api/v1/timelines/tag/:hashtag).
-    Devuelve lista de estados o {"error": ...}.
+    Fetches the toots for a hashtag (/api/v1/timelines/tag/:hashtag).
+    Returns a list of statuses or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     params = {"limit": limit}
@@ -443,7 +443,7 @@ def get_hashtag_timeline(instance, access_token, hashtag, limit=20, max_id=None)
 
 def follow_account(instance, access_token, account_id):
     """
-    Sigue a una cuenta. Devuelve la relación actualizada o {"error": ...}.
+    Follows an account. Returns the updated relationship or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/accounts/%s/follow" % (instance, account_id)
@@ -456,7 +456,7 @@ def follow_account(instance, access_token, account_id):
 
 def unfollow_account(instance, access_token, account_id):
     """
-    Deja de seguir a una cuenta. Devuelve la relación actualizada o {"error": ...}.
+    Unfollows an account. Returns the updated relationship or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/accounts/%s/unfollow" % (instance, account_id)
@@ -469,8 +469,8 @@ def unfollow_account(instance, access_token, account_id):
 
 def get_relationship(instance, access_token, account_id):
     """
-    Consulta la relación con una cuenta (si la sigues, si te sigue, etc.).
-    Devuelve el primer objeto de relación o {"error": ...}.
+    Queries the relationship with an account (whether you follow it, it follows you, etc.).
+    Returns the first relationship object or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/accounts/relationships?%s" % (
@@ -488,8 +488,8 @@ def get_relationship(instance, access_token, account_id):
 
 def get_tag(instance, access_token, hashtag):
     """
-    Consulta la info de un hashtag, incluyendo si lo sigues (campo 'following').
-    Devuelve el dict del tag o {"error": ...}.
+    Queries a hashtag's info, including whether you follow it ('following' field).
+    Returns the tag dict or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/tags/%s" % (instance, urllib.parse.quote(hashtag))
@@ -502,7 +502,7 @@ def get_tag(instance, access_token, hashtag):
 
 def follow_tag(instance, access_token, hashtag):
     """
-    Sigue un hashtag. Devuelve el tag actualizado o {"error": ...}.
+    Follows a hashtag. Returns the updated tag or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/tags/%s/follow" % (
@@ -516,7 +516,7 @@ def follow_tag(instance, access_token, hashtag):
 
 def unfollow_tag(instance, access_token, hashtag):
     """
-    Deja de seguir un hashtag. Devuelve el tag actualizado o {"error": ...}.
+    Unfollows a hashtag. Returns the updated tag or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/tags/%s/unfollow" % (
@@ -530,9 +530,9 @@ def unfollow_tag(instance, access_token, hashtag):
 
 def get_translation_support(instance, access_token):
     """
-    Indica si el servidor tiene la traducción activada
+    Tells whether the server has translation enabled
     (/api/v2/instance -> configuration.translation.enabled, Mastodon 4.0+).
-    Devuelve True/False, o None si no se pudo consultar (p. ej. sin red).
+    Returns True/False, or None if it couldn't be queried (e.g. no network).
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v2/instance" % instance
@@ -546,20 +546,20 @@ def get_translation_support(instance, access_token):
 
 def translate_status(instance, access_token, status_id, lang):
     """
-    Pide al servidor que traduzca un toot al idioma 'lang' (código ISO 639-1).
-    Devuelve la entidad Translation (content, spoiler_text,
-    detected_source_language, provider) o {"error": ...}.
+    Asks the server to translate a toot into language 'lang' (ISO 639-1 code).
+    Returns the Translation entity (content, spoiler_text,
+    detected_source_language, provider) or {"error": ...}.
     """
     instance = _normalize_instance(instance)
     url = "https://%s/api/v1/statuses/%s/translate" % (instance, status_id)
     headers = {"Authorization": "Bearer %s" % access_token}
-    # Traducir puede tardar más que una petición normal
+    # Translating can take longer than a normal request
     status, body = _request("POST", url, data={"lang": lang},
                             headers=headers, timeout=20)
     if status == 200 and isinstance(body, dict) and "content" in body:
         return body
-    # Para los códigos conocidos damos un mensaje claro en lugar del texto
-    # técnico (en inglés) que devuelve el servidor.
+    # For known codes we give a clear message instead of the technical
+    # text (in English) returned by the server.
     if status == 403:
         return {"error": "Este toot no se puede traducir (solo públicos)."}
     if status in (422, 503):
@@ -569,8 +569,8 @@ def translate_status(instance, access_token, status_id, lang):
     return {"error": "No se pudo traducir (HTTP %s)" % status}
 
 
-# No usamos el módulo mimetypes: lee /etc/mime.types y AppArmor lo bloquea
-# dentro del confinamiento de la app (PermissionError en el dispositivo).
+# We don't use the mimetypes module: it reads /etc/mime.types, which AppArmor
+# blocks inside the app's confinement (PermissionError on the device).
 _MIME_BY_EXT = {
     ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
     ".gif": "image/gif", ".webp": "image/webp",
@@ -578,7 +578,7 @@ _MIME_BY_EXT = {
 
 
 def _image_mime(data, filename):
-    """Detecta el tipo de imagen por sus primeros bytes y, si no, por extensión."""
+    """Detects the image type from its first bytes, falling back to the extension."""
     if data[:3] == b"\xff\xd8\xff":
         return "image/jpeg"
     if data[:8] == b"\x89PNG\r\n\x1a\n":
@@ -591,18 +591,18 @@ def _image_mime(data, filename):
     return _MIME_BY_EXT.get(ext, "application/octet-stream")
 
 
-MAX_UPLOAD_BYTES = 16 * 1024 * 1024   # límite habitual de Mastodon para imágenes
+MAX_UPLOAD_BYTES = 16 * 1024 * 1024   # usual Mastodon limit for images
 
 
 def upload_media(instance, access_token, path, description=""):
     """
-    Sube una imagen a /api/v2/media y devuelve {"id": ...} cuando está lista
-    para adjuntarse, o {"error": ...}.
+    Uploads an image to /api/v2/media and returns {"id": ...} once it is ready
+    to be attached, or {"error": ...}.
 
-    El multipart se construye a mano para no depender de librerías externas.
-    Si el servidor responde 202 (procesando en segundo plano), consultamos
-    /api/v1/media/:id hasta que deje de devolver 206; publicar antes de eso
-    da error 422 ("no se pueden adjuntar archivos sin procesar").
+    The multipart body is built by hand to avoid external libraries.
+    If the server responds 202 (processing in the background), we poll
+    /api/v1/media/:id until it stops returning 206; posting before that
+    gives a 422 error ("cannot attach files that have not finished processing").
     """
     instance = _normalize_instance(instance)
     try:
@@ -634,7 +634,7 @@ def upload_media(instance, access_token, path, description=""):
 
     url = "https://%s/api/v2/media" % instance
     headers = {"Authorization": "Bearer %s" % access_token}
-    # Timeout largo: subir una foto por datos móviles puede tardar.
+    # Long timeout: uploading a photo over mobile data can take a while.
     status, body = _request("POST", url, headers=headers, timeout=90,
                             raw_body=b"".join(parts),
                             content_type="multipart/form-data; boundary=%s" % boundary)
@@ -647,7 +647,7 @@ def upload_media(instance, access_token, path, description=""):
     if status == 200 and body.get("url"):
         return {"id": media_id}
 
-    # Procesamiento asíncrono: esperamos a que el servidor termine
+    # Asynchronous processing: wait for the server to finish
     poll_url = "https://%s/api/v1/media/%s" % (instance, media_id)
     for _ in range(30):
         time.sleep(1)
@@ -663,19 +663,19 @@ def upload_media(instance, access_token, path, description=""):
 
 def download_media(url, max_bytes):
     """
-    Descarga un archivo (imagen o video) y devuelve sus bytes.
-    Devuelve None si falla, si no hay red, o si excede max_bytes.
+    Downloads a file (image or video) and returns its bytes.
+    Returns None on failure, with no network, or if it exceeds max_bytes.
 
-    Comprobamos primero la cabecera Content-Length para no empezar a bajar
-    un archivo enorme, y aun así cortamos la lectura al llegar al límite.
+    We check the Content-Length header first to avoid starting to download
+    a huge file, and still cut off reading once the limit is reached.
     """
     if not url:
         return None
     try:
         req = urllib.request.Request(url, headers={"User-Agent": CLIENT_NAME})
-        # Timeout corto: una imagen que tarda más de 5 s no merece bloquear
-        # el hilo de Python (y con la red caída, esperar impide que la app
-        # se cierre limpiamente).
+        # Short timeout: an image taking more than 5 s isn't worth blocking
+        # the Python thread (and with the network down, waiting keeps the
+        # app from closing cleanly).
         with urllib.request.urlopen(req, timeout=5, context=_SSL_CTX) as resp:
             length = resp.headers.get("Content-Length")
             if length:
@@ -684,17 +684,17 @@ def download_media(url, max_bytes):
                         return None
                 except ValueError:
                     pass
-            # Leemos un byte de más para detectar si se pasa del límite
+            # Read one extra byte to detect whether it exceeds the limit
             data = resp.read(max_bytes + 1)
             if len(data) > max_bytes:
                 return None
             return data
-    except Exception:  # noqa: BLE001 - cualquier fallo = no cacheamos
+    except Exception:  # noqa: BLE001 - any failure = don't cache
         return None
 
 
 def _normalize_instance(instance):
-    """Limpia la instancia: quita https://, barras finales y espacios."""
+    """Cleans up the instance: strips https://, trailing slashes and whitespace."""
     instance = instance.strip()
     instance = instance.replace("https://", "").replace("http://", "")
     instance = instance.rstrip("/")

@@ -1,14 +1,14 @@
 """
-Almacenamiento local para el modo offline.
+Local storage for offline mode.
 
-Guarda dos cosas en el directorio de datos de la app:
-  - timeline_cache.json : los últimos toots del timeline de inicio, para poder
-                          leerlos sin conexión.
-  - pending_queue.json  : cola de acciones (publicar, favoritar, boostear,
-                          seguir) que se hicieron sin red y están pendientes
-                          de enviarse cuando vuelva la conexión.
+Stores two things in the app's data directory:
+  - timeline_cache.json : the latest toots from the home timeline, so they
+                          can be read without a connection.
+  - pending_queue.json  : queue of actions (post, favourite, boost, follow)
+                          performed without network that are waiting to be
+                          sent once the connection is back.
 
-Solo usa la biblioteca estándar (json, os), igual que el resto del proyecto.
+Uses only the standard library (json, os), like the rest of the project.
 """
 
 import hashlib
@@ -16,14 +16,14 @@ import json
 import os
 
 MAX_CACHED_TOOTS = 40
-# Límites del caché de multimedia (en bytes)
-MAX_MEDIA_CACHE = 60 * 1024 * 1024      # 60 MB en total
-MAX_VIDEO_SIZE = 25 * 1024 * 1024       # no cacheamos videos mayores de 25 MB
+# Media cache limits (in bytes)
+MAX_MEDIA_CACHE = 60 * 1024 * 1024      # 60 MB in total
+MAX_VIDEO_SIZE = 25 * 1024 * 1024       # don't cache videos larger than 25 MB
 
 
 def _data_dir():
     """
-    Directorio de datos de la app en Ubuntu Touch (el mismo que usa la sesión).
+    App data directory on Ubuntu Touch (the same one the session uses).
     """
     base = os.environ.get(
         "XDG_DATA_HOME",
@@ -42,12 +42,12 @@ _CACHE_FILE = os.path.join(_data_dir(), "timeline_cache.json")
 _QUEUE_FILE = os.path.join(_data_dir(), "pending_queue.json")
 
 
-# --- Caché del timeline -------------------------------------------------
+# --- Timeline cache -----------------------------------------------------
 
 def save_timeline(toots):
     """
-    Guarda los toots del timeline de inicio (recorta a MAX_CACHED_TOOTS).
-    Devuelve True si se guardó bien.
+    Saves the home timeline toots (truncated to MAX_CACHED_TOOTS).
+    Returns True if saved successfully.
     """
     try:
         subset = toots[:MAX_CACHED_TOOTS]
@@ -60,7 +60,7 @@ def save_timeline(toots):
 
 def load_timeline():
     """
-    Devuelve los toots guardados, o [] si no hay caché o está corrupta.
+    Returns the saved toots, or [] if there is no cache or it is corrupt.
     """
     try:
         with open(_CACHE_FILE, "r") as f:
@@ -73,11 +73,11 @@ def load_timeline():
 
 
 def has_cache():
-    """True si hay un caché de timeline guardado."""
+    """True if a timeline cache has been saved."""
     return os.path.exists(_CACHE_FILE)
 
 
-# --- Cola de acciones pendientes ----------------------------------------
+# --- Pending actions queue ----------------------------------------------
 
 def _read_queue():
     try:
@@ -101,10 +101,10 @@ def _write_queue(queue):
 
 def enqueue(action, params):
     """
-    Añade una acción a la cola de pendientes.
+    Adds an action to the pending queue.
     action: "post" | "favourite" | "unfavourite" | "reblog" | "unreblog" |
             "follow" | "unfollow"
-    params: dict con los datos necesarios para reintentarla.
+    params: dict with the data needed to retry it.
     """
     queue = _read_queue()
     queue.append({"action": action, "params": params})
@@ -113,26 +113,26 @@ def enqueue(action, params):
 
 
 def get_queue():
-    """Devuelve la lista de acciones pendientes."""
+    """Returns the list of pending actions."""
     return _read_queue()
 
 
 def queue_size():
-    """Número de acciones pendientes."""
+    """Number of pending actions."""
     return len(_read_queue())
 
 
 def clear_queue():
-    """Vacía la cola (tras sincronizar con éxito)."""
+    """Empties the queue (after a successful sync)."""
     _write_queue([])
 
 
 def replace_queue(queue):
-    """Reemplaza la cola completa (para dejar solo las que fallaron)."""
+    """Replaces the whole queue (to keep only the ones that failed)."""
     _write_queue(queue)
 
 
-# --- Caché de imágenes y videos -----------------------------------------
+# --- Image and video cache ----------------------------------------------
 
 _MEDIA_DIR = os.path.join(_data_dir(), "media")
 
@@ -146,13 +146,13 @@ def _media_dir():
 
 
 def _media_path(url):
-    """Ruta local donde se guarda el archivo de una URL (nombre = hash)."""
+    """Local path where a URL's file is stored (name = hash)."""
     name = hashlib.sha1(url.encode("utf-8")).hexdigest()
     return os.path.join(_media_dir(), name)
 
 
 def has_media(url):
-    """True si esa URL ya está descargada en el caché."""
+    """True if that URL is already downloaded into the cache."""
     if not url:
         return False
     return os.path.exists(_media_path(url))
@@ -160,8 +160,8 @@ def has_media(url):
 
 def media_local_url(url):
     """
-    Devuelve la URL local (file://...) si el archivo está cacheado,
-    o "" si no lo está. QML puede usarla directamente como fuente de Image.
+    Returns the local URL (file://...) if the file is cached,
+    or "" if it isn't. QML can use it directly as an Image source.
     """
     if not url:
         return ""
@@ -173,8 +173,8 @@ def media_local_url(url):
 
 def save_media(url, data):
     """
-    Guarda los bytes descargados de una URL en el caché.
-    Devuelve True si se guardó.
+    Saves the downloaded bytes of a URL into the cache.
+    Returns True if saved.
     """
     if not url or not data:
         return False
@@ -189,8 +189,8 @@ def save_media(url, data):
 
 def _prune_media():
     """
-    Si el caché supera MAX_MEDIA_CACHE, borra los archivos más antiguos
-    hasta bajar del límite.
+    If the cache exceeds MAX_MEDIA_CACHE, deletes the oldest files
+    until it is below the limit.
     """
     try:
         files = []
@@ -203,7 +203,7 @@ def _prune_media():
                 total += st.st_size
         if total <= MAX_MEDIA_CACHE:
             return
-        # Más antiguos primero
+        # Oldest first
         files.sort()
         for _mtime, size, path in files:
             if total <= MAX_MEDIA_CACHE:
@@ -218,7 +218,7 @@ def _prune_media():
 
 
 def media_cache_size():
-    """Tamaño total del caché de medios en bytes."""
+    """Total size of the media cache in bytes."""
     total = 0
     try:
         for name in os.listdir(_media_dir()):
@@ -231,7 +231,7 @@ def media_cache_size():
 
 
 def clear_media():
-    """Borra todo el caché de imágenes y videos."""
+    """Deletes the entire image and video cache."""
     try:
         for name in os.listdir(_media_dir()):
             p = os.path.join(_media_dir(), name)

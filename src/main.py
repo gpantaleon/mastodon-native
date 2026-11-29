@@ -1,18 +1,17 @@
 """
-Puente entre Python y QML vía PyOtherSide.
+Bridge between Python and QML via PyOtherSide.
 
-QML importa este módulo con:
+QML imports this module with:
     import io.thp.pyotherside 1.5
     Python { ... importModule('main') ... }
 
-y llama a las funciones expuestas aquí. Las llamadas de red se ejecutan en
-hilos para no bloquear la interfaz; los resultados se devuelven a QML mediante
-señales (pyotherside.send) que QML escucha en setHandler().
+and calls the functions exposed here. Network calls run off the GUI thread
+so they don't block the UI; results are returned to QML through signals
+(pyotherside.send) that QML listens to in setHandler().
 
-Persistencia: el access_token y la instancia se guardan en el directorio de
-configuración de la app (XDG_DATA_HOME o ~/.local/share/<appname>) para que la
-sesión sobreviva al cierre de la app (resuelve de paso el viejo bug de "no se
-mantiene la sesión").
+Persistence: the access_token and instance are stored in the app's data
+directory (XDG_DATA_HOME or ~/.local/share/<appname>) so the session survives
+closing the app (which also fixes the old "session is not kept" bug).
 """
 
 import json
@@ -28,19 +27,19 @@ import mastodon_api as api
 import offline_store as store
 
 
-# --- Ubicación del archivo de sesión -----------------------------------------
+# --- Session file location --------------------------------------------------
 
 def _config_dir():
     """
-    Directorio de datos de la app en Ubuntu Touch.
-    Bajo confinamiento, XDG_DATA_HOME apunta a
-    ~/.local/share/<appname>/ automáticamente.
+    App data directory on Ubuntu Touch.
+    Under confinement, XDG_DATA_HOME points to
+    ~/.local/share/<appname>/ automatically.
     """
     base = os.environ.get(
         "XDG_DATA_HOME",
         os.path.join(os.path.expanduser("~"), ".local", "share"),
     )
-    # APP_ID lo expone Ubuntu Touch; si no está, caemos al nombre del paquete.
+    # APP_ID is set by Ubuntu Touch; if missing, fall back to the package name.
     app_pkg = os.environ.get("APP_ID", "io.github.gpantaleon.mastodon").split("_")[0]
     path = os.path.join(base, app_pkg)
     try:
@@ -53,7 +52,7 @@ def _config_dir():
 _SESSION_FILE = os.path.join(_config_dir(), "session.json")
 
 
-# --- Estado en memoria -------------------------------------------------------
+# --- In-memory state ---------------------------------------------------------
 
 _state = {
     "instance": None,
@@ -61,7 +60,7 @@ _state = {
     "client_secret": None,
     "access_token": None,
     "account_id": None,
-    # Datos de la cuenta (para mostrar el perfil sin conexión)
+    # Account data (to show the profile while offline)
     "account_data": None,
 }
 
@@ -76,8 +75,8 @@ def _save_session():
 
 def _load_session():
     """
-    Carga la sesión guardada. Si el archivo está corrupto o tiene un formato
-    inesperado, lo ignoramos (mejor pedir login que no arrancar).
+    Load the saved session. If the file is corrupt or has an unexpected
+    format, ignore it (better to ask for login than to fail to start).
     """
     try:
         with open(_SESSION_FILE, "r") as f:
@@ -90,49 +89,49 @@ def _load_session():
         return False
 
 
-# --- Helper para correr en hilo y reportar excepciones -----------------------
+# --- Helper to run tasks and report exceptions ------------------------------
 
-# Toots por página. 40 es el máximo que acepta la API de Mastodon para los
-# timelines; con menos, el scroll pide páginas nuevas el doble de seguido.
+# Toots per page. 40 is the maximum the Mastodon API accepts for timelines;
+# with fewer, scrolling requests new pages twice as often.
 PAGE_SIZE = 40
 
 
 def _run_async(fn):
     """
-    Ejecuta fn() capturando cualquier excepción.
+    Run fn(), catching any exception.
 
-    IMPORTANTE: NO creamos hilos aquí. PyOtherSide ya ejecuta las llamadas
-    desde QML en su propio hilo de Python, separado del hilo gráfico, así que
-    las peticiones de red no bloquean la interfaz.
+    IMPORTANT: we do NOT create threads here. PyOtherSide already runs calls
+    from QML on its own Python thread, separate from the GUI thread, so
+    network requests don't block the UI.
 
-    Crear hilos adicionales provocaba que 'pyotherside.send' se emitiera desde
-    hilos que PyOtherSide no gestiona; al reaccionar QML tocando un Timer, Qt
-    intentaba arrancarlo desde el hilo equivocado y la app moría con SEGV
+    Creating extra threads caused 'pyotherside.send' to be emitted from
+    threads PyOtherSide doesn't manage; when QML reacted by touching a Timer,
+    Qt tried to start it from the wrong thread and the app died with SEGV
     ("Timers cannot be started from another thread").
     """
     try:
         fn()
     except Exception:  # noqa: BLE001
-        # La traza completa va al log (clickable logs); al usuario solo le
-        # mostramos un mensaje entendible.
+        # The full traceback goes to the log (clickable logs); the user only
+        # sees a readable message.
         traceback.print_exc()
         pyotherside.send("log", "Error interno:\n%s" % traceback.format_exc())
         pyotherside.send("error", "Ocurrió un error inesperado. Inténtalo de nuevo.")
 
 
-# --- Funciones expuestas a QML -----------------------------------------------
+# --- Functions exposed to QML -----------------------------------------------
 
 def check_saved_session():
     """
-    Al arrancar la app, QML llama esto.
+    Called by QML on app startup.
 
-    NO hacemos ninguna petición de red aquí. Si hay una sesión guardada, la
-    restauramos al instante desde disco. Esto evita que el arranque se quede
-    bloqueado esperando a la red (sin conexión, esa llamada podía dejar el
-    proceso colgado e impedir que la app volviera a abrirse).
+    We make NO network requests here. If there is a saved session, we
+    restore it instantly from disk. This keeps startup from blocking on the
+    network (while offline, that call could hang the process and prevent
+    the app from opening again).
 
-    La validez del token se comprueba sola al cargar el timeline: si el
-    servidor responde 401, ahí cerramos la sesión y pedimos login.
+    Token validity is checked implicitly when loading the timeline: if the
+    server responds 401, we end the session and ask for login there.
     """
     def task():
         pyotherside.send("log", "check_saved_session: inicio")
@@ -143,7 +142,7 @@ def check_saved_session():
 
         saved = _state.get("account_data")
         if not isinstance(saved, dict) or not saved:
-            # Sesión de una versión anterior que no guardaba estos datos.
+            # Session from an older version that did not store this data.
             saved = {"id": _state.get("account_id") or "",
                      "username": "", "acct": "", "display_name": "",
                      "note": "", "avatar": "", "avatar_static": "",
@@ -158,9 +157,9 @@ def check_saved_session():
 
 def refresh_account():
     """
-    Actualiza los datos de la cuenta desde el servidor. Se llama cuando ya
-    sabemos que hay conexión (tras cargar el timeline con éxito), nunca en el
-    arranque. Emite 'account_refreshed' o, si el token ya no vale, 'need_login'.
+    Refresh the account data from the server. Called once we know we are
+    online (after successfully loading the timeline), never at startup.
+    Emits 'account_refreshed' or, if the token is no longer valid, 'need_login'.
     """
     def task():
         account = api.verify_credentials(_state["instance"], _state["access_token"])
@@ -178,7 +177,7 @@ def refresh_account():
 
 
 def _is_token_error(message):
-    """True si el error indica que el token ya no es válido."""
+    """True if the error indicates the token is no longer valid."""
     msg = str(message).lower()
     return ("401" in msg
             or "token" in msg
@@ -188,8 +187,8 @@ def _is_token_error(message):
 
 def start_login(instance):
     """
-    Paso 1 del login: registra la app en la instancia y devuelve la URL de
-    autorización para abrir en el WebView. Emite 'authorize_url' o 'error'.
+    Login step 1: register the app on the instance and return the
+    authorization URL to open in the WebView. Emits 'authorize_url' or 'error'.
     """
     def task():
         creds = api.register_app(instance)
@@ -211,9 +210,9 @@ def start_login(instance):
 
 def finish_login(code):
     """
-    Paso 2 del login: recibe el código de autorización (interceptado del
-    WebView) y lo intercambia por un access_token. Emite 'login_success'
-    con la cuenta, o 'error'.
+    Login step 2: take the authorization code (intercepted from the
+    WebView) and exchange it for an access_token. Emits 'login_success'
+    with the account, or 'error'.
     """
     def task():
         token_resp = api.exchange_code_for_token(
@@ -240,11 +239,12 @@ def finish_login(code):
 
 def load_timeline(max_id=None):
     """
-    Carga el timeline de inicio. Emite 'timeline_loaded' con la lista de toots,
-    o 'error'. Si max_id se pasa, carga toots más antiguos (paginación).
+    Load the home timeline. Emits 'timeline_loaded' with the list of toots,
+    or 'error'. If max_id is given, load older toots (pagination).
 
-    Modo offline: si la petición falla por red y NO es paginación, se usa el
-    caché guardado y se avisa a la interfaz con 'offline_mode'.
+    Offline mode: if the request fails due to the network and it is NOT
+    pagination, the saved cache is used and the UI is notified via
+    'offline_mode'.
     """
     def task():
         result = api.get_home_timeline(
@@ -254,19 +254,19 @@ def load_timeline(max_id=None):
             max_id=max_id,
         )
         if isinstance(result, dict) and "error" in result:
-            # ¿Es un fallo de red? Entonces intentamos el caché.
+            # Network failure? Then try the cache.
             if not max_id and _is_network_error(result["error"]):
                 cached = store.load_timeline()
                 pyotherside.send("log",
                                  "load_timeline: sin red, caché con %d toots"
                                  % len(cached))
                 if cached:
-                    # Sustituimos las URLs por las locales ya descargadas
+                    # Replace URLs with the already downloaded local ones
                     cached = _localize_media(cached)
                     pyotherside.send("offline_mode", True)
                     pyotherside.send("timeline_loaded", cached, False)
                     return
-            # ¿El token dejó de valer? Entonces toca volver a iniciar sesión.
+            # Token no longer valid? Then the user must log in again.
             if _is_token_error(result["error"]):
                 _state["access_token"] = None
                 _save_session()
@@ -274,30 +274,30 @@ def load_timeline(max_id=None):
                 return
             pyotherside.send("error", result["error"])
             return
-        # Carga con éxito: estamos en línea
+        # Loaded successfully: we are online
         pyotherside.send("offline_mode", False)
-        # Guardamos solo la primera página (el timeline más reciente)
+        # Only store the first page (the most recent timeline)
         if not max_id:
             store.save_timeline(result)
-            # Encolamos las imágenes y videos para descargarlos en segundo
-            # plano, así estarán disponibles la próxima vez que no haya red.
+            # Queue images and videos for background download so they are
+            # available the next time there is no network.
             del _media_queue[:]
             _media_queue.extend(_collect_media_urls(result))
             pyotherside.send("media_cache_progress", len(_media_queue))
-            # Ya sabemos que hay red: aprovechamos para refrescar la cuenta
+            # We know we are online: take the chance to refresh the account
             if not _state.get("account_data"):
                 refresh_account()
             if _state.get("translation_enabled") is None:
                 check_translation_support()
-        # Lo que ya está en el caché se muestra desde el disco: carga al
-        # instante y no gasta datos volviendo a bajar lo mismo.
+        # Whatever is already cached is shown from disk: it loads instantly
+        # and doesn't waste data downloading the same thing again.
         result = _localize_media(result)
         pyotherside.send("timeline_loaded", result, bool(max_id))
     _run_async(task)
 
 
 def _is_network_error(message):
-    """Heurística para distinguir un fallo de red de un error de la API."""
+    """Heuristic to tell a network failure apart from an API error."""
     msg = str(message).lower()
     return ("error de red" in msg
             or "network" in msg
@@ -308,16 +308,16 @@ def _is_network_error(message):
             or "unreachable" in msg)
 
 
-# --- Imágenes adjuntas al publicar --------------------------------------
+# --- Images attached when posting ---------------------------------------
 
 _IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".gif", ".webp")
 
 
 def _compose_dir():
     """
-    Carpeta donde copiamos las imágenes elegidas para un toot.
-    Content Hub las deja en una carpeta temporal (HubIncoming) que el sistema
-    puede limpiar; las copiamos a nuestra caché para que sigan ahí al subir.
+    Folder where images chosen for a toot are copied.
+    Content Hub puts them in a temporary folder (HubIncoming) that the system
+    may clean up; we copy them to our cache so they're still there on upload.
     """
     base = os.environ.get(
         "XDG_CACHE_HOME",
@@ -333,7 +333,7 @@ def _compose_dir():
 
 
 def _url_to_path(url):
-    """Convierte 'file:///ruta/con%20espacios.jpg' en una ruta del sistema."""
+    """Convert 'file:///path/with%20spaces.jpg' into a filesystem path."""
     url = str(url)
     if url.startswith("file://"):
         url = url[len("file://"):]
@@ -342,8 +342,8 @@ def _url_to_path(url):
 
 def stage_images(urls):
     """
-    Copia las imágenes elegidas en el selector a la caché de la app.
-    Emite 'images_staged' con la lista de rutas listas para subir.
+    Copy the images chosen in the picker to the app cache.
+    Emits 'images_staged' with the list of paths ready to upload.
     """
     staged = []
     rechazadas = 0
@@ -367,7 +367,7 @@ def stage_images(urls):
 
 
 def discard_images(paths):
-    """Borra de la caché imágenes que el usuario quitó o ya se publicaron."""
+    """Delete cached images the user removed or that were already posted."""
     for p in paths or []:
         if str(p).startswith(_compose_dir()):
             try:
@@ -379,18 +379,18 @@ def discard_images(paths):
 def post_toot(text, visibility="public", in_reply_to_id=None, image_paths=None,
               options=None):
     """
-    Publica un toot, opcionalmente con hasta 4 imágenes.
+    Post a toot, optionally with up to 4 images.
 
-    options (diccionario, todo opcional):
-      spoiler_text  advertencia de contenido (CW)
-      quote_policy  public | followers | nobody — quién puede citarlo
-      descriptions  lista de textos alternativos, uno por imagen
-    Emite 'toot_posted' con el estado creado, o 'error'.
+    options (dict, all optional):
+      spoiler_text  content warning (CW)
+      quote_policy  public | followers | nobody — who may quote it
+      descriptions  list of alt texts, one per image
+    Emits 'toot_posted' with the created status, or 'error'.
 
-    Primero sube las imágenes (emitiendo 'upload_progress'); si no hay red
-    para subirlas, avisa con un error: las imágenes no se guardan en la cola
-    offline. Si las imágenes suben bien pero el toot falla por red, el toot se
-    encola con los ids de las imágenes ya subidas.
+    Images are uploaded first (emitting 'upload_progress'); if there is no
+    network to upload them, an error is shown: images are not stored in the
+    offline queue. If the images upload fine but the toot fails due to the
+    network, the toot is queued with the ids of the uploaded images.
     """
     def task():
         opts = options if isinstance(options, dict) else {}
@@ -451,9 +451,9 @@ def post_toot(text, visibility="public", in_reply_to_id=None, image_paths=None,
 
 def toggle_favourite(status_id, currently_favourited):
     """
-    Alterna el favorito de un toot. Emite 'status_updated' con el estado nuevo,
-    o 'error'. currently_favourited indica el estado ACTUAL (para saber si
-    favoritar o quitar).
+    Toggle a toot's favourite. Emits 'status_updated' with the new status,
+    or 'error'. currently_favourited is the CURRENT state (to know whether
+    to favourite or unfavourite).
     """
     def task():
         if currently_favourited:
@@ -477,9 +477,9 @@ def toggle_favourite(status_id, currently_favourited):
 
 def toggle_reblog(status_id, currently_reblogged):
     """
-    Alterna el boost de un toot. Emite 'status_updated' con el estado nuevo,
-    o 'error'. Nota: al deshacer un reblog, la API devuelve el estado original
-    envuelto; lo normalizamos en QML.
+    Toggle a toot's boost. Emits 'status_updated' with the new status,
+    or 'error'. Note: when undoing a reblog, the API returns the original
+    status wrapped; we normalize it in QML.
     """
     def task():
         if currently_reblogged:
@@ -501,9 +501,9 @@ def toggle_reblog(status_id, currently_reblogged):
     _run_async(task)
 
 
-# --- Menú de opciones de un toot ------------------------------------------
-# Estas acciones no se guardan en la cola sin conexión: borrar o editar un
-# toot horas después, al volver la red, sorprendería más que ayudaría.
+# --- Toot options menu ----------------------------------------------------
+# These actions are not stored in the offline queue: deleting or editing a
+# toot hours later, once the network returns, would surprise more than help.
 
 _SIN_RED_MENU = "Necesitas conexión a internet para hacer esto."
 
@@ -516,7 +516,7 @@ def _menu_error(result):
 def status_menu_action(status_id, action):
     """
     bookmark/unbookmark, pin/unpin, mute/unmute.
-    Emite 'status_updated' con el toot actualizado, o 'error'.
+    Emits 'status_updated' with the updated toot, or 'error'.
     """
     def task():
         result = api.status_menu_action(
@@ -529,7 +529,7 @@ def status_menu_action(status_id, action):
 
 
 def delete_toot(status_id):
-    """Elimina un toot propio. Emite 'toot_deleted' con su id, o 'error'."""
+    """Delete your own toot. Emits 'toot_deleted' with its id, or 'error'."""
     def task():
         result = api.delete_status(
             _state["instance"], _state["access_token"], status_id)
@@ -541,7 +541,7 @@ def delete_toot(status_id):
 
 
 def load_toot_source(status_id):
-    """Pide el texto original para editar. Emite 'toot_source' (id, texto)."""
+    """Fetch the original text for editing. Emits 'toot_source' (id, text)."""
     def task():
         result = api.get_status_source(
             _state["instance"], _state["access_token"], status_id)
@@ -554,7 +554,7 @@ def load_toot_source(status_id):
 
 
 def edit_toot(status_id, text, media_ids=None, spoiler_text=""):
-    """Guarda la edición de un toot. Emite 'toot_edited' con el toot nuevo."""
+    """Save an edited toot. Emits 'toot_edited' with the new toot."""
     def task():
         if not (text or "").strip() and not media_ids:
             pyotherside.send("error", "El toot no puede estar vacío.")
@@ -570,7 +570,7 @@ def edit_toot(status_id, text, media_ids=None, spoiler_text=""):
 
 
 def set_quote_policy(status_id, policy):
-    """Cambia quién puede citar el toot. Emite 'status_updated'."""
+    """Change who may quote the toot. Emits 'status_updated'."""
     def task():
         result = api.set_quote_policy(
             _state["instance"], _state["access_token"], status_id, policy)
@@ -583,8 +583,8 @@ def set_quote_policy(status_id, policy):
 
 def load_notifications(max_id=None):
     """
-    Carga las notificaciones. Emite 'notifications_loaded' con la lista,
-    o 'error'.
+    Load notifications. Emits 'notifications_loaded' with the list,
+    or 'error'.
     """
     def task():
         result = api.get_notifications(
@@ -602,8 +602,8 @@ def load_notifications(max_id=None):
 
 def load_profile_statuses(max_id=None):
     """
-    Carga los toots del usuario actual (para la pestaña Perfil). Emite
-    'profile_statuses_loaded' con la lista, o 'error'.
+    Load the current user's toots (for the Profile tab). Emits
+    'profile_statuses_loaded' with the list, or 'error'.
     """
     def task():
         if not _state.get("account_id"):
@@ -625,10 +625,10 @@ def load_profile_statuses(max_id=None):
 
 def autocomplete(query, kind):
     """
-    Sugerencias mientras se escribe una mención (@) o un hashtag (#).
-    kind: "accounts" | "hashtags". Emite 'autocomplete_results' con
-    (consulta, tipo, lista). Si falla, devuelve una lista vacía en silencio:
-    una sugerencia que no llega no merece un aviso de error.
+    Suggestions while typing a mention (@) or a hashtag (#).
+    kind: "accounts" | "hashtags". Emits 'autocomplete_results' with
+    (query, kind, list). On failure, silently returns an empty list:
+    a missing suggestion doesn't deserve an error message.
     """
     def task():
         q = (query or "").lstrip("@#")
@@ -661,8 +661,8 @@ def autocomplete(query, kind):
 
 def do_search(query, search_type=""):
     """
-    Ejecuta una búsqueda. Emite 'search_results' con accounts/hashtags/statuses,
-    o 'error'.
+    Run a search. Emits 'search_results' with accounts/hashtags/statuses,
+    or 'error'.
     """
     def task():
         if not query or not query.strip():
@@ -683,8 +683,8 @@ def do_search(query, search_type=""):
 
 def load_account_profile(account_id):
     """
-    Carga los datos de una cuenta ajena (para ver su perfil). Emite
-    'account_profile_loaded' con la cuenta, o 'error'.
+    Load another account's data (to view its profile). Emits
+    'account_profile_loaded' with the account, or 'error'.
     """
     def task():
         account = api.get_account(
@@ -698,8 +698,8 @@ def load_account_profile(account_id):
 
 def load_account_statuses(account_id, max_id=None):
     """
-    Carga los toots de una cuenta ajena por su id. Emite
-    'account_statuses_loaded' con la lista, o 'error'.
+    Load another account's toots by its id. Emits
+    'account_statuses_loaded' with the list, or 'error'.
     """
     def task():
         result = api.get_account_statuses(
@@ -718,8 +718,8 @@ def load_account_statuses(account_id, max_id=None):
 
 def load_hashtag(hashtag, max_id=None):
     """
-    Carga los toots de un hashtag. Emite 'hashtag_loaded' con la lista,
-    o 'error'.
+    Load a hashtag's toots. Emits 'hashtag_loaded' with the list,
+    or 'error'.
     """
     def task():
         result = api.get_hashtag_timeline(
@@ -738,12 +738,13 @@ def load_hashtag(hashtag, max_id=None):
 
 def load_relationship(account_id):
     """
-    Consulta si sigues a una cuenta. Emite 'relationship_loaded' con la
-    relación, o 'error'. Incluye is_self para saber si es tu propia cuenta.
+    Check whether you follow an account. Emits 'relationship_loaded' with
+    the relationship, or 'error'. Includes is_self to tell whether it is
+    your own account.
     """
     def task():
         if str(account_id) == str(_state.get("account_id")):
-            # Es tu propia cuenta: no hay que seguirte a ti mismo
+            # It's your own account: you can't follow yourself
             pyotherside.send("relationship_loaded",
                              {"id": account_id, "following": False,
                               "is_self": True})
@@ -760,8 +761,8 @@ def load_relationship(account_id):
 
 def toggle_follow(account_id, currently_following):
     """
-    Alterna seguir/dejar de seguir una cuenta. Emite 'relationship_loaded'
-    con la relación actualizada, o 'error'.
+    Toggle follow/unfollow for an account. Emits 'relationship_loaded'
+    with the updated relationship, or 'error'.
     """
     def task():
         if currently_following:
@@ -786,8 +787,8 @@ def toggle_follow(account_id, currently_following):
 
 def load_tag_info(hashtag):
     """
-    Consulta si sigues un hashtag. Emite 'tag_info_loaded' con el tag,
-    o 'error'.
+    Check whether you follow a hashtag. Emits 'tag_info_loaded' with the tag,
+    or 'error'.
     """
     def task():
         tag = api.get_tag(_state["instance"], _state["access_token"], hashtag)
@@ -800,8 +801,8 @@ def load_tag_info(hashtag):
 
 def toggle_follow_tag(hashtag, currently_following):
     """
-    Alterna seguir/dejar de seguir un hashtag. Emite 'tag_info_loaded' con el
-    tag actualizado, o 'error'.
+    Toggle follow/unfollow for a hashtag. Emits 'tag_info_loaded' with the
+    updated tag, or 'error'.
     """
     def task():
         if currently_following:
@@ -819,21 +820,21 @@ def toggle_follow_tag(hashtag, currently_following):
 
 def get_pending_count():
     """
-    Devuelve cuántas acciones hay pendientes de sincronizar.
-    Emite 'pending_count' con el número.
+    Report how many actions are pending sync.
+    Emits 'pending_count' with the number.
     """
     pyotherside.send("pending_count", store.queue_size())
 
 
 def sync_pending():
     """
-    Intenta enviar todas las acciones pendientes de la cola.
-    Las que se envían con éxito se eliminan; las que fallan por red se
-    conservan para el siguiente intento. Emite 'sync_finished' con cuántas
-    se enviaron y cuántas quedan.
+    Try to send all pending actions in the queue.
+    Successfully sent ones are removed; those failing due to the network are
+    kept for the next attempt. Emits 'sync_finished' with how many were
+    sent and how many remain.
     """
-    # Guardia contra reentradas: sync_pending refresca el timeline al final,
-    # lo que reemite 'offline_mode' y podría volver a disparar esta función.
+    # Reentrancy guard: sync_pending refreshes the timeline at the end,
+    # which re-emits 'offline_mode' and could trigger this function again.
     if _state.get("_syncing"):
         return
 
@@ -853,14 +854,14 @@ def sync_pending():
                 result = _replay_action(action, p)
 
                 if result is None:
-                    # Acción desconocida: la descartamos para no bloquear la cola
+                    # Unknown action: drop it so it doesn't block the queue
                     continue
                 if isinstance(result, dict) and "error" in result:
                     if _is_network_error(result["error"]):
-                        # Sigue sin red: conservamos esta y el resto
+                        # Still offline: keep this one and the rest
                         remaining.append(item)
                         continue
-                    # Error de la API (p.ej. toot ya borrado): descartamos
+                    # API error (e.g. toot already deleted): drop it
                     continue
                 sent += 1
 
@@ -869,14 +870,14 @@ def sync_pending():
         finally:
             _state["_syncing"] = False
 
-        # Si se envió algo, refrescamos el timeline para reflejarlo
+        # If anything was sent, refresh the timeline to reflect it
         if sent > 0:
             load_timeline()
     _run_async(task)
 
 
 def _replay_action(action, p):
-    """Reintenta una acción de la cola. Devuelve el resultado de la API."""
+    """Replay a queued action. Returns the API result."""
     inst = _state["instance"]
     tok = _state["access_token"]
     if action == "post":
@@ -901,20 +902,20 @@ def _replay_action(action, p):
     return None
 
 
-# Cola de URLs de medios pendientes de descargar al caché.
-# Se llena cuando cargamos el timeline con conexión, y se vacía poco a poco
-# en lotes pequeños para no bloquear el hilo de Python.
+# Queue of media URLs pending download to the cache.
+# Filled when the timeline loads while online, and drained gradually
+# in small batches so the Python thread isn't blocked.
 _media_queue = []
 
 
 def _collect_media_urls(toots):
     """
-    Extrae las URLs que conviene cachear de una lista de toots:
-    avatares, imágenes y (si son pequeños) videos/GIFs.
-    Devuelve lista de tuplas (url, es_video).
+    Extract the URLs worth caching from a list of toots:
+    avatars, images and (if small) videos/GIFs.
+    Returns a list of (url, is_video) tuples.
     """
-    # Tres niveles de prioridad: avatares y miniaturas (pequeños, se ven
-    # primero), luego imágenes completas, y al final los videos (grandes).
+    # Three priority tiers: avatars and thumbnails (small, seen first),
+    # then full images, and finally videos (large).
     small, large, videos = [], [], []
     seen = set()
 
@@ -928,8 +929,8 @@ def _collect_media_urls(toots):
         account = status.get("account") or {}
         add(account.get("avatar_static") or account.get("avatar"), False)
         for m in status.get("media_attachments") or []:
-            # En toots federados 'url' puede venir vacío (nuestra instancia aún
-            # no copió el archivo); entonces vale la URL remota.
+            # In federated toots 'url' may be empty (our instance hasn't
+            # copied the file yet); then the remote URL is used.
             add(m.get("preview_url") or m.get("preview_remote_url"), False)
             mtype = m.get("type")
             if mtype in ("video", "gifv"):
@@ -941,9 +942,9 @@ def _collect_media_urls(toots):
 
 def _localize_media(toots):
     """
-    Sustituye las URLs remotas por las locales (file://) de los archivos que
-    ya tenemos cacheados. Así el timeline offline muestra avatares, imágenes
-    y videos guardados en vez de huecos.
+    Replace remote URLs with local ones (file://) for files we already
+    have cached. That way the offline timeline shows saved avatars, images
+    and videos instead of blanks.
     """
     for t in toots:
         status = t.get("reblog") or t
@@ -961,24 +962,23 @@ def _localize_media(toots):
     return toots
 
 
-# Fallos seguidos de descarga (lista para poder modificarlo dentro de task)
+# Consecutive download failures (a list so it can be modified inside task)
 _media_fails = [0]
 
 
 def cache_next_media():
     """
-    Descarga el siguiente lote de medios pendientes (pocos a la vez, para no
-    bloquear la app). Emite 'media_cache_progress' con cuántos quedan.
-    QML lo llama repetidamente mientras queden pendientes.
+    Download the next batch of pending media (a few at a time, so the app
+    isn't blocked). Emits 'media_cache_progress' with how many remain.
+    QML calls it repeatedly while items remain.
 
-    Si detectamos que no hay red, vaciamos la cola y paramos: seguir
-    intentando descargas sin conexión bloquea el hilo de Python durante
-    segundos y puede impedir que la app se cierre (y por tanto que vuelva
-    a abrirse).
+    If we detect there is no network, we empty the queue and stop: retrying
+    downloads while offline blocks the Python thread for seconds and can
+    prevent the app from closing (and therefore from opening again).
     """
     def task():
-        # Un solo archivo descargado por llamada: así una traducción, un
-        # favorito o una publicación nunca esperan detrás de varias descargas.
+        # Only one file downloaded per call: that way a translation, a
+        # favourite or a post never waits behind several downloads.
         while _media_queue:
             url, es_video = _media_queue.pop(0)
             if store.has_media(url):
@@ -990,8 +990,8 @@ def cache_next_media():
                 _media_fails[0] = 0
             else:
                 _media_fails[0] += 1
-                # Dos fallos seguidos (aunque sea en llamadas distintas):
-                # damos por hecho que no hay red y paramos.
+                # Two failures in a row (even across separate calls):
+                # assume there is no network and stop.
                 if _media_fails[0] >= 2:
                     del _media_queue[:]
                     _media_fails[0] = 0
@@ -1003,24 +1003,24 @@ def cache_next_media():
 
 
 def clear_media_cache():
-    """Borra el caché de imágenes y videos. Emite 'media_cache_cleared'."""
+    """Clear the image and video cache. Emits 'media_cache_cleared'."""
     store.clear_media()
     del _media_queue[:]
     pyotherside.send("media_cache_cleared", 0)
 
 
 def get_media_cache_size():
-    """Emite 'media_cache_size' con el tamaño del caché en MB."""
+    """Emit 'media_cache_size' with the cache size in MB."""
     mb = store.media_cache_size() / (1024.0 * 1024.0)
     pyotherside.send("media_cache_size", round(mb, 1))
 
 
-# --- Traducción de toots -------------------------------------------------
+# --- Toot translation ----------------------------------------------------
 
 def check_translation_support():
     """
-    Consulta si el servidor traduce toots. Se llama cuando ya hay red (tras
-    cargar el timeline), nunca en el arranque. Emite 'translation_support'.
+    Check whether the server translates toots. Called once online (after
+    loading the timeline), never at startup. Emits 'translation_support'.
     """
     def task():
         if _state.get("translation_enabled") is not None:
@@ -1028,7 +1028,7 @@ def check_translation_support():
             return
         ok = api.get_translation_support(_state["instance"], _state["access_token"])
         if ok is None:
-            return  # sin red: lo intentamos en la próxima carga
+            return  # offline: retry on the next load
         _state["translation_enabled"] = ok
         pyotherside.send("translation_support", ok)
     _run_async(task)
@@ -1036,9 +1036,9 @@ def check_translation_support():
 
 def translate_toot(status_id, lang):
     """
-    Traduce un toot al idioma del dispositivo. Emite 'toot_translated' con
-    (status_id, contenido_html, idioma_origen, proveedor), o
-    'translation_failed' con (status_id, mensaje).
+    Translate a toot into the device language. Emits 'toot_translated' with
+    (status_id, content_html, source_language, provider), or
+    'translation_failed' with (status_id, message).
     """
     def task():
         result = api.translate_status(
@@ -1057,7 +1057,7 @@ def translate_toot(status_id, lang):
 
 
 def logout():
-    """Borra la sesión guardada, el estado en memoria y el caché offline."""
+    """Clear the saved session, the in-memory state and the offline cache."""
     _state["access_token"] = None
     _state["client_id"] = None
     _state["client_secret"] = None
@@ -1065,7 +1065,7 @@ def logout():
     _state["account_data"] = None
     _state["translation_enabled"] = None
     _save_session()
-    # Al cerrar sesión no debe quedar contenido de la cuenta anterior
+    # After logout no content from the previous account should remain
     store.save_timeline([])
     store.clear_queue()
     store.clear_media()
